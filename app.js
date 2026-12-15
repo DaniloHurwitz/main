@@ -635,10 +635,10 @@ function initCalculator() {
 
   // ─── PRECIOS EDICIÓN ─────────────────────────────────────────────
   const BASE = {
-    reel:  { min: 55,  max: 70,  fixedDur: false },
-    ad:    { min: 90,  max: 120, fixedDur: true  },
-    long:  { min: 200, max: 380, fixedDur: false },
-    intro: { min: 60,  max: 80,  fixedDur: true  },
+    reel:  { min: 15,  max: 20,  fixedDur: false },
+    ad:    { min: 55,  max: 75,  fixedDur: true  },
+    long:  { min: 80,  max: 150, fixedDur: false },
+    intro: { min: 35,  max: 50,  fixedDur: true  },
   };
 
   function durMult(mins) {
@@ -650,6 +650,8 @@ function initCalculator() {
   }
 
   const COMPLEX = { basic: 1, mid: 1.3, high: 1.6 };
+  // Reel: sencillo (~€15, 1 día) / motion (~€50, 3 días) → mucha más diferencia que en el resto
+  const COMPLEX_REEL = { basic: 1, mid: 2, high: 3.3 };
   const URG     = { normal: 1, urgente: 1.3, express: 1.55 };
 
   // ─── PRECIOS SUBTITULADO ─────────────────────────────────────────
@@ -665,10 +667,10 @@ function initCalculator() {
 
   // ─── PAQUETES MENSUALES ──────────────────────────────────────────
   const PACKS = {
-    4:  { total: 200, perPiece: 50   },
-    8:  { total: 380, perPiece: 47.5 },
-    12: { total: 540, perPiece: 45   },
-    20: { total: 840, perPiece: 42   },
+    4:  { total: 160, perPiece: 40   },
+    8:  { total: 300, perPiece: 37.5 },
+    12: { total: 420, perPiece: 35   },
+    20: { total: 660, perPiece: 33   },
   };
 
   const TIER_INFO = {
@@ -770,7 +772,7 @@ function initCalculator() {
   function renderUnit() {
     const base = BASE[state.tipo];
     const dm   = base.fixedDur ? 1 : durMult(state.qty);
-    const cm   = COMPLEX[state.complex];
+    const cm   = (state.tipo === 'reel' ? COMPLEX_REEL : COMPLEX)[state.complex];
     const um   = URG[state.urg];
     const lo   = Math.round(base.min * dm * cm * um / 5) * 5;
     const hi   = Math.round(base.max * dm * cm * um / 5) * 5;
