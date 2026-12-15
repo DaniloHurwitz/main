@@ -58,31 +58,6 @@ function initKaraoke() {
   })();
 }
 
-// ─── MARQUEE: acelera y cambia de sentido con el scroll ───
-function initMarquee() {
-  const track = $('#marqueeTrack');
-  if (!track) return;
-  track.innerHTML += track.innerHTML;          // duplicado para loop continuo
-  if (REDUCED) return;
-  let x = 0, dir = 1, lastY = scrollY, boost = 0, inView = false, running = false;
-  new IntersectionObserver(([e]) => {
-    inView = e.isIntersecting;
-    if (inView && !running) { running = true; lastY = scrollY; requestAnimationFrame(loop); }
-  }).observe(track.parentElement);
-  function loop() {
-    if (!inView) { running = false; return; }
-    const dy = scrollY - lastY; lastY = scrollY;
-    if (dy !== 0) dir = dy > 0 ? 1 : -1;
-    boost = boost * 0.9 + Math.abs(dy) * 0.12;
-    x -= (0.6 + boost) * dir;
-    const half = track.scrollWidth / 2;
-    if (x <= -half) x += half;
-    if (x > 0) x -= half;
-    track.style.transform = `translateX(${x}px)`;
-    requestAnimationFrame(loop);
-  }
-}
-
 // ─── AUTOPLAY: solo se reproduce lo que está a la vista ───
 function initAutoplay() {
   const io = new IntersectionObserver(entries => entries.forEach(e => {
@@ -203,7 +178,9 @@ function initDevices() {
     const rest = () => { for (let i = 1; i < FRAMES - 1; i++) load(i); };
     if (sec.id === 'top') rest(); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { rest(); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec);
 
-    let cur = -1, bw = 0, bh = 0, inView = sec.id === 'top', idle = sec.id === 'top' && !REDUCED, stepK = -2, placed = -1;
+    // hero: el iPhone gira una sola vez al cargar y queda mostrando el anuncio; no depende del scroll
+    const isHero = sec.id === 'top';
+    let cur = -1, bw = 0, bh = 0, inView = isHero, stepK = -2, placed = -1, introR = isHero && !REDUCED ? 0 : 1;
     function size() {
       bw = box.offsetWidth; bh = box.offsetHeight;          // offset*: no los afecta ninguna transformación
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -238,10 +215,10 @@ function initDevices() {
     }
     function update() {
       const p = secProgress(sec);
-      const r = REDUCED ? 1 : clamp((p - cfg.rot[0]) / (cfg.rot[1] - cfg.rot[0]));
+      const r = REDUCED ? 1 : isHero ? introR : clamp((p - cfg.rot[0]) / (cfg.rot[1] - cfg.rot[0]));
       const f = Math.round(r * (FRAMES - 1));
-      if (!idle && f !== cur && draw(f)) cur = f;
-      if (!idle) place(f);
+      if (f !== cur && draw(f)) cur = f;
+      place(f);
       DEVICE_HOOKS[sec.id]?.(p, sec);
       if (steps.length) {
         const k = p < from ? -1 : Math.min(steps.length - 1, Math.floor((p - from) / (1 - from) * steps.length));
@@ -266,13 +243,18 @@ function initDevices() {
     }
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (!inView && video && video.muted) video.pause(); else update(); }, { rootMargin: '10% 0px' }).observe(sec);
 
-    // reposo del hero: el iPhone se balancea hasta que scrolleás
-    if (idle) (function sway(t) {
-      if (scrollY > sec.offsetTop + 8) { idle = false; cur = -1; update(); return; }
-      const f = Math.round((Math.sin(t / 900) * 0.5 + 0.5) * 6);
-      if (f !== cur && draw(f)) cur = f;
-      requestAnimationFrame(sway);
-    })(0);
+    // giro de entrada: espera a que carguen los cuadros (o 2,5 s) y lo hace en 1,6 s
+    if (isHero && introR < 1) {
+      const ready = Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.addEventListener('load', r); im.addEventListener('error', r); })));
+      Promise.race([ready, new Promise(r => setTimeout(r, 2500))]).then(() => {
+        const t0 = performance.now();
+        (function spin(now) {
+          introR = easeIO(clamp((now - t0) / 1600));
+          update();
+          if (introR < 1) requestAnimationFrame(spin);
+        })(t0);
+      });
+    }
 
     size();
     onResize(() => { size(); sec._lw = 0; update(); });
@@ -460,26 +442,6 @@ function initPlayers() {
   });
 }
 
-// ─── ENFOQUE: el texto se ilumina a medida que lo leés ───
-function initRead() {
-  const el = $('#focusRead');
-  if (!el) return;
-  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="fw">${w}</span>`).join(' ');
-  const words = $$('.fw', el);
-  if (REDUCED) { words.forEach(w => w.classList.add('is-lit')); return; }
-  let inView = false, lit = -1;
-  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: '20% 0px' }).observe(el);
-  onScroll.push(() => {
-    if (!inView) return;
-    const r = el.getBoundingClientRect();
-    const p = clamp((innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.3));
-    const n = Math.round(p * words.length);
-    if (n === lit) return;
-    lit = n;
-    words.forEach((w, i) => w.classList.toggle('is-lit', i < n));
-  });
-}
-
 // ─── SUBTÍTULOS: un editor de subtítulos de verdad, en ES / EN / HE ───
 // Una frase de 8 s partida en 4 subtítulos. El cabezal recorre la onda, el subtítulo
 // activo se enciende en la pista, en el archivo SRT y en pantalla, palabra por palabra.
@@ -571,11 +533,11 @@ function initServices() {
   const items = $$('.svc-item'), stage = $('.sm-stage', mon), imgs = $$('.sm-img', frame);
   const cap = $('#smCap'), res = $('#smRes'), ratio = $('#smRatio'), use = $('#smUse'), tcEl = $('#smTc');
   const F = [
+    { r: 4 / 5, img: 'ene', res: '1080 × 1350', ratio: '4:5', use: tr('Meta · TikTok · YouTube Ads', 'Meta · TikTok · YouTube Ads'), cap: '' },
     { r: 9 / 16, img: 'fitness', res: '1080 × 1920', ratio: '9:16', use: 'Reels · TikTok · Shorts', cap: '' },
+    { r: 16 / 9, img: 'testeo_intro', res: '1920 × 1080', ratio: '16:9 + SRT', use: tr('Subtítulos · ES / EN / HE', 'Subtitles · ES / EN / HE'), cap: tr('Lo importante va <b>primero</b>', 'What matters goes <b>first</b>') },
     { r: 16 / 9, img: 'testeo_intro', res: '1920 × 1080', ratio: '16:9', use: tr('YouTube · intros · largos', 'YouTube · intros · long-form'), cap: '' },
-    { r: 4 / 5, img: 'fitness', res: '1080 × 1350', ratio: '4:5', use: tr('Feed · ads', 'Feed · ads'), cap: '' },
-    { r: 1, img: 'cosami-edit2', res: '1080 × 1080', ratio: '1:1', use: tr('Marca · producto', 'Brand · product'), cap: '' },
-    { r: 16 / 9, img: 'testeo_intro', res: '1920 × 1080', ratio: '16:9 + SRT', use: tr('Subtítulos · ES / EN / HE', 'Subtitles · ES / EN / HE'), cap: tr('Lo importante va <b>primero</b>', 'What matters goes <b>first</b>') }
+    { r: 9 / 16, img: 'color-despues', res: '1080 × 1920', ratio: '9:16', use: tr('Corrección · look', 'Correction · look'), cap: '' }
   ];
   let cur = -1, flip = 0, auto = true, run = 0, inView = false, running = false, last = 0, clock = 0;
   const HOLD = 4500;
@@ -664,30 +626,6 @@ function initCarousel() {
   $('#carNext').addEventListener('click', () => go(i + 1));
   addEventListener('resize', () => go(i));
   go(0);
-}
-
-// ─── CIERRE: deslizá para escribirme ───
-function initSlide() {
-  const slide = $('#slide'), knob = $('#slideKnob');
-  if (!slide || !knob) return;
-  const text = $('.slide-text', slide), href = slide.dataset.href;
-  let drag = false, start = 0, x = 0, moved = false;
-  const max = () => slide.offsetWidth - knob.offsetWidth - 12;
-  function set(v) { x = clamp(v, 0, max()); knob.style.transform = `translateX(${x}px)`; slide.style.setProperty('--fill', (x + knob.offsetWidth / 2 + 6) + 'px'); }
-  function openWA() {
-    text.textContent = tr('Abriendo WhatsApp…', 'Opening WhatsApp…');
-    if (window.umami) window.umami.track('click-whatsapp', { via: 'slide' });
-    window.open(href, '_blank', 'noopener');
-    setTimeout(() => { text.textContent = tr('Deslizá para escribirme', 'Slide to message me'); knob.classList.add('is-back'); set(0); }, 1600);
-  }
-  knob.addEventListener('pointerdown', e => { drag = true; moved = false; start = e.clientX - x; knob.classList.remove('is-back'); knob.setPointerCapture(e.pointerId); });
-  knob.addEventListener('pointermove', e => { if (!drag) return; moved = true; set(e.clientX - start); });
-  knob.addEventListener('pointerup', () => {
-    if (!drag) return; drag = false;
-    if (x > max() * 0.85) { set(max()); openWA(); }
-    else { knob.classList.add('is-back'); set(0); }
-  });
-  knob.addEventListener('click', () => { if (!moved) openWA(); moved = false; });  // teclado y click simple también funcionan
 }
 
 // ─── CALCULADORA  ───
@@ -985,8 +923,8 @@ function waveSVG(seed, bars = 64) {
 // ─── NAV: capítulo actual + progreso de la página ───
 // [selector, nombre, nombre corto para el celular]
 const CHAPTERS = [
-  ['#top', tr('Inicio', 'Home'), tr('Inicio', 'Home')], ['#caso-inazio', '001 · Inazio Coach', '001 · Inazio'], ['#caso-cosami', '002 · Cosami', '002 · Cosami'],
-  ['#caso-color', tr('003 · Color grading', '003 · Color grading'), tr('003 · Color', '003 · Color')], ['#caso-aitor', '004 · Aitor Zabaleta Korta', '004 · Aitor'], ['#locales', tr('005 · Negocios locales', '005 · Local businesses'), tr('005 · Locales', '005 · Local')],
+  ['#top', tr('Inicio', 'Home'), tr('Inicio', 'Home')], ['#caso-inazio', 'Inazio Coach', 'Inazio'], ['#caso-cosami', 'Cosami', 'Cosami'],
+  ['#caso-color', 'Color grading', 'Color'], ['#caso-aitor', 'Aitor Zabaleta Korta', 'Aitor'], ['#locales', tr('Negocios locales', 'Local businesses'), tr('Locales', 'Local')],
   ['#enfoque', tr('Enfoque', 'Approach'), tr('Enfoque', 'Approach')], ['#servicios', tr('Servicios', 'Services'), tr('Servicios', 'Services')], ['#subtitulos', tr('Subtítulos', 'Subtitles'), tr('Subtítulos', 'Subtitles')], ['#proceso', tr('Cómo trabajo', 'How I work'), tr('Proceso', 'Process')],
   ['#resenas', tr('Reseñas', 'Reviews'), tr('Reseñas', 'Reviews')], ['#sobre-mi', tr('Sobre mí', 'About me'), tr('Sobre mí', 'About')], ['#gratis', tr('Gratis', 'Free'), tr('Gratis', 'Free')], ['#preguntas', tr('Preguntas', 'FAQ'), tr('Preguntas', 'FAQ')], ['#cotizar', tr('Cotizar', 'Quote'), tr('Cotizar', 'Quote')], ['#contacto', tr('Contacto', 'Contact'), tr('Contacto', 'Contact')]
 ];
@@ -1350,29 +1288,6 @@ function initLightbox() {
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });   // tocar afuera cierra
 }
 
-// ─── ENTRADAS: listas y bloques de texto suben suave al aparecer ───
-function initRise() {
-  const els = [];
-  ['.svc-item', '.stat', '.focus-text p', '.about-text > p, .tooldock, .clients-row, .about-links'].forEach(sel =>
-    $$(sel).forEach((el, i) => { el.classList.add('rise'); el.style.setProperty('--i', i); els.push(el); }));
-  if (REDUCED) { els.forEach(el => el.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  els.forEach(el => io.observe(el));
-}
-
-// ─── TÍTULOS: cada palabra sube desde una máscara, una sola vez ───
-function initReveal() {
-  const els = $$('.sec-head h2, .case-h, .studio-head h2, .subs-copy h2, .about-text h2, .locals-head h2, .final-title, .focus-kicker');
-  els.forEach(el => {
-    el.classList.add('rv');
-    let i = 0;
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="rw"><span style="--i:${i++}">${w}</span></span>`).join(' ');
-  });
-  if (REDUCED) { els.forEach(el => el.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.3 });
-  els.forEach(el => io.observe(el));
-}
-
 // ─── "Trabajo" lleva al primer caso dentro del iPhone, no al principio ───
 function initAnchors() {
   $$('a[href="#trabajo"]').forEach(a => a.addEventListener('click', e => {
@@ -1380,20 +1295,6 @@ function initAnchors() {
     e.preventDefault();
     scrollTo({ top: st.offsetTop + (st.offsetHeight - innerHeight) * 0.3, behavior: REDUCED ? 'auto' : 'smooth' });
   }));
-}
-
-// ─── DOCK DE HERRAMIENTAS: magnificación tipo macOS ───
-function initToolDock() {
-  const d = $('#tooldock');
-  if (!d || !FINE || REDUCED) return;
-  const items = $$('li', d);
-  d.addEventListener('pointermove', e => items.forEach(li => {
-    const r = li.getBoundingClientRect(), dist = Math.abs(e.clientX - (r.left + r.width / 2));
-    const s = 1 + 0.55 * Math.max(0, 1 - dist / 130);
-    li.style.transform = `scale(${s})`;
-    li.style.margin = `0 ${(s - 1) * 14}px`;
-  }));
-  d.addEventListener('pointerleave', () => items.forEach(li => { li.style.transform = ''; li.style.margin = ''; }));
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -1953,29 +1854,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initDevices();
   initAnchors();
   initReel();
-  initMarquee();
   initAutoplay();
   initCut();
   initScrub();
   initPlayers();
-  initRead();
   initSubs();
   initServices();
   initCounters();
   initCarousel();
-  initSlide();
   initCalculator();
   initNavMeta();
   initKeys();
   initUpNext();
   initDock();
-  initToolDock();
   initBA();
   initBAV();
   initLocals();
-  initReveal();
   initLightbox();
-  initRise();
   initPremiere();
   initAB();
   initVisit();
