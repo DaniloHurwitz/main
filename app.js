@@ -697,7 +697,7 @@ function initCalculator() {
 
   // ─── PRECIOS EDICIÓN ─────────────────────────────────────────────
   const BASE = {
-    reel:  { min: 55,  max: 70,  fixedDur: false },
+    reel:  { min: 15,  max: 20,  fixedDur: false },
     ad:    { min: 90,  max: 120, fixedDur: true  },
     long:  { min: 200, max: 380, fixedDur: false },
     intro: { min: 60,  max: 80,  fixedDur: true  },
@@ -712,6 +712,8 @@ function initCalculator() {
   }
 
   const COMPLEX = { basic: 1, mid: 1.3, high: 1.6 };
+  // Reel: sencillo (~€15, 1 día) / motion (~€50, 3 días) → mucha más diferencia que en el resto
+  const COMPLEX_REEL = { basic: 1, mid: 2, high: 3.3 };
   const URG     = { normal: 1, urgente: 1.3, express: 1.55 };
 
   // ─── PRECIOS SUBTITULADO ─────────────────────────────────────────
@@ -832,7 +834,7 @@ function initCalculator() {
   function renderUnit() {
     const base = BASE[state.tipo];
     const dm   = base.fixedDur ? 1 : durMult(state.qty);
-    const cm   = COMPLEX[state.complex];
+    const cm   = (state.tipo === 'reel' ? COMPLEX_REEL : COMPLEX)[state.complex];
     const um   = URG[state.urg];
     const lo   = Math.round(base.min * dm * cm * um / 5) * 5;
     const hi   = Math.round(base.max * dm * cm * um / 5) * 5;
