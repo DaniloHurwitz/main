@@ -698,9 +698,9 @@ function initCalculator() {
   // ─── PRECIOS EDICIÓN ─────────────────────────────────────────────
   const BASE = {
     reel:  { min: 15,  max: 20,  fixedDur: false },
-    ad:    { min: 90,  max: 120, fixedDur: true  },
-    long:  { min: 200, max: 380, fixedDur: false },
-    intro: { min: 60,  max: 80,  fixedDur: true  },
+    ad:    { min: 55,  max: 75,  fixedDur: true  },
+    long:  { min: 80,  max: 150, fixedDur: false },
+    intro: { min: 35,  max: 50,  fixedDur: true  },
   };
 
   function durMult(mins) {
@@ -729,10 +729,10 @@ function initCalculator() {
 
   // ─── PAQUETES MENSUALES ──────────────────────────────────────────
   const PACKS = {
-    4:  { total: 200, perPiece: 50   },
-    8:  { total: 380, perPiece: 47.5 },
-    12: { total: 540, perPiece: 45   },
-    20: { total: 840, perPiece: 42   },
+    4:  { total: 160, perPiece: 40   },
+    8:  { total: 300, perPiece: 37.5 },
+    12: { total: 420, perPiece: 35   },
+    20: { total: 660, perPiece: 33   },
   };
 
   const TIER_INFO = {
