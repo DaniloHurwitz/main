@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danilo Hurwitz · Videos para tu rubro</title>
+<meta name="description" content="Reels y anuncios para salud, fitness, estética, comercios y marcas. Elegí tu rubro y mirá un trabajo real.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+html, body { height: 100%; background: #6fae95; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --n: clamp(.6px, min(calc(100vw / 1440), calc(100vh / 900)), 1.3px); --shadow: 0 1px 6px rgba(40,30,20,.2); }
+body { overflow: hidden; touch-action: pan-y; font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+
+.stage { position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.slide { position: absolute; inset: 0; overflow: hidden; background: var(--bg); visibility: hidden; }
+.slide.on { visibility: visible; }
+.frame { position: absolute; width: calc(var(--fw) * var(--u)); height: calc(var(--fh) * var(--u)); left: calc(50% - var(--fw) * var(--u) / 2); top: calc(50% - var(--fh) * var(--u) / 2); }
+.lay { position: absolute; inset: 0; will-change: transform; pointer-events: none; }
+.phone { pointer-events: auto; }
+.word { display: flex; justify-content: center; }
+.word span { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; line-height: 1; white-space: nowrap; color: #fff; font-variation-settings: 'opsz' 96; }
+.floor { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(40,30,30,.24), transparent); filter: blur(calc(4 * var(--u))); }
+.phone { position: absolute; border-radius: calc(46 * var(--u)); background: #111; padding: calc(10 * var(--u)); box-shadow: 0 calc(40 * var(--u)) calc(80 * var(--u)) calc(-30 * var(--u)) rgba(30,20,20,.45); cursor: pointer; }
+.phone::before { content: ''; position: absolute; z-index: 2; top: calc(20 * var(--u)); left: 50%; width: calc(84 * var(--u)); height: calc(24 * var(--u)); margin-left: calc(-42 * var(--u)); border-radius: 99px; background: #111; }
+.phone video, .phone img { position: absolute; inset: calc(10 * var(--u)); width: calc(100% - 20 * var(--u)); height: calc(100% - 20 * var(--u)); object-fit: cover; border-radius: calc(37 * var(--u)); background: #222; }
+.phone .snd { position: absolute; z-index: 3; left: 50%; bottom: calc(28 * var(--u)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: calc(9 * var(--u)) calc(15 * var(--u)); border-radius: 99px; background: rgba(17,17,17,.72); font-size: calc(14 * var(--u)); font-weight: 500; white-space: nowrap; }
+.phone .snd svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+.pc { position: absolute; will-change: transform; }
+.pc i { display: block; width: 100%; aspect-ratio: 4 / 5; background-size: cover; background-position: center; border: calc(5 * var(--u)) solid #fff; border-radius: calc(10 * var(--u)); box-shadow: 0 calc(18 * var(--u)) calc(30 * var(--u)) calc(-14 * var(--u)) rgba(30,20,20,.45); }
+.corner .pc { filter: blur(calc(9 * var(--u))); }
+
+/* chrome (viewport-pinned, own unit) */
+.nav { position: fixed; z-index: 20; left: 0; right: 0; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: calc(30 * var(--n)) calc(44 * var(--n)); text-shadow: var(--shadow); }
+.logo { font-weight: 700; font-size: calc(21 * var(--n)); letter-spacing: -.02em; }
+.tabs { display: flex; align-items: center; gap: calc(28 * var(--n)); font-size: calc(15.5 * var(--n)); font-weight: 500; }
+.tabs em { font-style: normal; opacity: .8; }
+.tabs button { position: relative; padding: 4px 0; opacity: .78; transition: opacity .3s; }
+.tabs button::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: #fff; transform: scaleX(0); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.tabs button.on, .tabs button:hover { opacity: 1; }
+.tabs button.on::after { transform: scaleX(1); }
+.right { justify-self: end; display: flex; gap: calc(22 * var(--n)); align-items: center; font-size: calc(15.5 * var(--n)); font-weight: 500; }
+.right .pill { padding: calc(10 * var(--n)) calc(18 * var(--n)); border: 1.5px solid #fff; border-radius: 99px; text-shadow: none; transition: background .25s, color .25s; }
+.right .pill:hover { background: #fff; color: var(--cur); }
+
+.bottom { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding: 0 calc(44 * var(--n)) calc(36 * var(--n)); }
+.cap { text-shadow: var(--shadow); }
+.cap .who { position: relative; height: 1.3em; overflow: hidden; font-size: calc(18 * var(--n)); font-weight: 700; }
+.cap .what { position: relative; height: 1.4em; overflow: hidden; margin-top: 4px; font-size: calc(14.5 * var(--n)); opacity: .9; }
+.cap span { display: block; }
+.cta { display: inline-flex; align-items: center; gap: 10px; height: calc(56 * var(--n)); padding: 0 calc(26 * var(--n)); border-radius: 99px; background: #fff; color: var(--cur); font-weight: 700; font-size: calc(16.5 * var(--n)); transition: transform .3s cubic-bezier(.2,.8,.2,1), color .6s; }
+.cta:hover { transform: translateY(-2px); }
+.cta svg { width: 17px; height: 17px; }
+.ctrl { justify-self: end; display: flex; align-items: center; gap: calc(18 * var(--n)); text-shadow: var(--shadow); font-weight: 500; font-size: calc(15 * var(--n)); }
+.ctrl button { width: calc(52 * var(--n)); height: calc(52 * var(--n)); display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.85); border-radius: 50%; transition: background .25s, color .25s; }
+.ctrl button:hover { background: #fff; color: var(--cur); }
+.ctrl svg { width: 20px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.count { font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: center; }
+
+dialog { margin: auto; border: 0; padding: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+dialog::backdrop { background: rgba(15,12,12,.86); }
+.lb { display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; }
+.lb video { height: min(82svh, 860px); max-width: 92vw; border-radius: 18px; background: #000; }
+.lb button { font-weight: 600; font-size: 15px; padding: 8px 18px; border: 1.5px solid #fff; border-radius: 99px; }
+
+@media (max-width: 760px) {
+  .nav { padding: 18px 18px; grid-template-columns: 1fr auto; }
+  .tabs { display: none; }
+  .logo { font-size: 18px; }
+  .right { font-size: 14px; } .right .pill { padding: 8px 14px; }
+  .bottom { grid-template-columns: 1fr auto; grid-template-areas: 'cap cap' 'cta ctrl'; row-gap: 14px; column-gap: 12px; padding: 0 18px 22px; align-items: center; }
+  .count { display: none; }
+  .cap { grid-area: cap; } .ctrl { grid-area: ctrl; } .bottom > .cta { grid-area: cta; justify-self: stretch; justify-content: center; height: 50px; padding: 0 14px; font-size: 15px; }
+  .cap .who { font-size: 17px; } .cap .what { font-size: 13.5px; }
+  .ctrl { gap: 10px; font-size: 13px; } .ctrl button { width: 42px; height: 42px; }
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-roledescription="carrusel" aria-label="Rubros: elegí el tuyo y mirá un trabajo real"></main>
+
+<header class="nav">
+  <a class="logo" href="../">Danilo Hurwitz</a>
+  <nav class="tabs" id="tabs" aria-label="Rubros"><em>Edito videos para</em></nav>
+  <div class="right"><a href="../#cotizar">Precios</a><a class="pill" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20videos." target="_blank" rel="noopener">Escribime</a></div>
+</header>
+
+<div class="bottom">
+  <div class="cap" aria-live="polite"><div class="who" id="who"></div><div class="what" id="what"></div></div>
+  <a class="cta" id="cta" href="#" target="_blank" rel="noopener"><span id="ctaT">Quiero un video</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="ctrl"><button id="prev" aria-label="Rubro anterior"><svg viewBox="0 0 20 12"><path d="M6 1L1 6l5 5M1 6h18"/></svg></button><span class="count" id="count">1 / 5</span><button id="next" aria-label="Rubro siguiente"><svg viewBox="0 0 20 12"><path d="M14 1l5 5-5 5M19 6H1"/></svg></button></div>
+</div>
+
+<dialog id="lb" aria-label="Video con sonido"><div class="lb"><video id="lbV" controls playsinline></video><button id="lbX">Cerrar</button></div></dialog>
+
+<script>
+(() => {
+  const A = '../assets/', L = A + 'landings/';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const RUBROS = [
+    { word: 'Salud', bg: '#5f9e86', id: 'ene', who: 'ené', what: 'Salud capilar · Anuncio que lleva al test gratuito', full: 'ene.mp4', ask: 'salud' },
+    { word: 'Fitness', bg: '#3d63c9', id: 'inazio', who: 'Inazio Coach', what: 'Fitness · Anuncio para una cuenta de 238K', full: 'Fitness.mp4', ask: 'fitness' },
+    { word: 'Estética', bg: '#cf8f97', id: 'aura', who: 'Aura Aesthetic Clinic', what: 'Estética · Ritmo calmo y tonos cálidos', full: 'aura.mp4', ask: 'estética' },
+    { word: 'Comercio', bg: '#d9a42e', id: 'colchones', who: 'Almacén de Colchones', what: 'Comercio local · Mar del Plata', full: 'colchones.mp4', ask: 'mi comercio' },
+    { word: 'Marca', bg: '#c2412f', id: 'cosami', who: 'Cosami', what: 'Salsas y conservas desde 1964 · Contenido de marca', full: 'Cosami%20Edit2.mp4', ask: 'mi marca' },
+  ];
+  const N = RUBROS.length;
+
+  // two design frames: landscape 1440 × 900 and portrait 430 × 900
+  const DESK = {
+    fw: 1440, fh: 900, wordMax: 445, wordW: 1360, cap: 410,
+    phone: [570, 150, 300], floor: [720, 805, 360, 34],
+    fruit: [[330, 140, 132, -8, 0], [1010, 170, 150, 7, 1], [240, 470, 158, -5, 2], [1160, 430, 140, 9, 3], [910, 640, 118, -4, 4]],
+    corner: [[-90, 290, 230, 6, 5], [1330, 520, 200, -8, 4]],
+  };
+  const PHONE = {
+    fw: 430, fh: 900, wordMax: 150, wordW: 400, cap: 160,
+    phone: [110, 250, 210], floor: [215, 700, 230, 24],
+    fruit: [[6, 280, 90, -8, 0], [336, 250, 86, 8, 1], [0, 560, 94, -6, 2], [338, 590, 84, 10, 3]],
+    corner: [],
+  };
+  let LAY = innerWidth <= 760 ? PHONE : DESK;
+
+  const stage = $('stage');
+  const slides = RUBROS.map((r, i) => {
+    const s = document.createElement('section'); s.className = 'slide'; s.style.setProperty('--bg', r.bg);
+    s.setAttribute('aria-roledescription', 'diapositiva'); s.setAttribute('aria-label', `${r.word}: ${r.who}`);
+    s.innerHTML = `<div class="frame"><div class="lay word"><span>${r.word}</span></div><div class="lay sh"><div class="floor"></div></div>
+      <div class="lay ph"><div class="phone" role="button" tabindex="-1" aria-label="Ver ${r.who} con sonido"><img src="${L}loops/${r.id}.webp" alt=""><video muted loop playsinline preload="none" src="${L}loops/${r.id}.mp4"></video>
+      <span class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tocá para escuchar</span></div></div>
+      <div class="lay fruit"></div><div class="lay corner"></div></div>`;
+    stage.append(s);
+    const v = s.querySelector('video'); v.addEventListener('playing', () => s.querySelector('.phone img').style.visibility = 'hidden', { once: true });
+    s.querySelector('.phone').addEventListener('click', () => { if (!wasDrag) openFull(i); });
+    return { s, v, frame: s.querySelector('.frame'), lays: [...s.querySelectorAll('.lay')], pcs: [] };
+  });
+
+  const mc = document.createElement('canvas').getContext('2d');
+  const probe = document.createElement('span');
+  probe.style.cssText = "position:absolute;left:-9999px;top:0;white-space:nowrap;font:800 100px/1 'Bricolage Grotesque';font-variation-settings:'opsz' 96;letter-spacing:-.045em";
+  document.body.append(probe);
+  function measure(word) {
+    probe.textContent = word; // width from the DOM, so it matches what CSS renders
+    mc.font = `800 100px "Bricolage Grotesque"`;
+    const t = mc.measureText(word), c = mc.measureText('H');
+    return { w: probe.getBoundingClientRect().width, asc: t.fontBoundingBoxAscent || 90, desc: t.fontBoundingBoxDescent || 25, cap: c.actualBoundingBoxAscent || 70 };
+  }
+  function place() {
+    LAY = innerWidth <= 760 ? PHONE : DESK;
+    const u = Math.min(innerWidth / LAY.fw, innerHeight / LAY.fh) * (LAY === PHONE ? 1 : 1);
+    document.documentElement.style.setProperty('--u', u + 'px');
+    document.documentElement.style.setProperty('--fw', LAY.fw); document.documentElement.style.setProperty('--fh', LAY.fh);
+    slides.forEach((sl, i) => {
+      const r = RUBROS[i], f = sl.frame;
+      // giant word: as big as it fits, all words share one cap line
+      const sp = f.querySelector('.word span'), m = measure(r.word);
+      const F = Math.min(LAY.wordMax, 100 * LAY.wordW / m.w);
+      sp.style.letterSpacing = '-.045em'; sp.style.fontSize = F * u + 'px';
+      // centre the cap height on the shared cap line: baseline = cap + capH/2, line-height 1
+      const asc = m.asc * F / 100, desc = m.desc * F / 100, capH = m.cap * F / 100, lead = (F - asc - desc) / 2;
+      sp.style.top = (LAY.cap + capH / 2 - lead - asc) * u + 'px';
+      const [px, py, pw] = LAY.phone, ph = f.querySelector('.phone');
+      Object.assign(ph.style, { left: px * u + 'px', top: py * u + 'px', width: pw * u + 'px', height: (pw * 16 / 9 + 20) * u + 'px' });
+      const [fx, fy, fw2, fh2] = LAY.floor, fl = f.querySelector('.floor');
+      Object.assign(fl.style, { left: (fx - fw2 / 2) * u + 'px', top: (fy - fh2 / 2) * u + 'px', width: fw2 * u + 'px', height: fh2 * u + 'px' });
+      ['fruit', 'corner'].forEach(k => {
+        const box = f.querySelector('.' + k); box.innerHTML = '';
+        LAY[k].forEach(([x, y, w, rot, still], j) => {
+          const d = document.createElement('div'); d.className = 'pc';
+          Object.assign(d.style, { left: x * u + 'px', top: y * u + 'px', width: w * u + 'px', transform: `rotate(${rot}deg)` });
+          d.dataset.rot = rot; d.dataset.depth = k === 'corner' ? 1.8 : .6 + (j % 3) * .35;
+          d.innerHTML = `<i style="background-image:url(${L}stills/${r.id}-${still}.webp)"></i>`;
+          box.append(d);
+        });
+      });
+      sl.pcs = [...f.querySelectorAll('.pc')];
+    });
+    bob();
+  }
+
+  // gentle float on every printed frame
+  let bobs = [];
+  function bob() {
+    bobs.forEach(a => a.cancel()); bobs = [];
+    if (calm) return;
+    slides.forEach(sl => sl.pcs.forEach((p, j) => {
+      const i = p.querySelector('i'), amp = 6 + (j % 3) * 3;
+      bobs.push(i.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: `translateY(${-amp}px) rotate(${j % 2 ? 1.5 : -1.5}deg)` }],
+        { duration: 2600 + j * 370, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out', delay: -j * 400 }));
+    }));
+  }
+
+  /* tabs */
+  const tabs = $('tabs');
+  const tabBtns = RUBROS.map((r, i) => { const b = document.createElement('button'); b.textContent = r.word; b.onclick = () => go(i); tabs.append(b); return b; });
+
+  /* state + transition */
+  let cur = 0, busy = false;
+  const ease = 'cubic-bezier(.77,0,.18,1)';
+  function chrome(i, dir) {
+    const r = RUBROS[i];
+    document.documentElement.style.setProperty('--cur', r.bg); document.body.style.background = r.bg;
+    tabBtns.forEach((b, k) => b.classList.toggle('on', k === i));
+    $('count').textContent = `${i + 1} / ${N}`;
+    $('ctaT').textContent = `Quiero un video de ${r.word.toLowerCase()}`;
+    $('cta').href = `https://wa.me/5492302219422?text=${encodeURIComponent(`Hola Danilo, quiero videos para ${r.ask}.`)}`;
+    [['who', r.who], ['what', r.what]].forEach(([id, t]) => {
+      const el = $(id), old = el.firstChild, sp = document.createElement('span'); sp.textContent = t;
+      if (!old || calm) { el.replaceChildren(sp); return; }
+      sp.style.cssText = 'position:absolute;left:0;top:0;white-space:nowrap'; el.append(sp);
+      const o = { duration: 700, easing: ease, fill: 'both' };
+      old.animate([{ transform: 'none' }, { transform: 'translateY(-110%)' }], o).onfinish = () => old.remove();
+      sp.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], o).onfinish = () => { sp.style.cssText = ''; };
+    });
+  }
+  function playOnly(i) {
+    slides.forEach((sl, k) => { if (k === i) { sl.v.preload = 'auto'; sl.v.play().catch(() => {}); } else sl.v.pause(); });
+    const nx = slides[(i + 1) % N].v; if (nx.preload === 'none') nx.preload = 'metadata';
+  }
+  function go(n, dir) {
+    n = ((n % N) + N) % N;
+    if (n === cur || busy) return;
+    dir = dir || (n > cur ? 1 : -1);
+    busy = true;
+    const a = slides[cur], b = slides[n], u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u'));
+    b.s.classList.add('on'); b.s.style.zIndex = 2; a.s.style.zIndex = 1;
+    chrome(n, dir); playOnly(n);
+    const D = calm ? 1 : 1050;
+    const from = dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+    b.s.animate([{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }], { duration: D, easing: ease, fill: 'both' });
+    // outgoing content drifts away, incoming layers arrive with parallax (word slowest, corners fastest)
+    const OUT = [-160, -120, -230, -300, -420], IN = [520, 300, 380, 620, 860];
+    a.lays.forEach((l, k) => l.animate([{ transform: 'none' }, { transform: `translateX(${dir * OUT[k] * u}px)` }], { duration: D, easing: ease, fill: 'both' }));
+    let done;
+    b.lays.forEach((l, k) => { done = l.animate([{ transform: `translateX(${dir * IN[k] * u}px)` }, { transform: 'none' }], { duration: D + k * 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }); });
+    setTimeout(() => {
+      a.s.classList.remove('on'); a.s.style.zIndex = ''; b.s.style.zIndex = '';
+      a.lays.forEach(l => l.getAnimations().forEach(x => x.cancel()));
+      b.s.getAnimations().forEach(x => x.cancel());
+      cur = n; busy = false;
+    }, D + 40);
+  }
+
+  /* input */
+  $('prev').onclick = () => go(cur - 1, -1);
+  $('next').onclick = () => go(cur + 1, 1);
+  addEventListener('keydown', e => {
+    if ($('lb').open) return;
+    if (e.key === 'ArrowRight') go(cur + 1, 1);
+    if (e.key === 'ArrowLeft') go(cur - 1, -1);
+  });
+  let wheelLock = 0;
+  addEventListener('wheel', e => {
+    if ($('lb').open) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(d) < 12 || performance.now() < wheelLock) return;
+    wheelLock = performance.now() + 1200; go(cur + Math.sign(d), Math.sign(d));
+  }, { passive: true });
+  let sx = 0, sy = 0, wasDrag = false;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; wasDrag = false; });
+  stage.addEventListener('pointerup', e => {
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sy)) { wasDrag = true; go(cur - Math.sign(dx), -Math.sign(dx)); }
+  });
+  // pointer parallax on the printed frames
+  let tx = 0, ty = 0, px = 0, py = 0;
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
+  (function par() {
+    px += (tx - px) * .06; py += (ty - py) * .06;
+    if (!calm) slides[cur].pcs.forEach(p => { const d = +p.dataset.depth; p.style.transform = `translate(${-px * 26 * d}px,${-py * 18 * d}px) rotate(${p.dataset.rot}deg)`; });
+    requestAnimationFrame(par);
+  })();
+
+  /* full video */
+  const lb = $('lb'), lbV = $('lbV');
+  function openFull(i) { lbV.src = A + RUBROS[i].full; lbV.muted = false; lb.showModal(); lbV.play().catch(() => {}); slides[cur].v.pause(); }
+  const close = () => { lbV.pause(); lbV.removeAttribute('src'); lbV.load(); lb.close(); slides[cur].v.play().catch(() => {}); };
+  $('lbX').onclick = close; lb.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+  slides[0].s.classList.add('on'); chrome(0, 1); place(); playOnly(0);
+  addEventListener('resize', place);
+  document.fonts && document.fonts.ready.then(place);
+})();
+</script>
+</body>
+</html>
