@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danilo Hurwitz · Fanzine n.º 1</title>
+<meta name="description" content="Fanzine de Danilo Hurwitz: estudiante de Medicina y editor de reels y anuncios para marcas de salud, bienestar y fitness.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Gochi+Hand&family=Noto+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
+<style>
+html, body { background: #f6f1e7; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #f6f1e7; --ink: #1c1b22; --pink: #ff48b0; --blue: #0078bf; --yellow: #ffe800; --green: #00a95c; --orange: #ff6c2f;
+  --disp: 'Archivo Black', 'Arial Black', sans-serif; --type: 'Courier Prime', 'Courier New', monospace; --hand: 'Gochi Hand', cursive;
+  --pad: clamp(20px, 4vw, 60px); --out: cubic-bezier(.16, 1, .3, 1);
+}
+body { font-family: var(--type); color: var(--ink); font-size: 17.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img, video, svg { display: block; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .3 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+/* riso misregistration: blue ink with a pink plate slightly off */
+.riso { font-family: var(--disp); text-transform: uppercase; color: var(--blue); text-shadow: .05em .035em 0 var(--pink); letter-spacing: -.01em; }
+h2.riso { font-size: clamp(44px, 6.6vw, 96px); line-height: .92; }
+.hand { font-family: var(--hand); }
+.kick { display: inline-block; padding: 4px 10px 3px; background: var(--ink); color: var(--paper); font: 700 14px/1.2 var(--type); text-transform: uppercase; letter-spacing: .04em; transform: rotate(-2deg); margin-bottom: 18px; }
+.tape { position: absolute; width: 96px; height: 28px; background: rgba(255,232,0,.72); mix-blend-mode: multiply; z-index: 3; clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px; font: 400 17px/1 var(--disp); text-transform: uppercase; letter-spacing: .01em; border: 3px solid var(--ink); background: var(--yellow); box-shadow: 5px 5px 0 var(--ink); transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.btn--p { background: var(--pink); }
+.btn--w { background: #fff; }
+.rv { opacity: 0; transform: translateY(26px) rotate(var(--r, 0deg)); transition: opacity .8s var(--out), transform .8s var(--out); }
+.rv.in { opacity: 1; transform: rotate(var(--r, 0deg)); }
+
+/* NAV */
+.nav { position: relative; z-index: 20; }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 22px; padding-bottom: 10px; }
+.issue { font: 700 14px/1.25 var(--type); text-transform: uppercase; }
+.issue b { display: block; font: 400 22px/1 var(--disp); color: var(--pink); }
+.nav ul { display: flex; gap: 22px; list-style: none; font: 700 16px/1 var(--type); text-transform: uppercase; }
+.nav ul a { border-bottom: 3px solid transparent; } .nav ul a:hover { border-color: var(--pink); }
+.nav .btn { height: 46px; padding: 0 16px; font-size: 15px; }
+
+/* HERO */
+.hero { position: relative; min-height: calc(100svh - 80px); overflow: hidden; display: flex; flex-direction: column; }
+.name { position: relative; z-index: 1; margin-top: clamp(10px, 2vh, 30px); text-align: center; font: 400 clamp(60px, 17.4vw, 280px)/.8 var(--disp); text-transform: uppercase; letter-spacing: -.03em; white-space: nowrap; pointer-events: none; }
+.name .p { display: block; color: var(--pink); mix-blend-mode: multiply; }
+.name .b { display: block; color: var(--blue); mix-blend-mode: multiply; margin-top: -.08em; transform: translateX(.04em); }
+.me { position: absolute; z-index: 2; left: 50%; bottom: 0; width: clamp(300px, 34vw, 500px); margin-left: calc(clamp(300px, 34vw, 500px) / -2); will-change: transform; }
+.me .duo { position: relative; aspect-ratio: 819 / 900; }
+.me img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.me .base { filter: grayscale(1) contrast(1.25) brightness(1.08); mix-blend-mode: multiply; }
+.me .tint { background: var(--orange); mix-blend-mode: multiply; position: absolute; inset: 0;
+  -webkit-mask: url(../assets/landings/danilo-cut.webp) center / contain no-repeat; mask: url(../assets/landings/danilo-cut.webp) center / contain no-repeat; opacity: .55; }
+.me .dots { position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,120,191,.55) 1.4px, transparent 1.8px) 0 0 / 6px 6px; mix-blend-mode: multiply;
+  -webkit-mask: url(../assets/landings/danilo-cut.webp) center / contain no-repeat; mask: url(../assets/landings/danilo-cut.webp) center / contain no-repeat; }
+.stk { position: absolute; z-index: 4; will-change: transform; }
+.stk .card { padding: 10px 14px; border: 3px solid var(--ink); background: var(--c, #fff); font: 400 clamp(15px, 1.3vw, 19px)/1.1 var(--disp); text-transform: uppercase; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; transform: rotate(var(--rot)); }
+.stk .card small { display: block; margin-top: 4px; font: 700 12.5px/1.2 var(--type); text-transform: none; }
+.stk .pol { width: clamp(110px, 10vw, 150px); padding: 8px 8px 26px; background: #fff; box-shadow: 0 10px 20px -10px rgba(0,0,0,.45); transform: rotate(var(--rot)); position: relative; }
+.stk .pol img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(1.15); }
+.stk .pol span { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: 400 16px/1 var(--hand); }
+.hero-foot { position: relative; z-index: 5; margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-bottom: clamp(20px, 4vh, 40px); }
+.hero-foot p { max-width: 330px; font: 700 18px/1.4 var(--type); background: var(--paper); padding: 6px 8px; }
+.hero-foot p mark { background: var(--yellow); padding: 0 3px; }
+
+/* MARQUEE */
+.strip { position: relative; z-index: 5; background: var(--yellow); border-block: 3px solid var(--ink); transform: rotate(-1.6deg); margin: 10px -20px 0; overflow: hidden; }
+.strip div { display: flex; width: max-content; animation: run 28s linear infinite; }
+.strip span { padding: 12px 22px; font: 400 22px/1 var(--disp); text-transform: uppercase; white-space: nowrap; }
+.strip span:nth-child(3n+2) { color: var(--pink); } .strip span:nth-child(3n) { color: var(--blue); }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* SOBRE MÍ */
+.about { padding: clamp(90px, 12vw, 160px) 0; }
+.about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.about .copy p { margin-top: 16px; }
+.about .copy p:first-of-type { margin-top: 24px; font-size: 20px; }
+.about mark { background: linear-gradient(transparent 55%, rgba(255,72,176,.45) 55%); }
+.collage { position: relative; height: clamp(460px, 44vw, 560px); }
+.collage .photo { position: absolute; left: 8%; top: 4%; width: 64%; padding: 12px 12px 40px; background: #fff; box-shadow: 0 20px 30px -18px rgba(0,0,0,.5); transform: rotate(-4deg); }
+.collage .photo .sq { position: relative; aspect-ratio: 1; background: var(--yellow); overflow: hidden; }
+.collage .photo img { position: absolute; left: 50%; bottom: 0; width: 92%; transform: translateX(-50%); }
+.collage .photo span { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 400 22px/1 var(--hand); }
+.hello { position: absolute; padding: 10px 16px; border: 3px solid var(--ink); background: var(--c); font: 400 30px/1 var(--disp); box-shadow: 4px 4px 0 var(--ink); transform: rotate(var(--rot)); }
+.hello small { display: block; margin-top: 4px; font: 700 12px/1 var(--type); }
+.hello[lang="he"] { font-family: 'Noto Sans Hebrew', sans-serif; font-weight: 700; direction: rtl; }
+.scrib { position: absolute; font: 400 24px/1.1 var(--hand); color: var(--pink); transform: rotate(var(--rot)); }
+
+/* TRABAJOS */
+.works { padding: clamp(70px, 10vw, 130px) 0; background: var(--blue); color: var(--paper); position: relative; overflow: hidden; }
+.works .riso { color: var(--yellow); text-shadow: .05em .035em 0 var(--pink); }
+.works .kick { background: var(--yellow); color: var(--ink); }
+.works .lead { max-width: 560px; margin-top: 18px; color: rgba(246,241,231,.9); }
+.board { margin-top: 56px; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(18px, 2.6vw, 36px) clamp(14px, 2vw, 26px); }
+.reel { position: relative; padding: 9px 9px 44px; background: var(--paper); color: var(--ink); box-shadow: 0 16px 24px -14px rgba(0,0,0,.6); transform: rotate(var(--rot)); transition: transform .35s var(--out); cursor: pointer; text-align: left; }
+.reel:hover, .reel:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.04); z-index: 4; }
+.reel { display: block; width: 100%; }
+.reel .scr { display: block; position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: #ccc; }
+.reel .scr img, .reel .scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel .scr video { opacity: 0; transition: opacity .25s; }
+.reel.live .scr video { opacity: 1; }
+.reel b { position: absolute; left: 10px; right: 10px; bottom: 21px; font: 400 15px/1 var(--disp); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reel i { position: absolute; left: 10px; right: 10px; bottom: 6px; font: 400 15px/1 var(--hand); font-style: normal; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reel .tape { top: -12px; left: 50%; margin-left: -48px; transform: rotate(calc(var(--rot) * -2)); }
+.works .scrib { color: var(--yellow); }
+
+/* PROCESO */
+.steps-sec { padding: clamp(90px, 12vw, 160px) 0; }
+.steps { margin-top: 46px; display: grid; gap: 18px; counter-reset: s; }
+.step { position: relative; display: grid; grid-template-columns: 140px 1fr auto; gap: 26px; align-items: center; padding: 22px 28px; background: #fff; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--c); transform: rotate(var(--r)); }
+.step .n { font: 400 110px/.8 var(--disp); color: var(--c); text-shadow: 4px 3px 0 var(--ink); }
+.step h3 { font: 400 28px/1.05 var(--disp); text-transform: uppercase; }
+.step p { margin-top: 6px; }
+.step .when { font: 400 22px/1 var(--hand); padding: 8px 12px; background: var(--yellow); transform: rotate(3deg); white-space: nowrap; }
+
+/* PRECIOS */
+.price-sec { padding: clamp(80px, 11vw, 140px) 0; background: var(--pink); position: relative; overflow: hidden; }
+.price-sec .riso { color: var(--ink); text-shadow: .05em .035em 0 var(--yellow); }
+.price-sec .kick { background: var(--yellow); color: var(--ink); }
+.burst-row { margin-top: 50px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.burst { position: relative; display: grid; place-items: center; text-align: center; aspect-ratio: 1; padding: 22%; color: var(--ink); transform: rotate(var(--rot)); transition: transform .5s var(--out); }
+.burst:hover { transform: rotate(calc(var(--rot) + 8deg)) scale(1.05); }
+.burst svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.burst svg path { fill: var(--c); stroke: var(--ink); stroke-width: 3; }
+.burst > div { position: relative; }
+.burst h3 { font: 400 clamp(16px, 1.5vw, 21px)/1.05 var(--disp); text-transform: uppercase; }
+.burst .pr { display: block; margin: 8px 0 6px; font: 400 clamp(34px, 3.6vw, 52px)/.9 var(--disp); }
+.burst .pr small { display: block; font: 700 13px/1 var(--type); margin-bottom: 4px; }
+.burst p { font: 700 13px/1.25 var(--type); }
+.price-foot { margin-top: 36px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-weight: 700; }
+.price-foot a { background: var(--ink); color: var(--paper); padding: 6px 12px; }
+
+/* RESEÑAS */
+.rev-sec { padding: clamp(90px, 12vw, 160px) 0; }
+.bubbles { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; align-items: start; }
+.bub { position: relative; padding: 26px 24px; background: var(--c); border: 3px solid var(--ink); border-radius: 28px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(var(--r)); }
+.bub::after { content: ''; position: absolute; left: 40px; bottom: -26px; width: 34px; height: 26px; background: var(--c); border: 3px solid var(--ink); border-top: 0; clip-path: polygon(0 0, 100% 0, 0 100%); border-right: 0; }
+.bub blockquote { font: 700 18px/1.45 var(--type); }
+.bub cite { display: block; margin-top: 14px; font: 400 19px/1.2 var(--hand); font-style: normal; }
+.rev-note { margin-top: 56px; font-size: 14px; }
+
+/* GRATIS */
+.free-sec { padding: 0 0 clamp(90px, 12vw, 160px); }
+.coupons { margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.coupon { position: relative; padding: 30px; border: 3px dashed var(--ink); background: var(--c); }
+.coupon::before { content: '✂'; position: absolute; top: -18px; left: 26px; font-size: 26px; line-height: 1; background: var(--paper); padding: 0 6px; }
+.coupon .ttl { font: 400 34px/1 var(--disp); text-transform: uppercase; }
+.coupon .tag { display: inline-block; margin-top: 10px; font: 400 20px/1 var(--hand); padding: 4px 10px; background: #fff; transform: rotate(-2deg); }
+.coupon p { margin-top: 14px; }
+.coupon .btn { margin-top: 22px; }
+
+/* CONTACTO */
+.final { position: relative; padding: clamp(90px, 12vw, 160px) 0 clamp(70px, 9vw, 110px); background: var(--yellow); overflow: hidden; text-align: center; border-top: 3px solid var(--ink); }
+.final .big { font: 400 clamp(70px, 15vw, 230px)/.8 var(--disp); text-transform: uppercase; letter-spacing: -.03em; }
+.final .big span { display: inline-block; color: var(--pink); mix-blend-mode: multiply; transform: rotate(var(--r)); }
+.final .big span:nth-child(even) { color: var(--blue); }
+.final p { max-width: 560px; margin: 26px auto 0; font-weight: 700; font-size: 19px; }
+.final .ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+footer { background: var(--ink); color: var(--paper); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; font-size: 15px; }
+footer a:hover { color: var(--yellow); }
+
+dialog { margin: auto; border: 0; padding: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+dialog::backdrop { background: rgba(0,60,100,.9); }
+.lb { display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; }
+.lb video { height: min(80svh, 860px); max-width: 92vw; background: #000; border: 8px solid var(--paper); }
+.lb p { font: 400 26px/1 var(--hand); }
+.lb .row { display: flex; gap: 12px; }
+.lb .row .btn { height: 46px; font-size: 14px; color: var(--ink); }
+
+@media (max-width: 980px) {
+  .nav ul { display: none; }
+  .about .wrap { grid-template-columns: 1fr; }
+  .board { grid-template-columns: repeat(3, 1fr); }
+  .step { grid-template-columns: 90px 1fr; } .step .when { grid-column: 2; justify-self: start; } .step .n { font-size: 80px; }
+  .burst-row { grid-template-columns: 1fr 1fr; }
+  .bubbles, .coupons { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .nav .btn { display: none; }
+  .hero { min-height: 640px; }
+  .name { margin-top: 30px; }
+  .stk.hide-sm { display: none; }
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hero-foot p { font-size: 16px; }
+  .board { grid-template-columns: 1fr 1fr; }
+  .step { grid-template-columns: 1fr; gap: 10px; } .step .when { grid-column: 1; } .step .n { font-size: 70px; }
+  .collage { height: 440px; }
+  .hero { min-height: 780px; }
+  .me { width: 320px; margin-left: -160px; bottom: 170px; }
+  .hero-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+  .stk .card { font-size: 13px; padding: 7px 10px; } .stk .card small { font-size: 11px; }
+  .stk[data-d="1.4"] { left: 4% !important; top: 232px !important; }
+  .stk[data-d="-1"] { right: 3% !important; top: 468px !important; }
+  .burst-row { gap: 10px; }
+  .burst { min-width: 0; padding: 19%; }
+  .burst h3 { font-size: 13px; } .burst .pr { font-size: 30px; margin: 5px 0 4px; } .burst p { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; }
+  .strip div { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="issue" href="../">Fanzine n.º 1 · Dic 2026<b>Danilo Hurwitz</b></a>
+    <nav aria-label="Secciones"><ul><li><a href="#hola">Sobre mí</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#precios">Precios</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+    <a class="btn" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20vi%20tu%20fanzine%20y%20quiero%20videos." target="_blank" rel="noopener">Escribime</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <h1 class="name" aria-label="Danilo Hurwitz, editor de video"><span class="p" aria-hidden="true">Danilo</span><span class="b" aria-hidden="true">Hurwitz</span></h1>
+  <div class="me" id="me"><div class="duo"><img class="base" src="../assets/landings/danilo-cut.webp" alt="Danilo Hurwitz"><span class="tint"></span><span class="dots"></span></div></div>
+
+  <div class="stk" data-d="1.4" style="left:6%;top:30%"><div class="card" style="--c: var(--yellow); --rot: -6deg">Estudio Medicina<small>3.er año · UNMdP</small></div></div>
+  <div class="stk" data-d="-1" style="right:6%;top:26%"><div class="card" style="--c: var(--pink); --rot: 5deg">Edito video<small>desde 2023, entre clases</small></div></div>
+  <div class="stk hide-sm" data-d="2" style="left:15%;top:58%"><div class="pol" style="--rot: -8deg"><span class="tape" style="top:-12px;left:26px"></span><img src="../assets/landings/stills/inazio-1.webp" alt=""><span>Inazio · 238K</span></div></div>
+  <div class="stk hide-sm" data-d="-1.6" style="right:14%;top:54%"><div class="pol" style="--rot: 7deg"><span class="tape" style="top:-12px;left:30px"></span><img src="../assets/landings/stills/ene-2.webp" alt=""><span>ené · salud</span></div></div>
+  <div class="stk hide-sm" data-d=".8" style="right:30%;top:16%"><div class="card" style="--c: #fff; --rot: -3deg">ES · EN · HE</div></div>
+
+  <div class="wrap hero-foot">
+    <p>Edito <mark>reels y anuncios</mark> para marcas de salud, bienestar y fitness. Si una frase suena a promesa médica, te aviso antes de publicarla.</p>
+    <a class="btn btn--p" href="#trabajos">Mirá lo que edité ↓</a>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+<section class="about" id="hola" aria-labelledby="h-ab">
+  <div class="wrap">
+    <div class="copy rv">
+      <span class="kick">Pág. 2 · Sobre mí</span>
+      <h2 class="riso" id="h-ab">Hola, soy Danilo.</h2>
+      <p>Tengo 21 años, estudio <mark>Medicina en la UNMdP</mark> y edito video desde 2023. Empecé freelanceando entre clases.</p>
+      <p>Edité anuncios para ené y para Inazio Coach, una cuenta de fitness de 238K seguidores, y contenido de marca para Cosami, una empresa española fundada en 1964. Además trabajo como content specialist en ICUC Social, con marcas internacionales.</p>
+      <p>Soy <mark>Top Rated Plus en Upwork</mark>, con 100% de Job Success, y trabajo desde Mar del Plata para clientes en España, Estados Unidos, Israel y Latinoamérica.</p>
+      <p>Hablo español nativo, inglés (lo aprendí por mi cuenta a los 7 años) y hebreo oral: viví 6 años en Israel.</p>
+    </div>
+    <div class="collage rv" style="--r: 0deg">
+      <figure class="photo"><span class="tape" style="top:-14px;left:40%"></span><div class="sq"><img src="../assets/landings/danilo-cut.webp" alt="Danilo Hurwitz" loading="lazy"></div><span>yo, en Mar del Plata</span></figure>
+      <div class="hello" style="--c: var(--pink); --rot: -8deg; left: 0; bottom: 18%">¡Hola!<small>español</small></div>
+      <div class="hello" style="--c: var(--yellow); --rot: 6deg; right: 2%; top: 22%">Hello!<small>inglés</small></div>
+      <div class="hello" lang="he" style="--c: #8fd3ff; --rot: -4deg; right: 10%; bottom: 6%">שלום!<small style="direction:ltr;font-family:var(--type)">hebreo</small></div>
+      <span class="scrib" style="--rot: -6deg; left: 52%; bottom: 0">← 3 idiomas, cero vueltas</span>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="trabajos" aria-labelledby="h-wo">
+  <div class="wrap">
+    <span class="kick">Pág. 3 · Trabajos</span>
+    <h2 class="riso" id="h-wo">Lo que edité.</h2>
+    <p class="lead">Diez videos para clientes reales, pegados con cinta. Pasá el mouse para verlos moverse y tocá uno para escucharlo.</p>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<section class="steps-sec" aria-labelledby="h-st">
+  <div class="wrap">
+    <span class="kick">Pág. 4 · Cómo trabajo</span>
+    <h2 class="riso" id="h-st">Cuatro pasos,<br>siempre iguales.</h2>
+    <div class="steps">
+      <div class="step rv" style="--c: var(--pink); --r: -.6deg"><span class="n">1</span><div><h3>Brief por WhatsApp</h3><p>Me contás qué necesitás. Sin formularios ni reuniones de más. Si hace falta una llamada, la hacemos.</p></div><span class="when">día 0</span></div>
+      <div class="step rv" style="--c: var(--blue); --r: .5deg"><span class="n">2</span><div><h3>Propuesta clara</h3><p>Presupuesto, plazos y alcance, sin letra chica. Si no encaja, no pasa nada.</p></div><span class="when">en menos de 4 h</span></div>
+      <div class="step rv" style="--c: var(--yellow); --r: -.4deg"><span class="n">3</span><div><h3>Primera versión</h3><p>O en 24-72 h si es urgente. Te hablo mientras trabajo: no desaparezco.</p></div><span class="when">5 a 7 días</span></div>
+      <div class="step rv" style="--c: var(--green); --r: .6deg"><span class="n">4</span><div><h3>Ajustes y entrega</h3><p>Revisiones incluidas hasta que quede bien, en todos los formatos que necesites.</p></div><span class="when">listo para publicar</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="price-sec" id="precios" aria-labelledby="h-pr">
+  <div class="wrap">
+    <span class="kick">Pág. 5 · Precios en USD</span>
+    <h2 class="riso" id="h-pr">Precios claros,<br>sin letra chica.</h2>
+    <div class="burst-row" id="bursts">
+      <div class="burst rv" style="--c: var(--yellow); --rot: -6deg"><div><h3>Reel sencillo</h3><span class="pr"><small>USD</small>15–20</span><p>Cortes, subtítulos y transiciones</p></div></div>
+      <div class="burst rv" style="--c: #8fd3ff; --rot: 5deg"><div><h3>Reel con motion</h3><span class="pr"><small>USD</small>50–65</span><p>Textos animados y gráficos</p></div></div>
+      <div class="burst rv" style="--c: #fff; --rot: -3deg"><div><h3>Anuncio</h3><span class="pr"><small>USD</small>55–75</span><p>Con versiones para pautar</p></div></div>
+      <div class="burst rv" style="--c: var(--green); --rot: 7deg"><div><h3>4 reels al mes</h3><span class="pr"><small>USD</small>160</span><p>8 por 300 · 12 por 420</p></div></div>
+    </div>
+    <div class="price-foot"><span>Subtítulos desde USD 4 por minuto. Intros de YouTube y videos largos, a medida.</span><a href="../#cotizar">Calculá el precio exacto →</a></div>
+  </div>
+</section>
+
+<section class="rev-sec" aria-labelledby="h-rv">
+  <div class="wrap">
+    <span class="kick">Pág. 6 · Reseñas</span>
+    <h2 class="riso" id="h-rv">Lo que dicen.</h2>
+    <div class="bubbles">
+      <figure class="bub rv" style="--c: var(--yellow); --r: -1.5deg"><blockquote>“Fue un verdadero placer trabajar con Danilo. Gran comunicación, entendimiento rápido de los requerimientos y resultados de alta calidad.”</blockquote><cite>Hebrew Tutorial Video Adaptation · Upwork, junio 2025</cite></figure>
+      <figure class="bub rv" style="--c: #ffc2e3; --r: 1.2deg"><blockquote>“Otra gran experiencia trabajando con Danilo. Muy profesional, comunicativo y entrega excelentes resultados.”</blockquote><cite>Segundo contrato · Upwork, octubre 2025</cite></figure>
+      <figure class="bub rv" style="--c: #8fd3ff; --r: -.8deg"><blockquote>“Danilo hizo un gran trabajo. Muy receptivo, creó un video profesional y se aseguró de que todo se hiciera perfectamente.”</blockquote><cite>Family Video Editing · Upwork, octubre 2024</cite></figure>
+    </div>
+    <p class="rev-note">Reseñas públicas de mi perfil de Upwork, traducidas del inglés.</p>
+  </div>
+</section>
+
+<section class="free-sec" aria-labelledby="h-fr">
+  <div class="wrap">
+    <span class="kick">Pág. 7 · Gratis</span>
+    <h2 class="riso" id="h-fr">Recortá y usá.</h2>
+    <div class="coupons">
+      <div class="coupon rv" style="--c: #fff; --r: -.6deg"><p class="ttl">Guía de grabación</p><span class="tag">PDF · 7 páginas</span><p>Cómo grabar con un celular para que tu material llegue listo para editar: luz, vertical, horizontal, voz en off y cómo mandarme los archivos.</p><a class="btn" href="../assets/Guia_de_grabacion_Danilo_Hurwitz.pdf" target="_blank" rel="noopener">Descargar</a></div>
+      <div class="coupon rv" style="--c: #ffc2e3; --r: .6deg"><p class="ttl">Consulta de 15 minutos</p><span class="tag">sin compromiso</span><p>Me contás qué hacés, a quién le hablás y qué publicás hoy. Vemos qué videos te conviene hacer primero y cómo grabarlos con lo que ya tenés. Es orientación, no una venta.</p><a class="btn btn--w" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20la%20consultor%C3%ADa%20gratis%20de%2015%20minutos." target="_blank" rel="noopener">Pedir mi consulta</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contacto" aria-labelledby="h-fi">
+  <div class="wrap">
+    <h2 class="big" id="h-fi" aria-label="Escribime"><span style="--r:-4deg" aria-hidden="true">Escri</span><span style="--r:3deg" aria-hidden="true">bime</span></h2>
+    <p>Contame qué querés lograr y en menos de 4 horas te mando propuesta con precio y plazos.</p>
+    <div class="ctas">
+      <a class="btn btn--p" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20tengo%20material%20para%20editar." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn--w" href="mailto:ediciones@danilohurwitz.app">ediciones@danilohurwitz.app</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Fanzine n.º 1 · Impreso en Mar del Plata (bueno, casi) · © 2026 Danilo Hurwitz</span><span><a href="../">Portfolio completo</a> · <a href="https://www.upwork.com/freelancers/~0182e74782945244a8" target="_blank" rel="noopener">Upwork ↗</a> · <a href="https://www.linkedin.com/in/danilohurwitz" target="_blank" rel="noopener">LinkedIn ↗</a></span></div></footer>
+
+<dialog id="lb" aria-label="Video con sonido"><div class="lb"><video id="lbV" controls playsinline></video><p id="lbCap"></p><div class="row"><a class="btn" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20un%20video%20as%C3%AD." target="_blank" rel="noopener">Quiero uno así</a><button class="btn btn--w" id="lbX">Cerrar</button></div></div></dialog>
+
+<script>
+(() => {
+  const A = '../assets/', L = A + 'landings/';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const $ = id => document.getElementById(id);
+  const W = [
+    { id: 'ene', name: 'ené', note: 'salud capilar', full: 'ene.mp4' },
+    { id: 'inazio', name: 'Inazio Coach', note: 'fitness, 238K', full: 'Fitness.mp4' },
+    { id: 'cosami', name: 'Cosami', note: 'salsas desde 1964', full: 'Cosami%20Edit2.mp4' },
+    { id: 'sainz', name: 'Clínica Sainz', note: 'odontología', full: 'Sainz.mp4' },
+    { id: 'aura', name: 'Aura Clinic', note: 'estética', full: 'aura.mp4' },
+    { id: 'aitor', name: 'Aitor Zabaleta', note: 'intro de YouTube', full: 'testeo_intro.mp4' },
+    { id: 'mv', name: 'MV Steelframe', note: 'construcción', full: 'Ad1.mp4' },
+    { id: 'colchones', name: 'Colchones', note: 'local de MdP', full: 'colchones.mp4' },
+    { id: 'finanzas', name: 'Finanzas', note: 'creador', full: 'finanza.mp4' },
+    { id: 'gti', name: 'Golf GTI', note: 'edit con música', full: 'gti.mp4' },
+  ];
+  const ROT = [-3, 2, -1.5, 3.5, -2.5, 2.5, -3.5, 1.5, -2, 3];
+
+  /* marquee */
+  const words = ['Reels', 'Anuncios', 'Subtítulos', 'Color', 'Intros de YouTube', 'Español', 'English', 'עברית', 'Salud', 'Fitness', 'Bienestar'];
+  $('strip').innerHTML = [...words, ...words].map(w => `<span>${w} ✦</span>`).join('');
+
+  /* taped reels */
+  const board = $('board');
+  W.forEach((w, i) => {
+    const b = document.createElement('button'); b.className = 'reel'; b.style.setProperty('--rot', ROT[i] + 'deg');
+    b.setAttribute('aria-label', `Ver ${w.name} (${w.note}) con sonido`);
+    b.innerHTML = `<span class="tape"></span><span class="scr"><img src="${L}loops/${w.id}.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" src="${L}loops/${w.id}.mp4"></video></span><b>${w.name}</b><i>${w.note}</i>`;
+    const v = b.querySelector('video');
+    const on = () => { if (calm) return; v.play().then(() => b.classList.add('live')).catch(() => {}); };
+    const off = () => { v.pause(); b.classList.remove('live'); };
+    if (fine) { b.addEventListener('pointerenter', on); b.addEventListener('pointerleave', off); }
+    b.onclick = () => openFull(i);
+    board.append(b);
+  });
+  // on touch screens the reels play while they are on screen
+  if (!fine && !calm) {
+    const vo = new IntersectionObserver(es => es.forEach(e => { const b = e.target, v = b.querySelector('video'); if (e.isIntersecting) v.play().then(() => b.classList.add('live')).catch(() => {}); else { v.pause(); b.classList.remove('live'); } }), { threshold: .6 });
+    board.querySelectorAll('.reel').forEach(b => vo.observe(b));
+  }
+
+  /* starburst price stickers */
+  const star = (() => { let d = ''; const n = 18; for (let k = 0; k < n * 2; k++) { const a = k / (n * 2) * Math.PI * 2 - Math.PI / 2, r = k % 2 ? 41 : 49; d += (k ? 'L' : 'M') + (50 + Math.cos(a) * r).toFixed(2) + ' ' + (50 + Math.sin(a) * r).toFixed(2); } return d + 'Z'; })();
+  document.querySelectorAll('.burst').forEach(b => b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${star}" vector-effect="non-scaling-stroke"/></svg>`));
+
+  /* magnetic portrait + floating stickers */
+  const me = $('me'), stks = [...document.querySelectorAll('.stk')], hero = $('hero');
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
+  hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+  const t0 = performance.now();
+  (function loop(now) {
+    cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+    if (!calm) {
+      me.style.transform = `translate(${cx * 46}px, ${cy * 18}px) rotate(${cx * 3}deg)`;
+      const t = (now - t0) / 1000;
+      stks.forEach((s, k) => { const d = +s.dataset.d; s.style.transform = `translate(${-cx * 40 * d}px, ${-cy * 30 * d + Math.sin(t * .9 + k * 1.7) * 6}px)`; });
+    }
+    requestAnimationFrame(loop);
+  })(t0);
+
+  /* lightbox */
+  const lb = $('lb'), lbV = $('lbV');
+  function openFull(i) { const w = W[i]; board.querySelectorAll('video').forEach(v => v.pause()); lbV.src = A + w.full; lbV.muted = false; $('lbCap').textContent = `${w.name} · ${w.note}`; lb.showModal(); lbV.play().catch(() => {}); }
+  const close = () => { lbV.pause(); lbV.removeAttribute('src'); lbV.load(); lb.close(); };
+  $('lbX').onclick = close; lb.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+  /* reveals */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
