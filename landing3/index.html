@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videoclub Hurwitz · Edición de video</title>
+<meta name="description" content="Los trabajos de Danilo Hurwitz, editor de video, en un estante de cassettes. Reels y anuncios para marcas de salud, fitness y negocios.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+html, body { background: #ece8df; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #ece8df;
+  --sheet: #f4f1ea;
+  --ink: #161513;
+  --muted: #6f6a60;
+  --cobalt: #1f3fb0;
+  --rule: rgba(22,21,19,.9);
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --H: min(46vh, 31vw);
+  --sans: 'Inter Tight', system-ui, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --cond: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+}
+body { height: 100svh; overflow: hidden; font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+@media (pointer: fine) { html, body, button, a, .tape { cursor: none; } }
+
+.lbl { font: 600 10.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+.box { display: inline-flex; align-items: center; height: 23px; padding: 0 9px; border: 1px solid var(--rule); white-space: nowrap; }
+
+/* grain over everything but the detail sheet */
+.grain { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .55; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* top bar */
+.top { position: fixed; inset: 0 0 auto; height: 84px; padding: 0 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 30; }
+.top > :first-child { justify-self: start; }
+.top > :last-child { justify-self: end; }
+.logo { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--cobalt); }
+.logo b { font: 900 27px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+.logo span { font: 600 9px/1 var(--sans); letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; }
+.top a.box:hover { background: var(--ink); color: var(--paper); }
+
+/* genre tabs */
+.tabs { position: fixed; z-index: 20; left: 50%; transform: translateX(-50%); top: calc(50% - var(--H) / 2 - 86px); display: flex; }
+.tabs button { position: relative; z-index: 1; height: 23px; padding: 0 11px; border: 1px solid var(--rule); margin-left: -1px; transition: color .45s; }
+.tabs button.on { color: #fff; }
+.tabs .ind { position: absolute; top: 0; left: 0; height: 23px; background: var(--cobalt); transition: transform .6s var(--ease), width .6s var(--ease); }
+
+/* shelf */
+.shelf { position: fixed; left: 0; right: 0; top: calc(50% - var(--H) / 2 - 40px); height: calc(var(--H) + 80px); perspective: 2200px; perspective-origin: 50% 50%; touch-action: pan-y; z-index: 10; }
+.stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.tape { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.face { position: absolute; top: calc(var(--Hpx) / -2); height: var(--Hpx); backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 2px; overflow: hidden; }
+.face::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); pointer-events: none; }
+
+/* spine */
+.sp { width: var(--ws); left: calc(var(--ws) / -2); transform: translateZ(calc(var(--d) / 2)); background: var(--card); display: flex; flex-direction: column; align-items: center; padding: calc(var(--ws) * .09) calc(var(--ws) * .1); gap: calc(var(--ws) * .1);
+  box-shadow: inset 0 0 0 1px rgba(22,21,19,.18), inset 0 0 calc(var(--ws) * .3) rgba(80,60,30,.16); }
+.sp .art { width: 100%; aspect-ratio: 1; flex: none; }
+.sp .band { flex: 1; width: 100%; background: var(--spot); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sp .band b { writing-mode: vertical-rl; transform: rotate(180deg); font: 900 calc(var(--ws) * .5)/1 var(--cond); letter-spacing: .04em; text-transform: uppercase; color: var(--card); white-space: nowrap; }
+.sp .who { font: 700 calc(var(--ws) * .15)/1 var(--cond); letter-spacing: .08em; }
+.sp .vhs { font: 900 calc(var(--ws) * .16)/1 var(--cond); padding: 2px 3px; border: 1.5px solid var(--ink); }
+
+/* cover */
+.cv { width: var(--d); left: calc(var(--d) / -2); transform: rotateY(90deg) translateZ(calc(var(--ws) / 2)); background: var(--card); display: flex; flex-direction: column; padding: calc(var(--d) * .06);
+  box-shadow: 0 30px 60px -28px rgba(20,16,10,.55), inset 0 0 0 1px rgba(22,21,19,.18), inset 0 0 calc(var(--d) * .12) rgba(80,60,30,.18); }
+.cv .by { font: 600 calc(var(--d) * .034)/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+.cv .ttl { margin: calc(var(--d) * .035) 0 calc(var(--d) * .04); font: 900 calc(var(--d) * var(--ts, .2))/.86 var(--cond); letter-spacing: -.005em; text-transform: uppercase; text-align: center; color: var(--spot); }
+.cv .art { flex: 1; min-height: 0; }
+.cv .foot { display: flex; justify-content: space-between; align-items: end; margin-top: calc(var(--d) * .045); }
+.cv .foot .g { font: 600 calc(var(--d) * .033)/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 3px 5px; border: 1px solid var(--ink); }
+.cv .foot .vhs { font: 900 calc(var(--d) * .085)/1 var(--cond); padding: 1px 5px; border: 2px solid var(--ink); }
+/* duotone print: grey photo multiplied onto the spot colour, then ink in the shadows */
+.art { position: relative; background: var(--spot); overflow: hidden; }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.35) brightness(1.08); mix-blend-mode: multiply; }
+.art::after { content: ''; position: absolute; inset: 0; background: var(--card); mix-blend-mode: lighten; opacity: .18; }
+
+/* play ring */
+.play { position: fixed; z-index: 22; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 1px solid var(--cobalt); color: var(--cobalt); background: rgba(236,232,223,.8); display: grid; place-items: center; transform: scale(0); }
+.play svg { width: 13px; height: 13px; margin-left: 2px; }
+
+/* caption */
+.cap { position: fixed; z-index: 15; left: 50%; transform: translateX(-50%); top: calc(50% + var(--H) / 2 + 30px); display: flex; flex-direction: column; align-items: center; gap: 9px; pointer-events: none; }
+.mask { position: relative; overflow: hidden; width: min(92vw, 760px); text-align: center; }
+.mask > span { display: block; }
+.mask > span + span { position: absolute; inset: 0; }
+.cap .t { font: 400 31px/1.12 var(--serif); letter-spacing: -.01em; }
+.cap .s { color: var(--cobalt); font-weight: 500; }
+.cap .y { font: 500 11px/1 var(--sans); letter-spacing: .08em; }
+
+.arrow { position: fixed; z-index: 16; top: calc(50% + var(--H) / 2 + 36px); width: 44px; height: 44px; display: grid; place-items: center; }
+.arrow svg { width: 18px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.arrow.l { left: 20px; } .arrow.r { right: 20px; }
+
+.foot { position: fixed; z-index: 16; left: 32px; right: 32px; bottom: 26px; display: flex; justify-content: space-between; align-items: center; }
+.foot nav { display: flex; gap: 18px; }
+.foot nav a:hover { color: var(--cobalt); }
+
+/* cursor */
+.cur { position: fixed; left: 0; top: 0; z-index: 100; width: 58px; height: 58px; margin: -29px 0 0 -29px; pointer-events: none; display: none; }
+@media (pointer: fine) { .cur { display: block; } }
+.cur .ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--ink); transition: transform .5s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease); }
+.cur .dot { position: absolute; left: 26px; top: 26px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); transition: transform .4s var(--ease); }
+.cur .txt { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 600 10px/1.25 var(--sans); letter-spacing: .1em; color: #fff; transform: scale(0); transition: transform .45s var(--ease); }
+.cur.spine .ring { transform: scale(.72); }
+.cur.btn .ring { transform: scale(.55); }
+.cur.btn .dot { transform: scale(0); }
+.cur.open .ring { transform: scale(1.75); background: var(--cobalt); border-color: var(--cobalt); }
+.cur.open .dot { transform: scale(0); }
+.cur.open .txt { transform: scale(1); }
+.cur.over-sheet .ring { transform: scale(.55); }
+
+/* detail sheet */
+.detail { position: fixed; inset: 0; z-index: 60; background: var(--sheet); visibility: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; padding: 110px 6vw 56px 7vw; overflow: auto; user-select: text; -webkit-user-select: text; }
+.detail .close { position: absolute; left: 32px; top: 31px; }
+.detail .close:hover { background: var(--ink); color: var(--sheet); }
+.detail .dlogo { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); }
+.dl { align-self: center; max-width: 520px; display: flex; flex-direction: column; gap: 18px; }
+.dl .m { overflow: hidden; }
+.dl .m > * { display: block; }
+.dl h2 { font: 400 clamp(44px, 5.2vw, 82px)/1 var(--serif); letter-spacing: -.025em; }
+.dl .sub { color: var(--cobalt); font-weight: 500; }
+.dl .meta { color: var(--muted); }
+.dl p.syn { font: 400 17px/1.55 var(--serif); max-width: 44ch; }
+.dl p.cred { font: italic 400 15px/1.4 var(--serif); color: var(--muted); }
+.dl .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dl .acts .box { height: 44px; padding: 0 20px; }
+.dl .acts .pri { border-color: var(--cobalt); color: var(--cobalt); }
+.dl .acts .pri:hover { background: var(--cobalt); color: #fff; }
+.dl .acts .box:not(.pri):hover { background: var(--ink); color: var(--sheet); }
+.dr { position: relative; align-self: center; justify-self: center; height: min(100%, 76vh); aspect-ratio: 9 / 16; }
+.dr svg, .dr video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dr video { object-fit: cover; visibility: hidden; background: #000; }
+.dr.live video { visibility: visible; }
+
+@media (max-width: 767px) {
+  :root { --H: min(66vw, 44svh); }
+  .top { height: 64px; padding: 0 16px; }
+  .logo b { font-size: 21px; } .logo span { font-size: 7.5px; }
+  .top .lbl { font-size: 9px; }
+  .top > :last-child { display: none; }
+  .top { grid-template-columns: 1fr auto 1fr; }
+  .tabs { top: calc(50% - var(--H) / 2 - 70px); }
+  .tabs button { padding: 0 7px; font-size: 9px; }
+  .cap .t { font-size: 24px; }
+  .arrow.l { left: 6px; } .arrow.r { right: 6px; }
+  .foot { left: 16px; right: 16px; bottom: 18px; }
+  .foot .lbl { font-size: 9px; }
+  .foot > span { display: none; }
+  .foot { justify-content: center; }
+  .detail { grid-template-columns: 1fr; padding: 84px 22px 40px; gap: 24px; }
+  .detail .close { left: 16px; top: 21px; }
+  .detail .dlogo { display: none; }
+  .dr { order: -1; height: 46svh; }
+  .dl h2 { font-size: 42px; }
+  .dl p.syn { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="box lbl" href="../">← Portfolio</a>
+  <div class="logo" aria-label="Videoclub Hurwitz"><b>Videoclub</b><span>Danilo Hurwitz</span></div>
+  <a class="box lbl" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20un%20video%20para%20mi%20marca." target="_blank" rel="noopener">Pedí el tuyo</a>
+</header>
+
+<nav class="tabs lbl" aria-label="Rubros" id="tabs"><span class="ind" id="ind"></span></nav>
+
+<section class="shelf" id="shelf" aria-label="Estante de trabajos. Arrastrá, usá la rueda o las flechas para recorrerlo.">
+  <div class="stage" id="stage"></div>
+</section>
+
+<button class="play" id="play" aria-label="Abrir trabajo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6-11 6z" fill="currentColor"/></svg></button>
+
+<div class="cap" aria-live="polite">
+  <div class="mask t" id="capT"><span>&nbsp;</span></div>
+  <div class="mask s lbl" id="capS"><span>&nbsp;</span></div>
+  <div class="mask y" id="capY"><span>&nbsp;</span></div>
+</div>
+
+<button class="arrow l" id="prev" aria-label="Trabajo anterior"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M5 1L1 5l4 4M1 5h16"/></svg></button>
+<button class="arrow r" id="next" aria-label="Trabajo siguiente"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M13 1l4 4-4 4M17 5H1"/></svg></button>
+
+<footer class="foot lbl">
+  <span>© 2026 Danilo Hurwitz · Mar del Plata</span>
+  <nav aria-label="Contacto"><a href="https://wa.me/5492302219422" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:ediciones@danilohurwitz.app">Mail</a><a href="../#cotizar">Precios</a></nav>
+</footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <button class="close box lbl" id="close">← Volver al estante</button>
+  <div class="logo dlogo" aria-hidden="true"><b>Videoclub</b><span>Danilo Hurwitz</span></div>
+  <div class="dl">
+    <div class="m"><span class="sub lbl" id="dSub"></span></div>
+    <div class="m"><h2 id="dTitle"></h2></div>
+    <div class="m"><span class="meta lbl" id="dMeta"></span></div>
+    <div class="m"><p class="syn" id="dSyn"></p></div>
+    <div class="m"><p class="cred">Editado por Danilo Hurwitz en Mar del Plata.</p></div>
+    <div class="m"><div class="acts"><button class="box lbl pri" id="dWatch">Ver con sonido</button><a class="box lbl" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20un%20video%20as%C3%AD." target="_blank" rel="noopener">Quiero uno así</a></div></div>
+  </div>
+  <div class="dr" id="dr">
+    <svg viewBox="0 0 360 640" aria-hidden="true">
+      <defs>
+        <filter id="ink" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <mask id="inkm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="760" height="1040"><g filter="url(#ink)" id="blobs" fill="#fff"></g></mask>
+        <clipPath id="pclip"><rect width="360" height="640"/></clipPath>
+      </defs>
+      <g clip-path="url(#pclip)"><image id="dImg" width="360" height="640" preserveAspectRatio="xMidYMid slice" mask="url(#inkm)"/></g>
+    </svg>
+    <video id="dVid" playsinline loop muted></video>
+  </div>
+</div>
+
+<div class="cur" id="cur" aria-hidden="true"><span class="ring"></span><span class="dot"></span><span class="txt">VER<br>VIDEO</span></div>
+
+<script>
+(() => {
+  const A = '../assets/', L = A + 'landings/';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  // shelf order = genre order, so each tab jumps to its first tape
+  const G = ['Salud', 'Fitness', 'Marcas', 'Creadores'];
+  const F = [
+    { id: 'ene', cover: 'ené', ts: .3, name: 'ené', g: 0, kind: 'Salud capilar / Anuncio 9:16', run: '0:20', full: 'ene.mp4', spot: '#2d6a4f', card: '#efe6d2',
+      syn: 'Un anuncio para una plataforma de salud capilar. Arranca con la lista de excusas, la corta con una pregunta y cierra con el test gratuito.' },
+    { id: 'sainz', cover: 'Sainz', ts: .24, name: 'Clínica Dental Alvaro Sainz', g: 0, kind: 'Odontología / Videos informativos', run: '1:05', full: 'Sainz.mp4', spot: '#1f3fb0', card: '#ebe3d0',
+      syn: 'Videos serios e informativos con corrección de color: de un material gris y plano a uno cálido y con contraste.' },
+    { id: 'aura', cover: 'Aura', ts: .27, name: 'Aura Aesthetic Clinic', g: 0, kind: 'Estética / Reel 9:16', run: '0:15', full: 'aura.mp4', spot: '#8f3b5e', card: '#f0e5d6',
+      syn: 'Estética tailandesa: ritmo calmo, tonos cálidos y texto en inglés con tipografía serif.' },
+    { id: 'inazio', cover: 'Inazio', ts: .22, name: 'Inazio Coach', g: 1, kind: 'Fitness / Anuncio / 238K seguidores', run: '1:09', full: 'Fitness.mp4', spot: '#c8401f', card: '#ece2cc',
+      syn: 'Edición de ritmo alto con hook en los primeros 2 segundos, subtítulos dinámicos, cortes sincronizados con la música y un CTA integrado en la narrativa.' },
+    { id: 'aitor', cover: 'Aitor', ts: .25, name: 'Aitor Zabaleta Korta', g: 1, kind: 'Ciencias del deporte / Intro de YouTube', run: '1:21', full: 'testeo_intro.mp4', spot: '#1d1d1b', card: '#e9dfca',
+      syn: 'Una intro para el canal de un Doctor en Ciencias del Deporte con 276K seguidores: ritmo que establece autoridad, transiciones limpias y tipografía que refuerza su perfil académico.' },
+    { id: 'cosami', cover: 'Cosami', ts: .21, name: 'Cosami', g: 2, kind: 'Salsas y conservas desde 1964 / Marca', run: '0:25', full: 'Cosami%20Edit2.mp4', spot: '#b5321f', card: '#f1e7d3',
+      syn: 'Edición atmosférica para una fábrica del Valle del Ebro: guitarra española, planos de producto con textura y un ritmo que respeta la tradición sin sentirse anticuado.' },
+    { id: 'mv', cover: 'Steel Frame', ts: .17, name: 'MV Steelframe', g: 2, kind: 'Construcción en seco / Anuncio', run: '0:24', full: 'Ad1.mp4', spot: '#2a4a7a', card: '#e8e0cd',
+      syn: 'Un anuncio de construcción en seco: estructura, materiales y resultado, con música que transmite solidez sin parecer un infomercial.' },
+    { id: 'colchones', cover: 'Colchones', ts: .19, name: 'Almacén de Colchones', g: 2, kind: 'Comercio local / Mar del Plata', run: '0:35', full: 'colchones.mp4', spot: '#b07a12', card: '#efe5cf',
+      syn: 'Un reel para un local de Mar del Plata: texto dinámico, transiciones y B-roll del salón de ventas.' },
+    { id: 'gti', cover: 'GTI', ts: .34, name: 'Golf GTI', g: 3, kind: 'Automotor / Edit con música', run: '0:16', full: 'gti.mp4', spot: '#3c3a7a', card: '#e6dcc8',
+      syn: 'Un edit de ritmo y color para un Golf GTI, pensado para ir con la música.' },
+    { id: 'finanzas', cover: 'Finanzas', ts: .2, name: 'Finanzas personales', g: 3, kind: 'Creador / Reel 9:16', run: '1:18', full: 'finanza.mp4', spot: '#3f6b2a', card: '#efe7d5',
+      syn: 'Un video sencillo y rápido: movido como para reels, sin motion graphics.' },
+  ];
+  const N = F.length, COPIES = 3, NV = N * COPIES;
+
+  /* ── build tapes ──────────────────────────── */
+  const stage = $('stage'), shelf = $('shelf');
+  const tapes = [];
+  for (let v = 0; v < NV; v++) {
+    const f = F[v % N];
+    const t = document.createElement('div');
+    t.className = 'tape'; t.style.setProperty('--spot', f.spot); t.style.setProperty('--card', f.card); t.style.setProperty('--ts', f.ts);
+    t.innerHTML =
+      `<div class="face sp"><div class="art"><img src="${L}stills/${f.id}-1.webp" alt="" draggable="false"></div><div class="band"><b>${f.cover}</b></div><span class="who">HURWITZ</span><span class="vhs">VHS</span></div>` +
+      `<div class="face cv"><div class="by">Un video de Danilo Hurwitz</div><div class="ttl">${f.cover}</div><div class="art"><img src="${L}loops/${f.id}.webp" alt="" draggable="false"></div><div class="foot"><span class="g">${G[f.g]} · ${f.run}</span><span class="vhs">VHS</span></div></div>`;
+    stage.append(t);
+    const rec = { el: t, sp: t.children[0], cv: t.children[1], v, i: v % N, lift: 0, liftT: 0, vis: true };
+    tapes.push(rec);
+  }
+
+  /* ── tabs ─────────────────────────────────── */
+  const tabs = $('tabs'), ind = $('ind');
+  const tabBtns = ['Todos', ...G].map((g, k) => {
+    const b = document.createElement('button'); b.textContent = g; b.className = 'lbl';
+    b.onclick = () => { const first = k === 0 ? 0 : F.findIndex(f => f.g === k - 1); goTo(first); };
+    tabs.append(b); return b;
+  });
+  function setTab(g) {
+    tabBtns.forEach((b, k) => b.classList.toggle('on', k === g + 1));
+    const b = tabBtns[g + 1]; ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`;
+  }
+
+  /* ── geometry ─────────────────────────────── */
+  let H, ws, d, gap, W, cy;
+  function measure() {
+    const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--H)'; document.body.append(probe);
+    H = probe.getBoundingClientRect().height; probe.remove();
+    ws = H * 142 / 840; d = H * 474 / 900; gap = H * .03; W = innerWidth;
+    const r = shelf.getBoundingClientRect(); cy = r.top + r.height / 2;
+    stage.style.setProperty('--Hpx', H + 'px'); stage.style.setProperty('--ws', ws + 'px'); stage.style.setProperty('--d', d + 'px');
+  }
+  measure(); addEventListener('resize', () => { measure(); if (active >= 0) setTab(F[active].g); });
+
+  const B = r => Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : Math.sign(r) * .5;
+  const Fx = r => r * (ws + gap) + (d - ws + 1.6 * gap) * B(r);
+  const ss = x => x * x * (3 - 2 * x);
+  const wrap = (x, n) => ((x % n) + n) % n;
+
+  /* ── state ────────────────────────────────── */
+  let s = N, T = s, hover = -1, active = -1, isOpen = false, dragging = false;
+  let mx = W / 2, my = innerHeight / 2, cx = mx, cy2 = my, tiltX = 0, tiltY = 0, onCover = false;
+
+  /* ── caption swap through masks ───────────── */
+  function swap(mask, text, dir) {
+    const n = document.createElement('span'); n.textContent = text; mask.append(n);
+    if (calm) { [...mask.children].forEach(c => c !== n && c.remove()); return; }
+    n.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+    [...mask.children].forEach(c => {
+      if (c === n || c.dataset.out) return; c.dataset.out = 1;
+      const cur = getComputedStyle(c).transform;
+      c.animate([{ transform: cur === 'none' ? 'none' : cur }, { transform: `translateY(${-dir * 105}%)` }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }).onfinish = () => c.remove();
+    });
+  }
+  function setActive(i, dir) {
+    if (i === active) return; active = i; const f = F[i];
+    swap($('capT'), f.name, dir || 1); swap($('capS'), f.kind, dir || 1); swap($('capY'), `${G[f.g]} · ${f.run}`, dir || 1);
+    setTab(f.g);
+  }
+
+  function goTo(i) { // shortest way round
+    const cur = wrap(Math.round(T), N); let dlt = i - cur;
+    if (dlt > N / 2) dlt -= N; if (dlt < -N / 2) dlt += N;
+    T = Math.round(T) + dlt;
+  }
+
+  /* ── frame loop ───────────────────────────── */
+  const play = $('play'), cur = $('cur');
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    const k = calm ? 60 : dragging ? 18 : 5.2;
+    s += (T - s) * (1 - Math.exp(-k * dt)); if (Math.abs(T - s) < 1e-4) s = T;
+    if (Math.abs(s) > N * 8) { const sh = Math.round(s / N) * N - N; s -= sh; T -= sh; }
+
+    // tilt towards the pointer
+    onCover = !isOpen && Math.abs(mx - W / 2) < .55 * d && Math.abs(my - cy) < .55 * H && Math.abs(T - s) < .3;
+    const tyT = onCover ? (mx - W / 2) / (.55 * d) * 9 : (mx - W / 2) / W * 5, txT = onCover ? -(my - cy) / (H / 2) * 6 : 0;
+    const e7 = 1 - Math.exp(-7 * dt); tiltY += (tyT - tiltY) * e7; tiltX += (txT - tiltX) * e7;
+
+    const half = W / 2 + 1.5 * d;
+    for (const t of tapes) {
+      const r = wrap(t.v - s + NV / 2, NV) - NV / 2;
+      const x = Fx(r);
+      if (Math.abs(x) > half) { if (t.vis) { t.el.style.visibility = 'hidden'; t.vis = false; } continue; }
+      if (!t.vis) { t.el.style.visibility = ''; t.vis = true; }
+      if (Math.abs(r) <= .5) t.liftT = 0;
+      t.lift += (t.liftT - t.lift) * (calm ? 1 : 1 - Math.exp(-12 * dt));
+      const o = ss(Math.max(0, 1 - Math.abs(r)));
+      const ry = -90 * o + tiltY * o, rx = tiltX * o, rz = -4.5 * o;
+      const z = o * .2 * H, y = -o * .025 * H - t.lift * .045 * H;
+      t.el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      t.el.style.zIndex = Math.round(100 - Math.abs(r) * 4);
+      t.sp.style.setProperty('--shade', (o * .55).toFixed(3)); t.cv.style.setProperty('--shade', ((1 - o) * .5).toFixed(3));
+    }
+    const ai = wrap(Math.round(s), N);
+    if (ai !== active) setActive(ai, Math.sign(T - s) || 1);
+
+    // play ring on the cover's lower-left corner
+    const pr = isOpen ? 0 : ss(Math.max(0, 1 - Math.abs(T - s) * 3));
+    play.style.left = (W / 2 - .5 * d - 6) + 'px'; play.style.top = (cy + .36 * H) + 'px'; play.style.transform = `scale(${pr})`;
+
+    // cursor
+    const e16 = 1 - Math.exp(-16 * dt); cx += (mx - cx) * e16; cy2 += (my - cy2) * e16;
+    cur.style.transform = `translate3d(${cx}px,${cy2}px,0)`;
+    cur.classList.toggle('open', onCover);
+    cur.classList.toggle('spine', !onCover && !isOpen && hover >= 0);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ── input ────────────────────────────────── */
+  // 3D faces are hit-tested by their projected rectangles (preserve-3d hit testing is unreliable)
+  function tapeAt(x, y) {
+    let best = null, br = 1e9;
+    for (const t of tapes) {
+      if (!t.vis) continue;
+      const r = wrap(t.v - s + NV / 2, NV) - NV / 2, face = Math.abs(r) < .5 ? t.cv : t.sp;
+      const b = face.getBoundingClientRect();
+      if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom && Math.abs(r) < br) { best = t; br = Math.abs(r); }
+    }
+    return best;
+  }
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (e.pointerType === 'mouse' && !isOpen) {
+      const t = tapeAt(mx, my), r = t ? Math.abs(wrap(t.v - s + NV / 2, NV) - NV / 2) : 0;
+      tapes.forEach(x => x.liftT = 0); hover = -1;
+      if (t && r > .5) { t.liftT = 1; hover = t.v; }
+    }
+    cur.classList.toggle('btn', !!e.target.closest('button, a') && !e.target.closest('.shelf'));
+  });
+  let downX = 0, T0 = 0, moved = false, downOn = null;
+  shelf.addEventListener('pointerdown', e => { downX = e.clientX; T0 = T; moved = false; downOn = e.target.closest('.tape'); shelf.setPointerCapture(e.pointerId); dragging = true; });
+  shelf.addEventListener('pointermove', e => {
+    if (!dragging) return; const dx = e.clientX - downX;
+    if (Math.abs(dx) > 5) moved = true;
+    if (moved) T = T0 - dx / (ws + gap);
+  });
+  shelf.addEventListener('pointerup', e => {
+    dragging = false;
+    if (moved) { T = Math.round(T); return; }
+    const t = tapeAt(e.clientX, e.clientY);
+    if (!t) return;
+    const r = wrap(t.v - s + NV / 2, NV) - NV / 2;
+    if (Math.abs(r) < .5) openDetail(); else T = Math.round(T + r);
+  });
+  shelf.addEventListener('pointercancel', () => { dragging = false; T = Math.round(T); });
+  let wt;
+  addEventListener('wheel', e => {
+    if (isOpen) return;
+    const dl = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    T += dl / (ws + gap) * .5; clearTimeout(wt); wt = setTimeout(() => T = Math.round(T), 160);
+  }, { passive: true });
+  $('prev').onclick = () => T = Math.round(T) - 1;
+  $('next').onclick = () => T = Math.round(T) + 1;
+  play.onclick = () => openDetail();
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen) return closeDetail();
+    if (isOpen) return;
+    if (e.key === 'ArrowLeft') T = Math.round(T) - 1;
+    if (e.key === 'ArrowRight') T = Math.round(T) + 1;
+    if (e.key === 'Enter' && document.activeElement === document.body) openDetail();
+  });
+
+  /* ── detail: paper sheet + ink reveal ─────── */
+  const det = $('detail'), dr = $('dr'), dVid = $('dVid'), dImg = $('dImg'), blobsG = $('blobs');
+  const BLOBS = [[114, 235, 0], [258, 427, 120], [190, 85, 220], [68, 540, 300], [304, 178, 360], [198, 612, 420], [175, 334, 180]];
+  const circles = BLOBS.map(([x, y]) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 0); blobsG.append(c); return c; });
+  const masks = [...det.querySelectorAll('.dl .m > *')];
+  let sheetAnim, inkRaf, curRect;
+  function coverRect() {
+    const t = tapes.reduce((a, b) => Math.abs(wrap(b.v - s + NV / 2, NV) - NV / 2) < Math.abs(wrap(a.v - s + NV / 2, NV) - NV / 2) ? b : a);
+    return t.cv.getBoundingClientRect();
+  }
+  function insetOf(r) { return `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`; }
+  function openDetail() {
+    if (isOpen) return; isOpen = true; T = Math.round(T);
+    const f = F[active];
+    $('dSub').textContent = f.kind; $('dTitle').textContent = f.name; $('dMeta').textContent = `${G[f.g]} / ${f.run} / Editado en Premiere`; $('dSyn').textContent = f.syn;
+    dImg.setAttribute('href', `${L}loops/${f.id}.webp`);
+    dr.classList.remove('live'); dVid.muted = true; dVid.controls = false; dVid.loop = true; dVid.src = `${L}loops/${f.id}.mp4`; dVid.load();
+    $('dWatch').textContent = 'Ver con sonido'; $('dWatch').dataset.full = A + f.full;
+    circles.forEach(c => c.setAttribute('r', 0));
+    curRect = coverRect();
+    det.style.visibility = 'visible';
+    det.style.transformOrigin = `${curRect.left + curRect.width / 2}px ${curRect.top + curRect.height / 2}px`;
+    const dur = calm ? 1 : 1050;
+    sheetAnim = det.animate([{ clipPath: insetOf(curRect), transform: 'rotate(-4.5deg)' }, { clipPath: 'inset(0 0 0 0 round 0)', transform: 'rotate(0)' }], { duration: dur, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both' });
+    masks.forEach((m, i) => m.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: calm ? 1 : 900, delay: calm ? 0 : 620 + i * 75, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }));
+    const t0 = performance.now() + (calm ? -5000 : 520);
+    cancelAnimationFrame(inkRaf);
+    const ink = now => {
+      let done = true;
+      BLOBS.forEach(([, , dl], k) => {
+        const p = Math.max(0, Math.min(1, (now - t0 - dl) / 1250)); if (p < 1) done = false;
+        circles[k].setAttribute('r', 720 * (1 - Math.pow(1 - p, 3)));
+      });
+      if (!done) inkRaf = requestAnimationFrame(ink);
+      else { dr.classList.add('live'); dVid.play().catch(() => {}); }
+    };
+    inkRaf = requestAnimationFrame(ink);
+    setTimeout(() => $('close').focus({ preventScroll: true }), calm ? 0 : 900);
+  }
+  function closeDetail() {
+    if (!isOpen) return;
+    cancelAnimationFrame(inkRaf); dVid.pause(); dr.classList.remove('live');
+    const r = coverRect();
+    const a = det.animate([{ clipPath: 'inset(0 0 0 0 round 0)', transform: 'rotate(0)' }, { clipPath: insetOf(r), transform: 'rotate(-4.5deg)' }], { duration: calm ? 1 : 850, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both' });
+    a.onfinish = () => { det.style.visibility = 'hidden'; dr.classList.remove('live'); det.getAnimations({ subtree: true }).forEach(x => x.cancel()); dVid.removeAttribute('src'); dVid.load(); isOpen = false; };
+  }
+  $('close').onclick = closeDetail;
+  $('dWatch').onclick = function () {
+    dr.classList.add('live'); cancelAnimationFrame(inkRaf);
+    dVid.src = this.dataset.full; dVid.loop = false; dVid.muted = false; dVid.controls = true; dVid.play().catch(() => {});
+    this.textContent = 'Reproduciendo';
+  };
+  det.addEventListener('pointerenter', () => cur.classList.add('over-sheet'));
+  det.addEventListener('pointerleave', () => cur.classList.remove('over-sheet'));
+
+  document.fonts && document.fonts.ready.then(() => { measure(); setTab(F[active < 0 ? 0 : active].g); });
+})();
+</script>
+</body>
+</html>
