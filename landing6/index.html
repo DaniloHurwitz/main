@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmacia Hurwitz · Reels que se toman en serio</title>
+<meta name="description" content="Danilo Hurwitz, estudiante de Medicina y editor de video. Reels y anuncios para marcas de salud, bienestar y fitness.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Nanum+Pen+Script&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+html, body { background: #f4f8f3; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f4f8f3; --ink: #0f241a; --ink-2: #4b5d53; --green: #00a651; --green-d: #00803e;
+  --mag: #e5007d; --cyan: #009fe3; --orange: #f39200; --violet: #7d4bb3; --yellow: #ffd500;
+  --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace; --hand: 'Nanum Pen Script', cursive;
+  --pad: clamp(20px, 4vw, 60px); --out: cubic-bezier(.16, 1, .3, 1);
+}
+body { font-family: var(--sans); color: var(--ink); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img, video, svg { display: block; }
+:focus-visible { outline: 2.5px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+.kick { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1 var(--mono); letter-spacing: .02em; color: var(--green-d); }
+.kick::before { content: ''; width: 9px; height: 9px; background: var(--green); clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%); }
+h2 { font-size: clamp(36px, 5vw, 66px); line-height: 1; letter-spacing: -.04em; font-weight: 800; margin-top: 16px; }
+.lead { max-width: 560px; margin-top: 18px; font-size: 18px; color: var(--ink-2); }
+section { position: relative; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px; border-radius: 14px; font-weight: 700; font-size: 16px; transition: transform .25s var(--out), background .25s, box-shadow .25s; }
+.btn--g { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--green-d); }
+.btn--g:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--green-d); }
+.btn--o { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+.btn--o:hover { transform: translateY(-2px); }
+.btn svg { width: 17px; height: 17px; }
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--out), transform .8s var(--out); }
+.rv.in { opacity: 1; transform: none; }
+
+/* ── NAV + LED CROSS ─────────────────────── */
+.nav { position: sticky; top: 0; z-index: 30; background: rgba(244,248,243,.92); border-bottom: 1px solid rgba(15,36,26,.08); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 70px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.led { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.5px; width: 34px; height: 34px; padding: 2px; background: #0b1a12; border-radius: 6px; }
+.led i { border-radius: 50%; background: #133a24; }
+.led i.on { background: #2bff7a; box-shadow: 0 0 4px #2bff7a; }
+.nav ul { display: flex; gap: 28px; list-style: none; font-weight: 500; font-size: 15.5px; color: var(--ink-2); }
+.nav ul a:hover { color: var(--ink); }
+.nav .btn { height: 44px; padding: 0 18px; font-size: 15px; border-radius: 12px; }
+
+/* ── HERO ───────────────────────────────── */
+.hero { padding: clamp(40px, 7vw, 90px) 0 clamp(60px, 8vw, 110px); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(46px, 5.8vw, 88px); line-height: .92; letter-spacing: -.055em; font-weight: 900; margin-top: 20px; }
+.hero h1 span { display: block; }
+.hero h1 .stamp { display: inline-block; position: relative; color: var(--green); }
+.hero .lead { font-size: 19.5px; }
+.hero .lead b { color: var(--ink); }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.seal { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 9px 14px 9px 10px; border-radius: 12px; background: #fff; box-shadow: 0 1px 0 rgba(15,36,26,.08), 0 8px 24px -12px rgba(15,36,26,.25); font-size: 14.5px; font-weight: 500; }
+.seal b { font-weight: 800; }
+.seal svg { width: 22px; height: 22px; color: var(--green); }
+
+/* 3D medicine box */
+.box-stage { position: relative; height: clamp(420px, 46vw, 560px); perspective: 1400px; display: grid; place-items: center; touch-action: pan-y; cursor: grab; }
+.box-stage.drag { cursor: grabbing; }
+.box { --w: 250px; --h: 380px; --d: 92px; position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; will-change: transform; }
+.face { position: absolute; left: 50%; top: 50%; backface-visibility: hidden; overflow: hidden; }
+.f-front, .f-back { width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); }
+.f-front { transform: translateZ(calc(var(--d) / 2)); background: #fff; }
+.f-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); background: #fff; }
+.f-left, .f-right { width: var(--d); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2); background: var(--mag); }
+.f-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.f-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.f-top, .f-bottom { width: var(--w); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2); background: #f1f1ee; }
+.f-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.f-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+.face::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--sh, 0); pointer-events: none; }
+.f-front { display: flex; flex-direction: column; }
+.f-front .band { position: relative; height: 112px; background: var(--mag); color: #fff; padding: 16px 18px; overflow: hidden; }
+.f-front .band::after { content: ''; position: absolute; right: -40px; bottom: -60px; width: 190px; height: 120px; background: var(--yellow); transform: rotate(-24deg); }
+.f-front .name { position: relative; z-index: 1; font-weight: 900; font-size: 34px; letter-spacing: -.04em; line-height: 1; }
+.f-front .sub { position: relative; z-index: 1; margin-top: 6px; font: 500 11.5px/1.3 var(--mono); }
+.f-front .win { position: relative; margin: 16px auto 0; width: 132px; height: 196px; border-radius: 12px; overflow: hidden; background: #ddd; box-shadow: inset 0 0 0 3px #fff, 0 0 0 1.5px rgba(15,36,26,.2); }
+.f-front .win video, .f-front .win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.f-front .win::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.35) 0 18%, transparent 30%); pointer-events: none; }
+.f-front .foot { margin-top: auto; padding: 0 18px 14px; display: flex; justify-content: space-between; align-items: end; font: 500 10.5px/1.3 var(--mono); color: var(--ink-2); }
+.f-front .foot b { font: 800 15px/1 var(--sans); color: var(--ink); }
+.f-right, .f-left { color: #fff; display: grid; place-items: center; }
+.f-right span, .f-left span { writing-mode: vertical-rl; font-weight: 900; font-size: 30px; letter-spacing: -.03em; }
+.f-back { padding: 20px; font: 400 11px/1.45 var(--mono); color: var(--ink-2); }
+.f-back b { display: block; font: 800 13px/1.2 var(--sans); color: var(--ink); margin: 10px 0 2px; }
+.f-top { display: grid; place-items: center; font: 500 10px/1 var(--mono); letter-spacing: .1em; color: var(--ink-2); }
+.box-shadow { position: absolute; bottom: 24px; left: 50%; width: 300px; height: 40px; margin-left: -150px; border-radius: 50%; background: radial-gradient(closest-side, rgba(15,36,26,.25), transparent); }
+.hint { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-family: var(--hand); font-size: 26px; color: var(--mag); white-space: nowrap; }
+
+/* ── BLISTER ────────────────────────────── */
+.blister-sec { padding: clamp(80px, 11vw, 140px) 0; background: var(--cyan); color: #fff; overflow: hidden; }
+.blister-sec .kick { color: #fff; }
+.blister-sec .kick::before { background: #fff; }
+.blister-sec .lead { color: rgba(255,255,255,.88); }
+.blister-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+.blister { position: relative; padding: 34px 30px 26px; border-radius: 26px; transform: rotate(-2.5deg);
+  background: linear-gradient(135deg, #f2f4f5 0%, #c9cfd3 22%, #f7f8f9 38%, #b8c0c5 58%, #eef1f2 78%, #c5ccd0 100%);
+  box-shadow: 0 40px 70px -30px rgba(0,30,60,.55), inset 0 0 0 1px rgba(255,255,255,.6); color: var(--ink); }
+.blister::before { content: 'FRENASCROLL · 10 trabajos · Tocá una pastilla'; position: absolute; top: 11px; left: 30px; font: 500 10.5px/1 var(--mono); letter-spacing: .06em; color: #5a666e; }
+.pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 18px; }
+.pill { position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.pill button { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; padding: 7px;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(255,255,255,.35) 38%, rgba(190,200,206,.35) 70%, rgba(120,130,138,.45));
+  box-shadow: 0 10px 14px -8px rgba(0,0,0,.45), inset 0 -4px 8px rgba(0,0,0,.12); transition: transform .3s var(--out); }
+.pill button i { display: block; width: 100%; height: 100%; border-radius: 50%; background-size: cover; background-position: center 30%; box-shadow: inset 0 0 0 3px var(--pc); }
+.pill button::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75), transparent 34%); pointer-events: none; }
+.pill button:hover { transform: translateY(-3px) scale(1.04); }
+.pill button.popped { transform: scale(.86); }
+.pill button.popped::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px dashed rgba(90,102,110,.7); }
+.pill span { font: 500 11px/1.2 var(--mono); text-align: center; color: #3d4a52; max-width: 100%; }
+
+/* ── PROSPECTO ──────────────────────────── */
+.prosp-sec { padding: clamp(90px, 12vw, 150px) 0; }
+.leaflet { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); background: #fffefa; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(15,36,26,.35); perspective: 1600px; }
+.panel { position: relative; padding: clamp(24px, 3vw, 40px); border-right: 1px dashed rgba(15,36,26,.18); transform-origin: left center; background: linear-gradient(90deg, rgba(15,36,26,.035), transparent 12%); }
+.panel:last-child { border-right: 0; }
+.panel h3 { font-weight: 800; font-size: 15px; letter-spacing: -.01em; margin-top: 18px; }
+.panel h3:first-child { margin-top: 0; }
+.panel p { margin-top: 5px; font: 400 13.5px/1.6 var(--mono); color: #2a3d33; }
+.panel .title { font-weight: 900; font-size: 30px; letter-spacing: -.04em; line-height: 1; }
+.panel .title small { display: block; margin-top: 8px; font: 500 12px/1.3 var(--mono); letter-spacing: 0; color: var(--ink-2); }
+.portrait { position: relative; margin-top: 22px; border-radius: 16px; overflow: hidden; background: var(--yellow); aspect-ratio: 1; }
+.portrait img { position: absolute; left: 50%; bottom: 0; width: 92%; transform: translateX(-50%); }
+.portrait figcaption { position: absolute; left: 12px; top: 12px; padding: 6px 9px; border-radius: 8px; background: #fff; font: 500 11px/1.25 var(--mono); }
+.warn { margin-top: 28px; padding: 16px 18px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; font-size: 15px; line-height: 1.35; }
+
+/* ── PASTILLERO (process) ───────────────── */
+.box-sec { padding: clamp(80px, 11vw, 140px) 0; background: var(--yellow); }
+.organizer { margin-top: 46px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 14px; border-radius: 28px; background: #fff; box-shadow: 0 30px 50px -30px rgba(80,60,0,.5); }
+.cell { position: relative; min-height: 260px; border-radius: 18px; background: var(--c); color: #fff; padding: 22px; perspective: 900px; overflow: hidden; }
+.cell .day { font: 500 12.5px/1 var(--mono); opacity: .85; }
+.cell h3 { margin-top: 12px; font-size: 24px; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
+.cell p { margin-top: 10px; font-size: 15px; line-height: 1.45; opacity: .92; }
+.lid { position: absolute; inset: 0; border-radius: 18px; background: var(--c); transform-origin: top center; display: grid; place-items: center; transition: transform .9s var(--out);
+  box-shadow: inset 0 0 0 999px rgba(255,255,255,.22); }
+.lid b { font-weight: 900; font-size: 64px; color: rgba(255,255,255,.9); letter-spacing: -.05em; }
+.lid em { position: absolute; bottom: 16px; font: 500 12px/1 var(--mono); font-style: normal; color: rgba(255,255,255,.85); }
+.cell.open .lid, .cell:hover .lid { transform: rotateX(-102deg); }
+
+/* ── GONDOLA (prices) ───────────────────── */
+.shelf-sec { padding: clamp(90px, 12vw, 150px) 0 clamp(70px, 9vw, 110px); }
+.gondola { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; align-items: end; padding: 0 10px; border-bottom: 16px solid #d5dbd6; position: relative; }
+.gondola::after { content: ''; position: absolute; left: 0; right: 0; bottom: -28px; height: 12px; background: #c2cac4; }
+.prod { position: relative; display: flex; flex-direction: column; align-items: center; }
+.pbox { position: relative; width: 82%; height: var(--ph); background: #fff; border-radius: 4px 4px 0 0; box-shadow: 14px 0 0 -2px color-mix(in srgb, var(--c) 72%, #000), 0 -1px 0 rgba(0,0,0,.05); display: flex; flex-direction: column; overflow: hidden; transition: transform .35s var(--out); }
+.prod:hover .pbox { transform: translateY(-8px) rotate(-1.5deg); }
+.pbox .top { background: var(--c); color: #fff; padding: 14px; }
+.pbox .top b { display: block; font-weight: 900; font-size: 22px; letter-spacing: -.035em; line-height: 1; }
+.pbox .top span { font: 500 10.5px/1.3 var(--mono); opacity: .9; }
+.pbox p { padding: 12px 14px; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.pbox .q { margin-top: auto; padding: 0 14px 12px; font: 500 10.5px/1 var(--mono); color: var(--ink-2); }
+.tag { position: absolute; bottom: -78px; left: 50%; transform: translateX(-50%); width: 92%; padding: 9px 12px; background: var(--yellow); border-radius: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+.tag span { font: 500 10.5px/1.15 var(--mono); }
+.tag b { font-weight: 900; font-size: 24px; letter-spacing: -.04em; white-space: nowrap; }
+.tag b small { font-size: 12px; font-weight: 700; margin-right: 3px; }
+.shelf-foot { margin-top: 110px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15.5px; color: var(--ink-2); }
+.shelf-foot a { font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--green); padding-bottom: 2px; }
+
+/* ── TICKETS (reviews) ──────────────────── */
+.rev-sec { padding: clamp(80px, 11vw, 140px) 0; background: var(--violet); color: #fff; overflow: hidden; }
+.rev-sec .kick { color: #fff; } .rev-sec .kick::before { background: #fff; }
+.tickets { margin-top: 46px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: start; }
+.ticket { position: relative; background: #fffef8; color: var(--ink); padding: 26px 24px 30px; font: 400 14px/1.6 var(--mono);
+  -webkit-mask: radial-gradient(circle 7px at 50% 0, transparent 98%, #000) 0 0 / 18px 100% repeat-x, linear-gradient(#000, #000);
+  mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% / 18px 100%; }
+.ticket:nth-child(1) { transform: rotate(-2deg); } .ticket:nth-child(2) { transform: rotate(1.5deg) translateY(30px); } .ticket:nth-child(3) { transform: rotate(-1deg) translateY(8px); }
+.ticket .head { text-align: center; font-size: 12px; line-height: 1.4; padding-bottom: 12px; border-bottom: 1.5px dashed #b9c1bc; }
+.ticket .head b { display: block; font: 900 17px/1.2 var(--sans); }
+.ticket blockquote { margin: 16px 0; font-family: var(--sans); font-size: 16.5px; line-height: 1.45; font-weight: 500; }
+.ticket .row { display: flex; justify-content: space-between; font-size: 12px; }
+.ticket .stars { color: var(--orange); letter-spacing: 2px; }
+
+/* ── MUESTRAS ───────────────────────────── */
+.free-sec { padding: clamp(90px, 12vw, 150px) 0; }
+.samples { margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.sample { position: relative; display: flex; flex-direction: column; padding: 30px; min-height: 300px; border-radius: 22px; background: var(--c); color: #fff; overflow: hidden; }
+.sample::before { content: 'MUESTRA GRATIS\APROHIBIDA SU VENTA'; white-space: pre; position: absolute; top: 22px; right: 22px; transform: rotate(7deg); padding: 7px 10px; border: 2px dashed #fff; border-radius: 8px; text-align: center; color: #fff; font: 700 11px/1.35 var(--mono); letter-spacing: .05em; }
+.sample h3 { font-weight: 900; font-size: 34px; letter-spacing: -.04em; line-height: 1; max-width: 62%; }
+.sample p { margin-top: 14px; max-width: 440px; font-size: 16.5px; line-height: 1.5; opacity: .93; }
+.sample .btn { margin-top: auto; align-self: flex-start; background: #fff; color: var(--c); box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+
+/* ── RECETA (contact) ───────────────────── */
+.rx-sec { padding: clamp(80px, 11vw, 140px) 0 clamp(100px, 13vw, 170px); background: var(--green); overflow: hidden; }
+.rx { position: relative; max-width: 760px; margin: 0 auto; background: #fffdf6; border-radius: 6px; padding: clamp(28px, 5vw, 56px); transform: rotate(-1.5deg); box-shadow: 0 50px 80px -40px rgba(0,40,20,.6);
+  background-image: repeating-linear-gradient(transparent 0 43px, rgba(0,120,190,.18) 43px 44px); background-position: 0 168px; }
+.rx header { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); background: #fffdf6; }
+.rx header b { display: block; font-weight: 900; font-size: 22px; letter-spacing: -.03em; }
+.rx header span { font: 400 12.5px/1.5 var(--mono); color: var(--ink-2); }
+.rx .rp { margin-top: 18px; font: 400 clamp(30px, 4.4vw, 44px)/44px var(--hand); color: #1a3fa0; }
+.rx .rp .w { display: block; white-space: nowrap; overflow: hidden; width: 0; }
+.rx .rp .w.on { animation: write 1.1s steps(28) forwards; }
+@keyframes write { to { width: 100%; } }
+.rx .rp .big { font-size: 60px; color: var(--ink); line-height: 44px; }
+.rx .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.rx .sign { position: absolute; right: clamp(24px, 5vw, 56px); bottom: clamp(70px, 9vw, 100px); text-align: center; font: 400 12px/1.3 var(--mono); color: var(--ink-2); }
+.rx .sign i { display: block; font: 400 40px/1 var(--hand); color: #1a3fa0; font-style: normal; transform: rotate(-6deg); }
+.rx .sign::before { content: ''; display: block; width: 170px; height: 1.5px; margin: 0 auto 6px; background: var(--ink-2); order: 2; }
+footer { background: var(--ink); color: rgba(244,248,243,.72); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 26px; font-size: 14px; }
+footer .legal { width: 100%; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font: 500 12.5px/1.4 var(--mono); text-transform: uppercase; color: #fff; letter-spacing: .02em; }
+footer a:hover { color: #fff; }
+
+dialog { margin: auto; border: 0; padding: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+dialog::backdrop { background: rgba(8,22,15,.88); }
+.lb { display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; }
+.lb video { height: min(80svh, 860px); max-width: 92vw; border-radius: 18px; background: #000; }
+.lb p { font-size: 15px; } .lb p b { font-weight: 800; }
+.lb .row { display: flex; gap: 10px; }
+.lb .row a, .lb .row button { height: 42px; padding: 0 18px; border-radius: 10px; font-weight: 700; font-size: 14.5px; display: inline-flex; align-items: center; }
+.lb .row a { background: var(--green); } .lb .row button { box-shadow: inset 0 0 0 1.5px #fff; }
+
+@media (max-width: 960px) {
+  .nav ul { display: none; }
+  .hero .wrap, .blister-grid { grid-template-columns: 1fr; }
+  .box-stage { height: 470px; }
+  .leaflet { grid-template-columns: 1fr; }
+  .panel { border-right: 0; border-bottom: 1px dashed rgba(15,36,26,.18); }
+  .organizer { grid-template-columns: 1fr 1fr; }
+  .gondola { grid-template-columns: 1fr 1fr; row-gap: 120px; border-bottom: 0; }
+  .gondola::after { display: none; }
+  .prod { border-bottom: 12px solid #d5dbd6; }
+  .tickets, .samples { grid-template-columns: 1fr; }
+  .ticket:nth-child(n) { transform: none; }
+}
+@media (max-width: 560px) {
+  .nav .btn { display: none; }
+  .pills { grid-template-columns: repeat(3, 1fr); gap: 16px 12px; }
+  .blister { padding: 34px 18px 22px; transform: rotate(-1.5deg); }
+  .organizer { grid-template-columns: 1fr; }
+  .cell { min-height: 200px; }
+  .gondola { grid-template-columns: 1fr; }
+  .rx .sign { position: static; margin-top: 30px; }
+  .sample::before { position: static; display: inline-block; align-self: flex-start; margin-bottom: 18px; transform: rotate(-3deg); }
+  .sample h3 { max-width: 100%; }
+  .rx header { flex-direction: column; gap: 8px; }
+  .rx .rp { font-size: 26px; }
+  .rx .rp .big { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .rx .rp .w { width: auto; animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Farmacia Hurwitz, portfolio principal"><span class="led" id="led" aria-hidden="true"></span>Farmacia Hurwitz</a>
+    <nav aria-label="Secciones"><ul><li><a href="#blister">Trabajos</a></li><li><a href="#prospecto">Sobre mí</a></li><li><a href="#gondola">Precios</a></li><li><a href="#receta">Contacto</a></li></ul></nav>
+    <a class="btn btn--g" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20videos%20para%20mi%20marca." target="_blank" rel="noopener">Pedí tu receta</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick">Danilo Hurwitz · Editor de video y estudiante de Medicina</span>
+      <h1><span>Reels que se</span><span>toman en <span class="stamp">serio.</span></span></h1>
+      <p class="lead">Edito reels y anuncios para marcas de <b>salud, bienestar y fitness</b>. Estudio Medicina: antes de que algo salga al aire, leo el prospecto. Si una frase suena a promesa médica, te aviso.</p>
+      <div class="ctas">
+        <a class="btn btn--g" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20videos%20para%20mi%20marca." target="_blank" rel="noopener">Pedí tu receta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--o" href="#blister">Ver los trabajos</a>
+      </div>
+      <div class="seal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l3 2.6 3.9-.4 1 3.8 3.3 2.2-1.6 3.6 1.6 3.6-3.3 2.2-1 3.8-3.9-.4L12 23l-3-2.6-3.9.4-1-3.8-3.3-2.2L2.4 12 .8 8.4l3.3-2.2 1-3.8 3.9.4z"/><path d="M8 12.5l2.6 2.6L16.5 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Top Rated Plus</b> en Upwork · 100% Job Success</span></div>
+    </div>
+    <div class="box-stage" id="boxStage" aria-label="Caja de Frenascroll: arrastrala para girarla" role="img">
+      <div class="box-shadow"></div>
+      <div class="box" id="box">
+        <div class="face f-front">
+          <div class="band"><div class="name">Frenascroll</div><div class="sub">Reels 9:16 · uso en redes<br>Edición profesional</div></div>
+          <div class="win"><img src="../assets/landings/loops/ene.webp" alt=""><video muted loop playsinline autoplay preload="auto" src="../assets/landings/loops/ene.mp4"></video></div>
+          <div class="foot"><span>Contenido:<br>4 reels por mes</span><b>Venta libre</b></div>
+        </div>
+        <div class="face f-back"><b>Composición</b>Hook en los primeros 2 segundos, subtítulos, cortes a la música, color y sonido.<b>Indicaciones</b>Marcas de salud, bienestar y fitness que publican y nadie frena.<b>Posología</b>4, 8 o 12 reels por mes.<b>Elaborado por</b>Danilo Hurwitz, Mar del Plata, Argentina.</div>
+        <div class="face f-right"><span>Frenascroll</span></div>
+        <div class="face f-left"><span>9:16 · 4:5 · 1:1</span></div>
+        <div class="face f-top">LOTE 2026 · VTO. NUNCA</div>
+        <div class="face f-bottom"></div>
+      </div>
+      <span class="hint" aria-hidden="true">arrastrá la caja ↻</span>
+    </div>
+  </div>
+</section>
+
+<section class="blister-sec" id="blister" aria-labelledby="h-bl">
+  <div class="wrap blister-grid">
+    <div class="rv">
+      <span class="kick">Trabajos</span>
+      <h2 id="h-bl">Un blíster,<br>diez trabajos.</h2>
+      <p class="lead">Cada pastilla es un video que edité para un cliente real: clínicas, coaches, una fábrica de salsas de 1964, comercios de Mar del Plata. Reventá una y se reproduce con sonido.</p>
+    </div>
+    <div class="blister rv" id="blisterCard"><div class="pills" id="pills"></div></div>
+  </div>
+</section>
+
+<section class="prosp-sec" id="prospecto" aria-labelledby="h-pr">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Sobre mí</span><h2 id="h-pr">Leé el prospecto.</h2></div>
+    <div class="leaflet" id="leaflet">
+      <div class="panel">
+        <p class="title">Danilo Hurwitz<small>Editor de video · Información para el cliente</small></p>
+        <figure class="portrait"><img src="../assets/landings/danilo-cut.webp" alt="Danilo Hurwitz" loading="lazy"><figcaption>Elaborado en<br>Mar del Plata, AR</figcaption></figure>
+      </div>
+      <div class="panel">
+        <h3>Composición</h3>
+        <p>21 años. Estudiante de Medicina en la UNMdP. Edita video desde 2023: empezó freelanceando entre clases. Además trabaja como content specialist en ICUC Social, con marcas internacionales.</p>
+        <h3>Indicaciones</h3>
+        <p>Marcas de salud, bienestar y fitness. También clínicas, coaches, comercios, creadores y marcas con historia.</p>
+        <h3>Presentación</h3>
+        <p>Reels, anuncios, intros de YouTube y videos largos. Formatos 9:16, 4:5, 1:1 y 16:9. Subtítulos en archivo SRT/VTT o quemados.</p>
+      </div>
+      <div class="panel">
+        <h3>Idiomas</h3>
+        <p>Español nativo, inglés (B2/C1, aprendido por su cuenta a los 7 años) y hebreo oral: vivió 6 años en Israel.</p>
+        <h3>Contraindicaciones</h3>
+        <p>Frases que suenan a promesa médica y que tu marca no puede sostener. Te avisa antes de publicarlas.</p>
+        <h3>Respaldo</h3>
+        <p>Top Rated Plus en Upwork, con 100% de Job Success. Clientes en España, Estados Unidos, Israel y Latinoamérica.</p>
+        <p class="warn">Leé atentamente este prospecto y, ante la menor duda, consultá a tu editor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="box-sec" aria-labelledby="h-pa">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Cómo trabajo</span><h2 id="h-pa">El tratamiento,<br>en cuatro tomas.</h2></div>
+    <div class="organizer" id="organizer">
+      <div class="cell" style="--c: var(--mag)"><span class="day">Día 0</span><h3>Brief por WhatsApp</h3><p>Me contás qué necesitás. Sin formularios ni reuniones de más. Si hace falta una llamada, la hacemos.</p><div class="lid"><b>1</b><em>Día 0</em></div></div>
+      <div class="cell" style="--c: var(--cyan)"><span class="day">Menos de 4 horas</span><h3>Propuesta clara</h3><p>Presupuesto, plazos y alcance, sin letra chica. Si no encaja, no pasa nada.</p><div class="lid"><b>2</b><em>&lt; 4 h</em></div></div>
+      <div class="cell" style="--c: var(--orange)"><span class="day">5 a 7 días</span><h3>Primera versión</h3><p>O en 24-72 h si es urgente. Te hablo mientras trabajo: no desaparezco.</p><div class="lid"><b>3</b><em>5-7 días</em></div></div>
+      <div class="cell" style="--c: var(--violet)"><span class="day">Entrega</span><h3>Ajustes y entrega final</h3><p>Revisiones incluidas hasta que quede bien, en todos los formatos que necesites.</p><div class="lid"><b>4</b><em>Entrega</em></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="shelf-sec" id="gondola" aria-labelledby="h-go">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Precios en USD</span><h2 id="h-go">La góndola.</h2><p class="lead">Precio de arranque por pieza. Antes de empezar te mando la propuesta cerrada, así sabés exactamente qué pagás.</p></div>
+    <div class="gondola">
+      <div class="prod" style="--c: var(--cyan); --ph: 250px"><div class="pbox"><div class="top"><b>Reel sencillo</b><span>9:16 · hasta 1 min</span></div><p>Cortes, subtítulos y transiciones.</p><span class="q">x 1 unidad</span></div><div class="tag"><span>Precio<br>por reel</span><b><small>USD</small>15–20</b></div></div>
+      <div class="prod" style="--c: var(--mag); --ph: 300px"><div class="pbox"><div class="top"><b>Reel con motion</b><span>9:16 · textos animados</span></div><p>Gráficos y un ritmo más trabajado, para cuando el reel tiene que vender.</p><span class="q">x 1 unidad</span></div><div class="tag"><span>Precio<br>por reel</span><b><small>USD</small>50–65</b></div></div>
+      <div class="prod" style="--c: var(--orange); --ph: 270px"><div class="pbox"><div class="top"><b>Anuncio</b><span>9:16 · 4:5 · 1:1</span></div><p>Hook, mensaje y CTA, con versiones para pautar.</p><span class="q">x 1 unidad</span></div><div class="tag"><span>Precio<br>por anuncio</span><b><small>USD</small>55–75</b></div></div>
+      <div class="prod" style="--c: var(--violet); --ph: 330px"><div class="pbox"><div class="top"><b>Tratamiento mensual</b><span>4 · 8 · 12 reels</span></div><p>Cuanto más pedís, menos pagás: 8 reels por USD 300, 12 por USD 420.</p><span class="q">x 4 unidades</span></div><div class="tag"><span>4 reels<br>por mes</span><b><small>USD</small>160</b></div></div>
+    </div>
+    <div class="shelf-foot rv"><span>Subtítulos desde USD 4 por minuto. Intros de YouTube y videos largos, a medida.</span><a href="../#cotizar">Calculá el precio exacto →</a></div>
+  </div>
+</section>
+
+<section class="rev-sec" aria-labelledby="h-rv">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Reseñas</span><h2 id="h-rv">Lo que dicen<br>quienes ya lo tomaron.</h2></div>
+    <div class="tickets">
+      <article class="ticket rv"><div class="head"><b>Farmacia Hurwitz</b>Hebrew Tutorial Video Adaptation<br>Upwork · junio 2025</div><blockquote>“Fue un verdadero placer trabajar con Danilo. Gran comunicación, entendimiento rápido de los requerimientos y resultados de alta calidad.”</blockquote><div class="row"><span>Calificación</span><span class="stars">★★★★★</span></div></article>
+      <article class="ticket rv"><div class="head"><b>Farmacia Hurwitz</b>Hebrew Tutorial Video Adaptation (2.º contrato)<br>Upwork · octubre 2025</div><blockquote>“Otra gran experiencia trabajando con Danilo. Muy profesional, comunicativo y entrega excelentes resultados.”</blockquote><div class="row"><span>Calificación</span><span class="stars">★★★★★</span></div></article>
+      <article class="ticket rv"><div class="head"><b>Farmacia Hurwitz</b>Family Video Editing<br>Upwork · octubre 2024</div><blockquote>“Danilo hizo un gran trabajo. Muy receptivo, creó un video profesional y se aseguró de que todo se hiciera perfectamente.”</blockquote><div class="row"><span>Calificación</span><span class="stars">★★★★★</span></div></article>
+    </div>
+    <p class="rv" style="margin-top:56px;font:500 13px/1.5 var(--mono);color:rgba(255,255,255,.75)">Reseñas públicas de mi perfil de Upwork, traducidas del inglés.</p>
+  </div>
+</section>
+
+<section class="free-sec" aria-labelledby="h-fr">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Gratis</span><h2 id="h-fr">Muestras gratis.</h2><p class="lead">Si estás por empezar a grabar, o ya grabás y no sabés qué está fallando, esto te sirve.</p></div>
+    <div class="samples">
+      <article class="sample rv" style="--c: var(--orange)"><h3>Guía de grabación</h3><p>Cómo grabar con un celular para que tu material llegue listo para editar: luz, vertical, horizontal, voz en off y cómo mandarme los archivos. 7 páginas con fotos y ejemplos.</p><a class="btn" href="../assets/Guia_de_grabacion_Danilo_Hurwitz.pdf" target="_blank" rel="noopener">Descargar el PDF</a></article>
+      <article class="sample rv" style="--c: var(--mag)"><h3>Consulta de 15 minutos</h3><p>Me contás qué hacés, a quién le hablás y qué publicás hoy. Vemos qué videos te conviene hacer primero y cómo grabarlos con lo que ya tenés. Es orientación, no una venta.</p><a class="btn" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20la%20consultor%C3%ADa%20gratis%20de%2015%20minutos." target="_blank" rel="noopener">Pedir mi consulta</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="rx-sec" id="receta" aria-labelledby="h-rx">
+  <div class="wrap">
+    <div class="rx rv" id="rx">
+      <header><div><b>Danilo Hurwitz</b><span>Editor de video · Estudiante de Medicina (UNMdP)<br>Mar del Plata, Argentina</span></div><span>ediciones@danilohurwitz.app<br>+54 9 2302 21-9422</span></header>
+      <div class="rp" aria-label="Receta: 4 reels por mes, para tu marca, uno por semana. Propuesta en menos de 4 horas.">
+        <span class="w big" aria-hidden="true">Rp/</span>
+        <span class="w" aria-hidden="true">4 reels por mes para tu marca</span>
+        <span class="w" aria-hidden="true">tomar 1 por semana, en 9:16</span>
+        <span class="w" aria-hidden="true">propuesta en menos de 4 h</span>
+      </div>
+      <h2 id="h-rx" style="font-size:clamp(30px,4vw,44px);margin-top:26px">Mandame tu receta.</h2>
+      <div class="acts">
+        <a class="btn btn--g" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20te%20mando%20mi%20receta%3A%20" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+        <a class="btn btn--o" href="mailto:ediciones@danilohurwitz.app">ediciones@danilohurwitz.app</a>
+      </div>
+      <div class="sign" aria-hidden="true"><i>D. Hurwitz</i>Firma y sello</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Danilo Hurwitz · Mar del Plata</span>
+    <span><a href="../">Portfolio completo</a> · <a href="https://www.upwork.com/freelancers/~0182e74782945244a8" target="_blank" rel="noopener">Upwork ↗</a> · <a href="https://www.linkedin.com/in/danilohurwitz" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+    <p class="legal">Leé atentamente el prospecto y ante la menor duda consultá a tu editor.</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Video con sonido"><div class="lb"><video id="lbV" controls playsinline></video><p id="lbCap"></p><div class="row"><a href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20un%20video%20as%C3%AD." target="_blank" rel="noopener">Quiero uno así</a><button id="lbX">Cerrar</button></div></div></dialog>
+
+<script>
+(() => {
+  const A = '../assets/', L = A + 'landings/';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  /* LED cross: a 7×7 grid lit in the pharmacy-sign patterns */
+  const led = $('led'), cells = [];
+  for (let i = 0; i < 49; i++) { const c = document.createElement('i'); led.append(c); cells.push(c); }
+  const inCross = (x, y) => (x >= 2 && x <= 4) || (y >= 2 && y <= 4);
+  const FR = [
+    (x, y) => inCross(x, y),
+    (x, y) => inCross(x, y) && (x + y) % 2 === 0,
+    (x, y) => inCross(x, y) && (x + y) % 2 === 1,
+    (x, y, t) => inCross(x, y) && Math.max(Math.abs(x - 3), Math.abs(y - 3)) <= t % 4,
+  ];
+  let ft = 0;
+  const paint = () => {
+    const mode = calm ? 0 : Math.floor(ft / 8) % FR.length, t = ft % 8;
+    cells.forEach((c, i) => c.classList.toggle('on', FR[mode](i % 7, (i / 7) | 0, t)));
+    ft++;
+  };
+  paint(); if (!calm) setInterval(paint, 260);
+
+  /* 3D box: idle spin, drag to turn, light from the front */
+  const stage = $('boxStage'), box = $('box'), faces = [...box.children];
+  let ry = -24, rx = -8, vy = calm ? 0 : 14, drag = null;
+  const N0 = { 'f-front': [0, 0, 1], 'f-back': [0, 0, -1], 'f-right': [1, 0, 0], 'f-left': [-1, 0, 0], 'f-top': [0, -1, 0], 'f-bottom': [0, 1, 0] };
+  const setShade = () => { // shade each face by how much it faces the viewer
+    const b = ry * Math.PI / 180, a = rx * Math.PI / 180;
+    faces.forEach(f => {
+      const [x, y, z] = N0[f.classList[1]];
+      const z1 = -x * Math.sin(b) + z * Math.cos(b), nz = y * Math.sin(a) + z1 * Math.cos(a);
+      f.style.setProperty('--sh', (.45 * (1 - Math.max(0, nz))).toFixed(3));
+    });
+  };
+  let last = performance.now();
+  (function spin(now) {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    if (!drag) { ry += vy * dt; vy += ((calm ? 0 : 14) - vy) * (1 - Math.exp(-1.2 * dt)); rx += (-8 - rx) * (1 - Math.exp(-2 * dt)); }
+    box.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    setShade();
+    requestAnimationFrame(spin);
+  })(last);
+  stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry, rx, t: performance.now() }; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const nry = drag.ry + (e.clientX - drag.x) * .45, now = performance.now();
+    vy = (nry - ry) / Math.max((now - drag.t) / 1000, .008); drag.t = now;
+    ry = nry; rx = Math.max(-35, Math.min(25, drag.rx - (e.clientY - drag.y) * .25));
+  });
+  const end = () => { if (!drag) return; drag = null; stage.classList.remove('drag'); vy = Math.max(-500, Math.min(500, vy)); };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+
+  /* blister */
+  const WORKS = [
+    { id: 'ene', name: 'ené', what: 'Salud capilar · Anuncio', full: 'ene.mp4', c: '#e5007d' },
+    { id: 'inazio', name: 'Inazio Coach', what: 'Fitness · 238K seguidores', full: 'Fitness.mp4', c: '#f39200' },
+    { id: 'sainz', name: 'Clínica Sainz', what: 'Odontología · Videos informativos', full: 'Sainz.mp4', c: '#009fe3' },
+    { id: 'aura', name: 'Aura Clinic', what: 'Estética · Reel', full: 'aura.mp4', c: '#7d4bb3' },
+    { id: 'cosami', name: 'Cosami', what: 'Salsas desde 1964 · Marca', full: 'Cosami%20Edit2.mp4', c: '#00a651' },
+    { id: 'aitor', name: 'Aitor Zabaleta', what: 'Ciencias del deporte · Intro de YouTube', full: 'testeo_intro.mp4', c: '#ffd500' },
+    { id: 'mv', name: 'MV Steelframe', what: 'Construcción en seco · Anuncio', full: 'Ad1.mp4', c: '#e5007d' },
+    { id: 'colchones', name: 'Colchones', what: 'Comercio local · Mar del Plata', full: 'colchones.mp4', c: '#009fe3' },
+    { id: 'finanzas', name: 'Finanzas', what: 'Creador · Reel', full: 'finanza.mp4', c: '#f39200' },
+    { id: 'gti', name: 'Golf GTI', what: 'Automotor · Edit con música', full: 'gti.mp4', c: '#7d4bb3' },
+  ];
+  const pills = $('pills');
+  WORKS.forEach((w, i) => {
+    const d = document.createElement('div'); d.className = 'pill';
+    d.innerHTML = `<button style="--pc:${w.c}" aria-label="Ver ${w.name}, ${w.what}, con sonido"><i style="background-image:url(${L}stills/${w.id}-1.webp)"></i></button><span>${w.name}</span>`;
+    d.querySelector('button').onclick = e => {
+      const b = e.currentTarget; b.classList.add('popped');
+      if (!calm) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(.78)' }, { transform: 'scale(.86)' }], { duration: 320, easing: 'cubic-bezier(.3,1.6,.6,1)' });
+      setTimeout(() => openFull(i), calm ? 0 : 260);
+    };
+    pills.append(d);
+  });
+
+  /* lightbox */
+  const lb = $('lb'), lbV = $('lbV');
+  function openFull(i) { const w = WORKS[i]; lbV.src = A + w.full; lbV.muted = false; $('lbCap').innerHTML = `<b>${w.name}</b> · ${w.what}`; lb.showModal(); lbV.play().catch(() => {}); }
+  const close = () => { lbV.pause(); lbV.removeAttribute('src'); lbV.load(); lb.close(); };
+  $('lbX').onclick = close; lb.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+  /* reveals, leaflet unfolding, pill organizer, prescription writing */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  const once = (el, fn, th = .3) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fn(); o.disconnect(); } }, { threshold: th }); o.observe(el); };
+  once($('leaflet'), () => {
+    if (calm) return;
+    [...$('leaflet').children].forEach((p, i) => p.animate([{ transform: `rotateY(${i ? 80 : 0}deg)`, opacity: i ? 0 : 1 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: i * 260, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+  }, .2);
+  once($('organizer'), () => [...$('organizer').children].forEach((c, i) => setTimeout(() => c.classList.add('open'), calm ? 0 : 250 + i * 320)), .35);
+  once($('rx'), () => [...document.querySelectorAll('.rx .w')].forEach((w, i) => { if (calm) return; setTimeout(() => w.classList.add('on'), 300 + i * 950); }), .4);
+})();
+</script>
+</body>
+</html>

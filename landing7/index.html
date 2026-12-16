@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Álbum Hurwitz 2026 · Editor de video</title>
+<meta name="description" content="Abrí el sobre: los trabajos de Danilo Hurwitz, editor de reels y anuncios para salud, bienestar y fitness, en figuritas.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+html, body { background: #fff6dc; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #fff6dc; --ink: #13213a; --ink-2: #4a5671; --cel: #6cace4; --yel: #ffcd00; --grn: #1f9d55; --red: #e63b2e; --blu: #1d3f8f; --pnk: #f25c9c;
+  --disp: 'Anton', Impact, sans-serif; --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', system-ui, sans-serif; --mark: 'Permanent Marker', cursive;
+  --pad: clamp(20px, 4vw, 60px); --out: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+body { font-family: var(--body); color: var(--ink); font-size: 17.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip;
+  background-image: radial-gradient(rgba(19,33,58,.07) 1.2px, transparent 1.4px); background-size: 22px 22px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid var(--blu); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+.kick { font: 700 15px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+h2 { font-family: var(--disp); font-weight: 400; font-size: clamp(44px, 6.4vw, 92px); line-height: .95; letter-spacing: .005em; text-transform: uppercase; margin-top: 12px; }
+.lead { max-width: 580px; margin-top: 18px; font-size: 19px; color: var(--ink-2); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 26px; border-radius: 99px; font: 700 18px/1 var(--cond); letter-spacing: .04em; text-transform: uppercase; transition: transform .25s var(--out); }
+.btn:hover { transform: translateY(-3px) rotate(-1deg); }
+.btn--r { background: var(--red); color: #fff; box-shadow: 0 5px 0 #a8241a; }
+.btn--w { background: #fff; color: var(--ink); box-shadow: 0 5px 0 rgba(19,33,58,.25), inset 0 0 0 2.5px var(--ink); }
+.btn svg { width: 18px; height: 18px; }
+.rv { opacity: 0; transform: translateY(30px); transition: opacity .8s var(--out), transform .8s var(--out); }
+.rv.in { opacity: 1; transform: none; }
+
+/* NAV */
+.nav { position: sticky; top: 0; z-index: 40; background: var(--blu); color: #fff; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+.logo { display: flex; align-items: center; gap: 12px; font: 400 23px/1 var(--disp); letter-spacing: .02em; text-transform: uppercase; }
+.logo svg { width: 34px; height: 38px; }
+.nav ul { display: flex; gap: 28px; list-style: none; font: 600 17px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+.nav ul a { opacity: .85; } .nav ul a:hover { opacity: 1; }
+.nav .btn { height: 44px; padding: 0 18px; font-size: 16px; background: var(--yel); color: var(--ink); box-shadow: 0 4px 0 #c79f00; }
+.stripes { height: 12px; background: repeating-linear-gradient(90deg, var(--cel) 0 48px, #fff 48px 96px); }
+
+/* FIGURITA */
+.fig { --c1: var(--cel); --c2: #fff; position: relative; width: 190px; aspect-ratio: 5 / 7; border-radius: 12px; background: #fff; padding: 8px; box-shadow: 0 14px 26px -14px rgba(19,33,58,.55), 0 1px 0 rgba(0,0,0,.08); cursor: pointer; flex: none; }
+.fig .in { position: relative; height: 100%; border-radius: 7px; overflow: hidden; background: linear-gradient(160deg, var(--c1) 0 55%, var(--c2) 55%); display: flex; flex-direction: column; }
+.fig .num { position: absolute; z-index: 2; top: 7px; left: 7px; min-width: 32px; height: 32px; padding: 0 6px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--ink); font: 400 17px/1 var(--disp); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.fig .ph { position: relative; flex: 1; margin: 9px 9px 0; border-radius: 6px 6px 0 0; overflow: hidden; background: #ddd; }
+.fig .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fig .plate { background: var(--ink); color: #fff; padding: 8px 10px 9px; margin: 0 9px 9px; border-radius: 0 0 6px 6px; }
+.fig .plate b { display: block; font: 400 17px/1.05 var(--disp); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fig .plate span { display: block; margin-top: 3px; font: 600 12.5px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--yel); }
+.fig .play { position: absolute; z-index: 2; right: 16px; bottom: 58px; width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; transform: scale(0); transition: transform .3s var(--spring); }
+.fig .play svg { width: 13px; height: 13px; margin-left: 2px; color: var(--red); }
+.fig:hover .play, .fig:focus-visible .play { transform: scale(1); }
+
+/* HERO */
+.hero { position: relative; padding: clamp(40px, 6vw, 80px) 0 clamp(70px, 9vw, 120px); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+.hero h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(54px, 7.4vw, 112px); line-height: .9; text-transform: uppercase; margin-top: 16px; }
+.hero h1 .t { display: block; color: var(--blu); }
+.hero h1 .t i { font-style: normal; color: var(--cel); }
+.hero h1 .f { display: inline-block; margin-top: 8px; padding: 0 .14em; background: var(--red); color: #fff; transform: rotate(-2.5deg); }
+.hero .lead { font-size: 20px; }
+.hero .lead b { color: var(--ink); }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.pitch { position: relative; height: clamp(520px, 48vw, 600px); }
+.pack { position: absolute; left: 50%; top: 52%; width: 250px; height: 340px; margin: -170px 0 0 -125px; z-index: 5; cursor: pointer; transition: transform .5s var(--spring); filter: drop-shadow(0 26px 30px rgba(19,33,58,.35)); }
+.pack:hover { transform: rotate(-3deg) scale(1.03); }
+.pack .body, .pack .top { position: absolute; left: 0; right: 0; background: linear-gradient(135deg, var(--red) 0 30%, var(--yel) 30% 46%, var(--blu) 46% 100%); }
+.pack .top { top: 0; height: 52px; -webkit-mask: linear-gradient(#000, #000) 0 0/100% calc(100% - 8px) no-repeat, conic-gradient(from 135deg at top, #000 90deg, transparent 0) 0 100%/14px 8px repeat-x;
+  mask: linear-gradient(#000, #000) 0 0/100% calc(100% - 8px) no-repeat, conic-gradient(from 135deg at top, #000 90deg, transparent 0) 0 100%/14px 8px repeat-x; transform-origin: 85% 100%; }
+.pack .top::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: conic-gradient(from -45deg at bottom, transparent 90deg, rgba(0,0,0,.25) 0) 0 0/14px 8px; }
+.pack .top span { position: absolute; left: 14px; right: 14px; top: 20px; height: 2px; background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 11px); }
+.pack .body { top: 44px; bottom: 0; padding: 26px 20px 20px; display: flex; flex-direction: column; color: #fff; border-radius: 0 0 8px 8px; overflow: hidden;
+  -webkit-mask: linear-gradient(#000, #000) 0 8px/100% 100% no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) 0 0/14px 8px repeat-x;
+  mask: linear-gradient(#000, #000) 0 8px/100% 100% no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) 0 0/14px 8px repeat-x; }
+.pack .body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%); }
+.pack .lbl { font: 700 13px/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; }
+.pack .big { margin-top: 10px; font: 400 52px/.9 var(--disp); text-transform: uppercase; text-shadow: 3px 3px 0 rgba(19,33,58,.4); }
+.pack .badge { margin-top: auto; align-self: flex-start; padding: 8px 12px; background: #fff; color: var(--red); border-radius: 8px; font: 700 15px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; transform: rotate(-4deg); }
+.pack .tear { position: absolute; z-index: 2; top: 2px; right: -10px; font: 400 24px/1 var(--mark); color: var(--ink); transform: rotate(12deg); white-space: nowrap; pointer-events: none; }
+.pack .tear::before { content: '← '; }
+.pack.opened { pointer-events: none; }
+.fan .fig { position: absolute; left: 50%; top: 50%; margin: -133px 0 0 -95px; z-index: 6; transform: translate(0, 0) scale(.5); opacity: 0; }
+.again { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 8; font: 400 24px/1 var(--mark); color: var(--red); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.again.on { opacity: 1; pointer-events: auto; }
+.again:hover { color: var(--blu); }
+
+/* JUGADOR */
+.player { padding: clamp(80px, 11vw, 140px) 0; background: var(--cel); position: relative; overflow: hidden; }
+.player::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 90px, transparent 90px 180px); }
+.player .wrap { position: relative; display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
+.holo { position: relative; width: min(100%, 400px); justify-self: center; aspect-ratio: 5 / 7; border-radius: 22px; padding: 14px; background: linear-gradient(135deg, #ffe680, #fff 40%, #ffd23f); box-shadow: 0 40px 60px -30px rgba(19,33,58,.6); transform-style: preserve-3d; will-change: transform; --mx: 50%; --my: 50%; }
+.holo .in { position: relative; height: 100%; border-radius: 12px; overflow: hidden; background: linear-gradient(170deg, var(--blu) 0 50%, var(--red) 50% 100%); }
+.holo .in::before { content: 'BRILLANTE'; position: absolute; z-index: 3; top: 16px; right: -36px; transform: rotate(35deg); width: 160px; text-align: center; padding: 5px 0; background: var(--yel); color: var(--ink); font: 700 13px/1 var(--cond); letter-spacing: .12em; }
+.holo .num { position: absolute; z-index: 3; top: 14px; left: 14px; width: 52px; height: 52px; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 400 26px/1 var(--disp); color: var(--ink); }
+.holo .me { position: absolute; z-index: 1; left: 50%; bottom: 76px; width: 92%; transform: translateX(-50%); }
+.holo .plate { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 14px 18px 16px; background: var(--ink); color: #fff; }
+.holo .plate b { display: block; font: 400 34px/1 var(--disp); text-transform: uppercase; letter-spacing: .02em; }
+.holo .plate span { display: block; margin-top: 4px; font: 600 15px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--yel); }
+.holo .foil { position: absolute; inset: 0; z-index: 4; border-radius: 22px; pointer-events: none; mix-blend-mode: color-dodge; opacity: .55;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.7), transparent 38%),
+    linear-gradient(115deg, transparent 15%, rgba(255,60,170,.6) 32%, rgba(80,230,255,.6) 44%, rgba(255,240,80,.6) 56%, rgba(120,255,150,.5) 66%, transparent 82%) var(--mx) var(--my) / 260% 260%; }
+.sheet { background: #fff; border-radius: 22px; padding: clamp(26px, 3.4vw, 42px); box-shadow: 0 30px 50px -30px rgba(19,33,58,.5); }
+.sheet h2 { margin-top: 6px; font-size: clamp(40px, 4.6vw, 64px); }
+.sheet p.bio { margin-top: 16px; font-size: 17.5px; color: var(--ink-2); }
+.stats { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; border-top: 2.5px solid var(--ink); }
+.stats div { padding: 12px 0; border-bottom: 1px solid rgba(19,33,58,.15); }
+.stats div:nth-child(odd) { padding-right: 16px; border-right: 1px solid rgba(19,33,58,.15); }
+.stats div:nth-child(even) { padding-left: 16px; }
+.stats dt { font: 700 12.5px/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.stats dd { margin-top: 5px; font-weight: 600; font-size: 16.5px; line-height: 1.3; }
+
+/* ÁLBUM */
+.album-sec { padding: clamp(90px, 12vw, 150px) 0; }
+.album { margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; background: #fffdf4; border-radius: 18px; box-shadow: 0 40px 70px -40px rgba(19,33,58,.55), 0 0 0 1px rgba(19,33,58,.08); position: relative; }
+.album::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 40px; margin-left: -20px; background: linear-gradient(90deg, transparent, rgba(19,33,58,.12) 45%, rgba(19,33,58,.2) 50%, rgba(19,33,58,.12) 55%, transparent); pointer-events: none; }
+.page { padding: clamp(22px, 3vw, 40px); }
+.page h3 { display: flex; justify-content: space-between; align-items: baseline; font: 400 28px/1 var(--disp); text-transform: uppercase; color: var(--blu); padding-bottom: 14px; border-bottom: 3px solid var(--yel); }
+.page h3 small { font: 600 14px/1 var(--cond); letter-spacing: .08em; color: var(--ink-2); }
+.slots { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.slot { position: relative; aspect-ratio: 5 / 7; border-radius: 12px; background: rgba(19,33,58,.05); box-shadow: inset 0 0 0 2px rgba(19,33,58,.1); }
+.slot .fig { width: 100%; transform: rotate(var(--r, 0deg)); }
+.slot .fig .plate b { font-size: 15px; } .slot .fig .plate span { font-size: 11px; }
+.slot .fig .num { width: 28px; min-width: 28px; height: 28px; font-size: 15px; }
+.slot.empty { display: grid; place-items: center; text-align: center; padding: 14px; border: 3px dashed var(--red); background: rgba(230,59,46,.06); box-shadow: none; }
+.slot.empty b { display: block; font: 400 34px/1 var(--disp); color: var(--red); }
+.slot.empty span { display: block; margin-top: 6px; font: 600 15px/1.15 var(--cond); letter-spacing: .04em; text-transform: uppercase; }
+.slot.empty a { display: inline-block; margin-top: 10px; font: 400 18px/1 var(--mark); color: var(--blu); }
+.slot.empty:hover { background: rgba(230,59,46,.12); }
+
+/* PIZARRA (process) */
+.board-sec { padding: clamp(80px, 11vw, 140px) 0; background: var(--grn); color: #fff; overflow: hidden; position: relative; }
+.board-sec::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 110px, transparent 110px 220px); }
+.board-sec .kick { color: var(--yel); }
+.field { position: relative; margin-top: 50px; border: 3px solid rgba(255,255,255,.85); border-radius: 8px; padding: clamp(28px, 4vw, 50px) clamp(18px, 3vw, 40px); }
+.field::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px solid rgba(255,255,255,.85); }
+.field::after { content: ''; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border: 3px solid rgba(255,255,255,.85); border-radius: 50%; }
+.plays { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 32px); }
+.play-c { position: relative; background: rgba(10,60,30,.55); border-radius: 16px; padding: 22px; }
+.play-c .dot { width: 54px; height: 54px; border-radius: 50%; background: var(--c); color: var(--ink); display: grid; place-items: center; font: 400 28px/1 var(--disp); box-shadow: 0 0 0 4px #fff; }
+.play-c h3 { margin-top: 16px; font: 400 26px/1 var(--disp); text-transform: uppercase; letter-spacing: .01em; }
+.play-c .when { margin-top: 6px; font: 700 14px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--yel); }
+.play-c p { margin-top: 10px; font-size: 15.5px; line-height: 1.45; color: rgba(255,255,255,.9); }
+.arrows { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.arrows path { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+
+/* SOBRES (prices) */
+.price-sec { padding: clamp(90px, 12vw, 150px) 0; }
+.packs { margin-top: 50px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.mini { position: relative; display: flex; flex-direction: column; min-height: 330px; padding: 30px 22px 22px; border-radius: 6px 6px 14px 14px; color: #fff; background: linear-gradient(140deg, var(--a) 0 58%, var(--b) 58% 100%); box-shadow: 0 24px 34px -22px rgba(19,33,58,.6); transition: transform .4s var(--spring);
+  -webkit-mask: linear-gradient(#000, #000) 0 8px/100% 100% no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) 0 0/14px 8px repeat-x;
+  mask: linear-gradient(#000, #000) 0 8px/100% 100% no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) 0 0/14px 8px repeat-x; }
+.mini:hover { transform: translateY(-8px) rotate(-1.5deg); }
+.mini .lbl { font: 700 13px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.mini h3 { margin-top: 10px; font: 400 34px/.95 var(--disp); text-transform: uppercase; text-shadow: 2px 2px 0 rgba(19,33,58,.35); }
+.mini p { margin-top: 12px; font-size: 15.5px; line-height: 1.45; }
+.mini .price { margin-top: auto; align-self: flex-start; padding: 10px 14px; background: #fff; color: var(--ink); border-radius: 10px; font: 400 32px/1 var(--disp); transform: rotate(-3deg); }
+.mini .price small { font: 700 14px/1 var(--cond); letter-spacing: .06em; margin-right: 5px; color: var(--ink-2); }
+.price-foot { margin-top: 30px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 16px; color: var(--ink-2); }
+.price-foot a { font-weight: 700; color: var(--blu); border-bottom: 2.5px solid var(--yel); }
+
+/* TRAPOS (reviews) */
+.fans { padding: clamp(80px, 11vw, 140px) 0 clamp(90px, 12vw, 150px); background: var(--ink); color: #fff; overflow: hidden; }
+.fans .kick { color: var(--yel); }
+.trapos { margin-top: 54px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: start; }
+.trapo { position: relative; padding: 34px 26px 30px; color: var(--ink); background: repeating-linear-gradient(90deg, var(--a) 0 34px, var(--b) 34px 68px); border-radius: 4px; transform-origin: top center; animation: sway 5s ease-in-out infinite alternate; }
+.trapo:nth-child(2) { animation-delay: -1.7s; margin-top: 30px; } .trapo:nth-child(3) { animation-delay: -3.1s; margin-top: 10px; }
+@keyframes sway { from { transform: rotate(-1.6deg) skewX(-1deg); } to { transform: rotate(1.4deg) skewX(1deg); } }
+.trapo::before, .trapo::after { content: ''; position: absolute; top: -18px; width: 3px; height: 22px; background: #c9c9c9; }
+.trapo::before { left: 20px; } .trapo::after { right: 20px; }
+.trapo blockquote { padding: 18px 18px; background: rgba(255,255,255,.93); border-radius: 4px; font: 400 21px/1.25 var(--mark); }
+.trapo cite { display: inline-block; margin-top: 12px; padding: 6px 9px; border-radius: 4px; background: var(--ink); font: 700 13.5px/1.3 var(--cond); letter-spacing: .06em; text-transform: uppercase; font-style: normal; color: #fff; }
+.fans .note { margin-top: 40px; font-size: 14px; color: rgba(255,255,255,.6); }
+
+/* REGALO */
+.gift-sec { padding: clamp(90px, 12vw, 150px) 0; }
+.gifts { margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.gift { position: relative; display: flex; flex-direction: column; min-height: 290px; padding: 30px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px var(--ink), 8px 8px 0 var(--c); }
+.gift .tagx { align-self: flex-start; padding: 6px 11px; border-radius: 99px; background: var(--c); color: #fff; font: 700 13px/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; }
+.gift h3 { margin-top: 16px; font: 400 36px/1 var(--disp); text-transform: uppercase; }
+.gift p { margin-top: 12px; font-size: 16.5px; color: var(--ink-2); max-width: 460px; }
+.gift .btn { margin-top: auto; align-self: flex-start; }
+
+/* CONTACTO */
+.final { position: relative; padding: clamp(100px, 13vw, 170px) 0; background: var(--yel); text-align: center; overflow: hidden; }
+.final h2 { font-size: clamp(56px, 10vw, 150px); color: var(--blu); }
+.final h2 span { display: block; color: var(--red); }
+.final p { max-width: 560px; margin: 22px auto 0; font-size: 20px; color: var(--ink); }
+.final .ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.final .flying { position: absolute; width: 150px; pointer-events: none; }
+footer { background: var(--blu); color: rgba(255,255,255,.78); }
+footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 24px; font-size: 15px; }
+footer a:hover { color: #fff; }
+
+dialog { margin: auto; border: 0; padding: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+dialog::backdrop { background: rgba(19,33,58,.9); }
+.lb { display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; }
+.lb video { height: min(80svh, 860px); max-width: 92vw; border-radius: 18px; background: #000; }
+.lb p { font: 600 17px/1.3 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+.lb .row { display: flex; gap: 10px; }
+.lb .row a, .lb .row button { height: 44px; padding: 0 20px; border-radius: 99px; font: 700 16px/1 var(--cond); letter-spacing: .05em; text-transform: uppercase; display: inline-flex; align-items: center; }
+.lb .row a { background: var(--red); } .lb .row button { box-shadow: inset 0 0 0 2px #fff; }
+
+@media (max-width: 980px) {
+  .nav ul { display: none; }
+  .hero .wrap, .player .wrap { grid-template-columns: 1fr; }
+  .album { grid-template-columns: 1fr; } .album::after { display: none; }
+  .plays { grid-template-columns: 1fr 1fr; }
+  .field::before, .field::after { display: none; }
+  .arrows { display: none; }
+  .packs { grid-template-columns: 1fr 1fr; }
+  .trapos, .gifts { grid-template-columns: 1fr; }
+  .trapo:nth-child(n) { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .nav .btn { display: none; }
+  .pitch { height: 520px; }
+  .fig { width: 150px; }
+  .fan .fig { margin: -105px 0 0 -75px; }
+  .slots { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .plays, .packs { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .stats div:nth-child(n) { padding: 12px 0; border-right: 0; }
+  .final .flying { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .trapo { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Álbum Hurwitz 2026, portfolio principal"><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1l15 5v12c0 9-6.5 15.5-15 19C8.5 33.5 2 27 2 18V6z" fill="#ffcd00"/><path d="M17 5l11 3.7v9.3c0 6.8-4.8 11.6-11 14.4C10.8 29.6 6 24.8 6 18V8.7z" fill="#6cace4"/><path d="M6 15h22v6H6z" fill="#fff"/><circle cx="17" cy="18" r="3" fill="#ffcd00"/></svg>Álbum Hurwitz</a>
+    <nav aria-label="Secciones"><ul><li><a href="#album">Figuritas</a></li><li><a href="#jugador">El jugador</a></li><li><a href="#sobres">Sobres</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+    <a class="btn" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20videos%20para%20mi%20marca." target="_blank" rel="noopener">¿Me la cambiás?</a>
+  </div>
+</header>
+<div class="stripes" aria-hidden="true"></div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick">Danilo Hurwitz · Editor de reels y anuncios</span>
+      <h1><span class="t">Tengo, tengo,</span><span class="t">tengo<i>…</i></span><span class="f">¡me falta la tuya!</span></h1>
+      <p class="lead">Edito reels y anuncios para marcas de <b>salud, bienestar y fitness</b>, y también para comercios y creadores. Cada trabajo es una figurita: abrí el sobre y mirá qué te toca.</p>
+      <div class="ctas">
+        <a class="btn btn--r" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20videos%20para%20mi%20marca." target="_blank" rel="noopener">Quiero mi figurita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--w" href="#album">Ver el álbum</a>
+      </div>
+    </div>
+    <div class="pitch" id="pitch">
+      <button class="pack" id="pack" aria-label="Abrir el sobre de figuritas">
+        <span class="top" id="packTop"><span></span></span>
+        <span class="body"><span class="lbl">Álbum Hurwitz 2026</span><span class="big">5<br>figu&shy;ritas</span><span class="badge">Abrí acá</span></span>
+        <span class="tear" aria-hidden="true">tocá para abrir</span>
+      </button>
+      <div class="fan" id="fan"></div>
+      <button class="again" id="again">↻ abrir otro sobre</button>
+    </div>
+  </div>
+</section>
+
+<section class="player" id="jugador" aria-labelledby="h-pl">
+  <div class="wrap">
+    <div class="holo rv" id="holo">
+      <div class="in"><span class="num">1</span><img class="me" src="../assets/landings/danilo-cut.webp" alt="Danilo Hurwitz"><div class="plate"><b>Danilo Hurwitz</b><span>Editor de video · Mar del Plata</span></div></div>
+      <div class="foil" aria-hidden="true"></div>
+    </div>
+    <div class="sheet rv">
+      <span class="kick">Figurita #1 · Sobre mí</span>
+      <h2 id="h-pl">La que no se cambia.</h2>
+      <p class="bio">Estudio Medicina en la UNMdP y edito video desde 2023: empecé freelanceando entre clases. Edité anuncios para ené y para Inazio Coach, una cuenta de fitness de 238K seguidores, y contenido de marca para Cosami, una empresa española fundada en 1964. Además trabajo como content specialist en ICUC Social, con marcas internacionales.</p>
+      <dl class="stats">
+        <div><dt>Edad</dt><dd>21 años</dd></div>
+        <div><dt>Posición</dt><dd>Editor de short form</dd></div>
+        <div><dt>Base</dt><dd>Mar del Plata, Argentina</dd></div>
+        <div><dt>Formación</dt><dd>Medicina, UNMdP</dd></div>
+        <div><dt>Idiomas</dt><dd>Español, inglés y hebreo</dd></div>
+        <div><dt>Upwork</dt><dd>Top Rated Plus · 100% Job Success</dd></div>
+        <div><dt>Juega para</dt><dd>España, EE. UU., Israel y Latinoamérica</dd></div>
+        <div><dt>Herramientas</dt><dd>Premiere Pro y CapCut</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="album-sec" id="album" aria-labelledby="h-al">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Los trabajos</span><h2 id="h-al">Tengo, tengo,<br>tengo… falta.</h2><p class="lead">Diez trabajos para clientes reales, pegados en el álbum. Tocá cualquiera y se reproduce con sonido. Los huecos de abajo todavía están libres.</p></div>
+    <div class="album rv">
+      <div class="page"><h3>Salud y fitness <small>Pág. 4</small></h3><div class="slots" id="slotsA"></div></div>
+      <div class="page"><h3>Marcas y creadores <small>Pág. 5</small></h3><div class="slots" id="slotsB"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="board-sec" aria-labelledby="h-bo">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Cómo trabajo</span><h2 id="h-bo">La jugada,<br>en cuatro pases.</h2></div>
+    <div class="field rv">
+      <svg class="arrows" id="arrows" aria-hidden="true"></svg>
+      <ol class="plays" style="list-style:none">
+        <li class="play-c" style="--c: var(--yel)"><span class="dot">1</span><h3>Brief</h3><p class="when">Día 0 · WhatsApp</p><p>Me contás qué necesitás. Sin formularios ni reuniones de más. Si hace falta una llamada, la hacemos.</p></li>
+        <li class="play-c" style="--c: var(--cel)"><span class="dot">2</span><h3>Propuesta</h3><p class="when">En menos de 4 horas</p><p>Presupuesto, plazos y alcance, sin letra chica. Si no encaja, no pasa nada.</p></li>
+        <li class="play-c" style="--c: var(--pnk)"><span class="dot">3</span><h3>Primera versión</h3><p class="when">5 a 7 días</p><p>O en 24-72 h si es urgente. Te hablo mientras trabajo: no desaparezco.</p></li>
+        <li class="play-c" style="--c: #fff"><span class="dot">4</span><h3>Gol</h3><p class="when">Ajustes y entrega</p><p>Revisiones incluidas hasta que quede bien, en todos los formatos que necesites.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="price-sec" id="sobres" aria-labelledby="h-pr">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Precios en USD</span><h2 id="h-pr">Sobres sueltos<br>y por caja.</h2><p class="lead">Precio de arranque por pieza. Antes de empezar te mando la propuesta cerrada, así sabés exactamente qué pagás.</p></div>
+    <div class="packs">
+      <article class="mini rv" style="--a: var(--cel); --b: var(--blu)"><span class="lbl">Sobre suelto</span><h3>Reel sencillo</h3><p>Hasta 1 minuto: cortes, subtítulos y transiciones.</p><span class="price"><small>USD</small>15–20</span></article>
+      <article class="mini rv" style="--a: var(--pnk); --b: var(--red)"><span class="lbl">Sobre brillante</span><h3>Reel con motion</h3><p>Textos animados, gráficos y un ritmo más trabajado.</p><span class="price"><small>USD</small>50–65</span></article>
+      <article class="mini rv" style="--a: var(--grn); --b: var(--blu)"><span class="lbl">Sobre especial</span><h3>Anuncio</h3><p>Hook, mensaje y CTA, con versiones 9:16, 4:5 y 1:1 para pautar.</p><span class="price"><small>USD</small>55–75</span></article>
+      <article class="mini rv" style="--a: var(--red); --b: var(--yel)"><span class="lbl">Caja mensual</span><h3>4 reels por mes</h3><p>Más reels, menos por pieza: 8 por USD 300 y 12 por USD 420.</p><span class="price"><small>USD</small>160</span></article>
+    </div>
+    <div class="price-foot rv"><span>Subtítulos desde USD 4 por minuto. Intros de YouTube y videos largos, a medida.</span><a href="../#cotizar">Calculá el precio exacto →</a></div>
+  </div>
+</section>
+
+<section class="fans" aria-labelledby="h-fa">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Reseñas</span><h2 id="h-fa">Lo canta<br>la hinchada.</h2></div>
+    <div class="trapos">
+      <figure class="trapo rv" style="--a: var(--cel); --b: #fff"><blockquote>“Fue un verdadero placer trabajar con Danilo. Gran comunicación y resultados de alta calidad.”</blockquote><cite>Hebrew Tutorial Video Adaptation · Upwork · junio 2025</cite></figure>
+      <figure class="trapo rv" style="--a: var(--red); --b: var(--yel)"><blockquote>“Otra gran experiencia. Muy profesional, comunicativo y entrega excelentes resultados.”</blockquote><cite>Segundo contrato · Upwork · octubre 2025</cite></figure>
+      <figure class="trapo rv" style="--a: var(--blu); --b: var(--yel)"><blockquote>“Muy receptivo, creó un video profesional y se aseguró de que todo saliera perfecto.”</blockquote><cite>Family Video Editing · Upwork · octubre 2024</cite></figure>
+    </div>
+    <p class="note rv">Reseñas públicas de mi perfil de Upwork, traducidas del inglés y resumidas.</p>
+  </div>
+</section>
+
+<section class="gift-sec" aria-labelledby="h-gi">
+  <div class="wrap">
+    <div class="rv"><span class="kick">Gratis</span><h2 id="h-gi">Figuritas<br>de regalo.</h2><p class="lead">Si estás por empezar a grabar, o ya grabás y no sabés qué está fallando, esto te sirve.</p></div>
+    <div class="gifts">
+      <article class="gift rv" style="--c: var(--grn)"><span class="tagx">PDF · 7 páginas</span><h3>Guía de grabación</h3><p>Cómo grabar con un celular para que tu material llegue listo para editar: luz, vertical, horizontal, voz en off y cómo mandarme los archivos.</p><a class="btn btn--w" href="../assets/Guia_de_grabacion_Danilo_Hurwitz.pdf" target="_blank" rel="noopener">Descargar</a></article>
+      <article class="gift rv" style="--c: var(--pnk)"><span class="tagx">15 minutos</span><h3>Consulta gratis</h3><p>Me contás qué hacés, a quién le hablás y qué publicás hoy. Vemos qué videos te conviene hacer primero y cómo grabarlos con lo que ya tenés. Es orientación, no una venta.</p><a class="btn btn--w" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20la%20consultor%C3%ADa%20gratis%20de%2015%20minutos." target="_blank" rel="noopener">Pedir mi consulta</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contacto" aria-labelledby="h-fi">
+  <div class="wrap">
+    <h2 id="h-fi" class="rv">¿La tenés?<span>¿Me la cambiás?</span></h2>
+    <p class="rv">Contame qué querés lograr y en menos de 4 horas te mando propuesta con precio y plazos. Tu marca es la figurita que me falta.</p>
+    <div class="ctas rv">
+      <a class="btn btn--r" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20tengo%20material%20para%20editar." target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      <a class="btn btn--w" href="mailto:ediciones@danilohurwitz.app">ediciones@danilohurwitz.app</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Danilo Hurwitz · Mar del Plata, Argentina</span><span><a href="../">Portfolio completo</a> · <a href="https://www.upwork.com/freelancers/~0182e74782945244a8" target="_blank" rel="noopener">Upwork ↗</a> · <a href="https://www.linkedin.com/in/danilohurwitz" target="_blank" rel="noopener">LinkedIn ↗</a></span></div></footer>
+
+<dialog id="lb" aria-label="Video con sonido"><div class="lb"><video id="lbV" controls playsinline></video><p id="lbCap"></p><div class="row"><a href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20un%20video%20as%C3%AD." target="_blank" rel="noopener">Quiero uno así</a><button id="lbX">Cerrar</button></div></div></dialog>
+
+<script>
+(() => {
+  const A = '../assets/', L = A + 'landings/';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const W = [
+    { id: 'ene', name: 'ené', pos: 'Salud capilar', full: 'ene.mp4', c1: '#5fb38a', c2: '#fff', page: 0 },
+    { id: 'inazio', name: 'Inazio Coach', pos: 'Fitness', full: 'Fitness.mp4', c1: '#e63b2e', c2: '#ffcd00', page: 0 },
+    { id: 'sainz', name: 'Clínica Sainz', pos: 'Odontología', full: 'Sainz.mp4', c1: '#6cace4', c2: '#fff', page: 0 },
+    { id: 'aura', name: 'Aura Clinic', pos: 'Estética', full: 'aura.mp4', c1: '#f25c9c', c2: '#fff', page: 0 },
+    { id: 'aitor', name: 'Aitor Zabaleta', pos: 'Ciencias del deporte', full: 'testeo_intro.mp4', c1: '#1d3f8f', c2: '#6cace4', page: 0 },
+    { id: 'cosami', name: 'Cosami', pos: 'Marca desde 1964', full: 'Cosami%20Edit2.mp4', c1: '#e63b2e', c2: '#fff', page: 1 },
+    { id: 'mv', name: 'MV Steelframe', pos: 'Construcción', full: 'Ad1.mp4', c1: '#1d3f8f', c2: '#ffcd00', page: 1 },
+    { id: 'colchones', name: 'Colchones', pos: 'Comercio local', full: 'colchones.mp4', c1: '#ffcd00', c2: '#1f9d55', page: 1 },
+    { id: 'finanzas', name: 'Finanzas', pos: 'Creador', full: 'finanza.mp4', c1: '#1f9d55', c2: '#fff', page: 1 },
+    { id: 'gti', name: 'Golf GTI', pos: 'Edit con música', full: 'gti.mp4', c1: '#13213a', c2: '#e63b2e', page: 1 },
+  ];
+  const figHTML = (w, n) => `<div class="in"><span class="num">${n}</span><div class="ph"><img src="${L}stills/${w.id}-1.webp" alt="" loading="lazy"></div><div class="plate"><b>${w.name}</b><span>${w.pos}</span></div></div><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6-11 6z" fill="currentColor"/></svg></span>`;
+  function makeFig(i) {
+    const w = W[i], f = document.createElement('button');
+    f.className = 'fig'; f.style.setProperty('--c1', w.c1); f.style.setProperty('--c2', w.c2);
+    f.setAttribute('aria-label', `Figurita ${i + 2}: ${w.name}, ${w.pos}. Ver con sonido`);
+    f.innerHTML = figHTML(w, i + 2); f.onclick = () => openFull(i);
+    return f;
+  }
+
+  /* album */
+  const rots = [-2, 1.5, -1, 2, -1.5, 1];
+  [$('slotsA'), $('slotsB')].forEach((box, p) => {
+    W.forEach((w, i) => { if (w.page !== p) return; const s = document.createElement('div'); s.className = 'slot'; s.style.setProperty('--r', rots[i % 6] + 'deg'); s.append(makeFig(i)); box.append(s); });
+    const e = document.createElement('a'); e.className = 'slot empty';
+    e.href = `https://wa.me/5492302219422?text=${encodeURIComponent('Hola Danilo, quiero ser la figurita que te falta.')}`; e.target = '_blank'; e.rel = 'noopener';
+    e.innerHTML = `<div><b>#${p ? 13 : 12}</b><span>Te falta esta:<br>tu marca</span><span style="font-family:var(--mark);font-size:18px;color:var(--blu);margin-top:10px;text-transform:none">pegala acá →</span></div>`;
+    box.append(e);
+  });
+
+  /* pack opening */
+  const pack = $('pack'), top = $('packTop'), fan = $('fan'), again = $('again'), pitch = $('pitch');
+  let round = 0, open = false;
+  function spots() { // 3 on top, 2 below: every name plate stays readable
+    const w = pitch.clientWidth, k = Math.min(1, w / 560), sc = w < 500 ? .72 : .86, dx = 178 * k, ry = 128 * k;
+    return [[-dx, -ry, -5], [0, -ry - 14, 1], [dx, -ry, 5], [-dx / 2, ry - 10, -3], [dx / 2, ry - 10, 4]].map(([x, y, a]) => [x, y, a, sc]);
+  }
+  function openPack() {
+    if (open) return; open = true;
+    pack.classList.add('opened');
+    top.animate([{ transform: 'none' }, { transform: 'translate(70px,-70px) rotate(28deg)', opacity: 0 }], { duration: calm ? 1 : 650, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+    pack.animate([{ transform: 'none' }, { transform: 'translateY(140px) scale(.6) rotate(8deg)', opacity: 0 }], { duration: calm ? 1 : 700, delay: calm ? 0 : 250, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+    fan.innerHTML = '';
+    const pos = spots();
+    for (let k = 0; k < 5; k++) {
+      const i = (round * 5 + k) % W.length, f = makeFig(i); fan.append(f);
+      const [x, y, a, sc] = pos[k];
+      f.animate([{ transform: 'translate(0,40px) scale(.5) rotate(0)', opacity: 0 }, { transform: `translate(${x}px,${y}px) scale(${sc}) rotate(${a}deg)`, opacity: 1 }],
+        { duration: calm ? 1 : 900, delay: calm ? 0 : 380 + k * 110, easing: 'cubic-bezier(.34,1.4,.64,1)', fill: 'forwards' });
+    }
+    setTimeout(() => again.classList.add('on'), calm ? 0 : 1400);
+  }
+  pack.onclick = openPack;
+  again.onclick = () => {
+    again.classList.remove('on'); round++;
+    [...fan.children].forEach((f, k) => f.animate([{ opacity: 1 }, { opacity: 0, transform: 'translate(0,60px) scale(.4)' }], { duration: calm ? 1 : 350, delay: k * 40, fill: 'forwards' }));
+    setTimeout(() => {
+      top.getAnimations().forEach(a => a.cancel()); pack.getAnimations().forEach(a => a.cancel());
+      pack.classList.remove('opened'); open = false; fan.innerHTML = '';
+      if (!calm) pack.animate([{ transform: 'translateY(-40px) rotate(-6deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      setTimeout(openPack, calm ? 0 : 650);
+    }, calm ? 0 : 500);
+  };
+  // open by itself once it is on screen, so nobody misses it
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeout(() => { if (!open) openPack(); }, 1600); o.disconnect(); } }, { threshold: .6 }).observe(pitch);
+
+  /* holographic card */
+  const holo = $('holo');
+  holo.addEventListener('pointermove', e => {
+    const r = holo.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    holo.style.setProperty('--mx', x * 100 + '%'); holo.style.setProperty('--my', y * 100 + '%');
+    if (!calm) holo.style.transform = `perspective(900px) rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 12}deg)`;
+  });
+  holo.addEventListener('pointerleave', () => { holo.style.transform = ''; holo.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1)'; setTimeout(() => holo.style.transition = '', 600); });
+
+  /* chalk arrows between the four plays */
+  const field = document.querySelector('.field'), arrows = $('arrows');
+  function drawArrows() {
+    const fr = field.getBoundingClientRect(), cs = [...field.querySelectorAll('.dot')].map(d => { const r = d.getBoundingClientRect(); return [r.left - fr.left + r.width / 2, r.top - fr.top + r.height / 2]; });
+    arrows.setAttribute('viewBox', `0 0 ${fr.width} ${fr.height}`);
+    arrows.innerHTML = cs.slice(0, -1).map(([x1, y1], k) => { const [x2, y2] = cs[k + 1]; const mx = (x1 + x2) / 2; return `<path d="M${x1 + 36} ${y1} Q ${mx} ${y1 - 60} ${x2 - 36} ${y2}"/><path d="M${x2 - 48} ${y2 - 12} L${x2 - 36} ${y2} L${x2 - 50} ${y2 + 6}" style="stroke-dasharray:none"/>`; }).join('');
+  }
+  addEventListener('resize', drawArrows); document.fonts && document.fonts.ready.then(drawArrows); drawArrows();
+
+  /* lightbox */
+  const lb = $('lb'), lbV = $('lbV');
+  function openFull(i) { const w = W[i]; lbV.src = A + w.full; lbV.muted = false; $('lbCap').textContent = `#${i + 2} · ${w.name} · ${w.pos}`; lb.showModal(); lbV.play().catch(() => {}); }
+  const close = () => { lbV.pause(); lbV.removeAttribute('src'); lbV.load(); lb.close(); };
+  $('lbX').onclick = close; lb.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+  /* reveals */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
