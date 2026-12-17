@@ -146,20 +146,119 @@ h1 .mark path { fill: none; stroke: var(--red); stroke-width: 7; stroke-linecap:
 .final p { max-width: 520px; margin: 26px auto 0; font-size: 19px; color: rgba(255,255,255,.85); }
 .final .btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
 .final .pill { height: 56px; padding: 0 26px; font-size: 16.5px; background: #fff; color: var(--ink); }
+.final .btns { align-items: center; }
 .final .pill--ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
 .final .note { position: static; display: inline-block; margin-top: 30px; color: #fff; font-size: 28px; transform: rotate(-3deg); }
 footer { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 26px var(--pad); background: var(--night); color: rgba(241,238,230,.6); font-size: 14px; }
 footer a:hover { color: #fff; }
 
-/* ── LIGHTBOX ────────────────────────────────── */
-dialog { margin: auto; border: 0; padding: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
-dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
-.lb { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.lb video { height: min(82svh, 860px); max-width: 92vw; border-radius: 18px; background: #000; }
-.lb figcaption { color: var(--paper); font-size: 15px; }
-.lb figcaption b { font-weight: 650; }
-.lb .close { position: absolute; top: -8px; right: -56px; width: 42px; height: 42px; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; }
-.lb .close svg { width: 18px; height: 18px; }
+/* ── TEXT-ROLL BUTTON (skill: surfaces 4) ──────── */
+.roll { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 8px 0 26px; border-radius: 99px; background: var(--ink); color: var(--paper); font: 600 16.5px/20px var(--sans); transition: background .3s; }
+.roll:hover { background: #000; }
+.roll--red { background: var(--red); color: #fff; } .roll--red:hover { background: #c9330f; }
+.roll--white { background: #fff; color: var(--ink); } .roll--white:hover { background: var(--paper); }
+.roll__l { display: block; height: 20px; overflow: hidden; }
+.roll__i { display: flex; flex-direction: column; transition: transform .5s cubic-bezier(.65,0,.35,1); }
+.roll__i > span { display: block; height: 20px; white-space: nowrap; }
+.roll:hover .roll__i, .roll:focus-visible .roll__i { transform: translateY(-50%); }
+.roll__c { width: 40px; height: 40px; border-radius: 99px; background: #fff; color: var(--ink); display: grid; place-items: center; flex: none; }
+.roll--white .roll__c { background: var(--ink); color: #fff; }
+.roll--red .roll__c { color: var(--red); }
+.roll__c svg { width: 16px; height: 16px; transition: transform .5s cubic-bezier(.65,0,.35,1); }
+.roll:hover .roll__c svg, .roll:focus-visible .roll__c svg { transform: rotate(-45deg); }
+.magnet { display: inline-block; }
+.magnet > * { will-change: transform; }
+
+/* ── MASKED LINE PULL-UP (skill: type 4) ──────── */
+.ml { display: block; overflow: hidden; padding: .06em .12em .14em; margin: -.06em -.12em -.14em; }
+.ml > span { display: block; }
+.js .ml > span { transform: translateY(112%); transition: transform 1s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i) * .12s); }
+.js .in .ml > span, .js .ml.in > span { transform: none; }
+.rv { opacity: 1; }
+.js .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--out), transform .8s var(--out); transition-delay: calc(var(--d, 0) * 90ms); }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* ── COSAMI SCROLL-SCRUB (skill: video 7) ─────── */
+.scrub-run { position: relative; height: 290vh; }
+.scrub-stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1fr minmax(240px, 360px); gap: clamp(40px, 7vw, 110px); align-items: center; max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+.beats { position: relative; min-height: 380px; }
+.beat { position: absolute; inset: 0 0 auto; transition: opacity .5s, transform .6s var(--out); opacity: 0; transform: translateY(24px); pointer-events: none; }
+.beat.on { opacity: 1; transform: none; pointer-events: auto; }
+.beat p { max-width: 460px; margin-top: 20px; font-size: 18px; color: rgba(241,238,230,.68); }
+.beat .roll { margin-top: 28px; }
+.phone { position: relative; }
+.phone .scr { position: relative; aspect-ratio: 480 / 852; border-radius: 22px; overflow: hidden; background: #222; }
+.phone canvas, .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tl { position: relative; margin-top: 16px; height: 34px; border-radius: 6px; background: repeating-linear-gradient(90deg, #2a2a2a 0 22%, #232323 22% 23%, #3a3226 23% 47%, #232323 47% 48%, #2a2a2a 48% 76%, #232323 76% 77%, #3a3226 77% 100%); overflow: hidden; }
+.tl .ph { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--red); }
+.tl-tc { display: flex; justify-content: space-between; margin-top: 8px; font: 500 12px/1 var(--mono); color: rgba(241,238,230,.5); }
+.tl-tc b { color: var(--red); font-weight: 500; }
+.ba .roll { margin-top: 30px; }
+
+/* ── SOBRE MÍ ─────────────────────────────────── */
+.about { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 7vw, 100px); align-items: start; }
+.me { position: relative; }
+.me .pic { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--paper-2); transform: rotate(-2deg); }
+.me .pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.me .loc { position: absolute; left: 18px; bottom: 18px; padding: 7px 11px; border-radius: 8px; background: var(--paper); font: 500 12.5px/1 var(--mono); transform: rotate(-2deg); }
+.note--me { right: -18px; top: -34px; font-size: 30px; transform: rotate(7deg); display: flex; align-items: flex-end; gap: 4px; }
+.note--me svg { width: 56px; height: 52px; }
+.about .bio p { margin-top: 18px; font-size: 18px; color: var(--ink-2); }
+.about .bio p b { color: var(--ink); font-weight: 600; }
+.facts { list-style: none; margin-top: 30px; display: grid; border-top: 1.5px solid var(--ink); }
+.facts li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(20,20,20,.12); font-size: 16px; }
+.facts li span { font: 500 12.5px/1.8 var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 22px; font-weight: 600; }
+.links a { border-bottom: 1.5px solid currentColor; } .links a:hover { color: var(--red); }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(60px, 8vw, 100px); }
+.quote { position: relative; padding: 30px 26px 24px; border-radius: 22px; background: #fbfaf6; border: 1px solid rgba(20,20,20,.08); }
+.quote::before { content: '“'; position: absolute; top: -18px; left: 20px; font: 600 74px/1 var(--hand); color: var(--red); }
+.quote p { font-size: 17px; line-height: 1.5; }
+.quote span { display: block; margin-top: 16px; font: 500 12px/1.5 var(--mono); color: var(--ink-2); }
+
+/* ── CALCULADORA ──────────────────────────────── */
+.calc { display: grid; grid-template-columns: 1.3fr .7fr; margin-top: 30px; border-radius: 26px; overflow: hidden; border: 1px solid rgba(20,20,20,.08); background: #fbfaf6; }
+.calc-in { padding: clamp(24px, 3vw, 40px); display: grid; gap: 24px; align-content: start; }
+.cg[hidden] { display: none; }
+.cg > span { display: block; margin-bottom: 10px; font: 500 12.5px/1 var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 40px; padding: 0 16px; border-radius: 99px; background: var(--paper-2); font-size: 15px; font-weight: 500; transition: background .2s, color .2s, transform .2s; }
+.chip:hover { transform: translateY(-1px); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chip-num { width: 90px; height: 40px; padding: 0 12px; border-radius: 99px; border: 1.5px solid var(--ink); background: #fff; font: 500 15px var(--sans); }
+.calc-out { position: relative; background: var(--ink); color: var(--paper); padding: clamp(26px, 3vw, 40px); display: flex; flex-direction: column; }
+.calc-out .lbl { font: 500 12.5px/1 var(--mono); color: rgba(241,238,230,.55); text-transform: uppercase; letter-spacing: .03em; }
+.calc-out .big { margin-top: 14px; white-space: nowrap; font-size: clamp(32px, 3.1vw, 48px); font-weight: 800; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.calc-out .big small { font-size: 17px; font-weight: 600; letter-spacing: 0; color: rgba(241,238,230,.6); margin-left: 6px; }
+.calc-out .per { margin-top: 8px; font: 500 13px/1.4 var(--mono); color: var(--red); min-height: 1.4em; }
+.calc-out h3 { margin-top: 22px; font-size: 19px; letter-spacing: -.02em; }
+.calc-out p { margin-top: 6px; font-size: 15px; color: rgba(241,238,230,.7); }
+.calc-out .roll { margin-top: auto; align-self: flex-start; }
+.calc-out .fine { margin-top: 14px; font-size: 13px; color: rgba(241,238,230,.5); }
+.calc-out .gap { flex: 1; min-height: 26px; }
+
+/* ── VIDEOCLUB-STYLE DETAIL SHEET ─────────────── */
+.detail { position: fixed; inset: 0; z-index: 80; background: var(--paper); visibility: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; padding: 96px 6vw 48px 7vw; overflow: auto; }
+.detail.is-h { grid-template-columns: .8fr 1.35fr; }
+.detail .back { position: absolute; left: var(--pad); top: 26px; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 99px; background: var(--paper-2); font-weight: 600; font-size: 15px; }
+.detail .back:hover { background: var(--ink); color: var(--paper); }
+.detail .dlogo { position: absolute; right: var(--pad); top: 36px; }
+.dl { align-self: center; max-width: 520px; display: flex; flex-direction: column; gap: 16px; }
+.dl .m { overflow: hidden; padding-bottom: .1em; }
+.dl .m > * { display: block; }
+.dl h2 { font-size: clamp(40px, 4.8vw, 74px); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
+.dl .meta { font: 500 13px/1.4 var(--mono); color: var(--ink-2); }
+.dl dt { font: 500 12px/1 var(--mono); color: var(--red); text-transform: uppercase; letter-spacing: .04em; }
+.dl dd { margin-top: 6px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.dl dl > div + div { margin-top: 16px; }
+.dl .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dr { position: relative; align-self: center; justify-self: center; height: min(100%, 78vh); aspect-ratio: 9 / 16; }
+.detail.is-h .dr { height: auto; width: 100%; aspect-ratio: 16 / 9; }
+.dr svg, .dr video { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 20px; }
+.dr video { object-fit: contain; visibility: hidden; background: #000; }
+.dr.live video { visibility: visible; }
+.dr .scribble { position: absolute; z-index: 2; right: -10px; top: -40px; font: 600 26px/1 var(--hand); color: var(--red); transform: rotate(6deg); pointer-events: none; }
+body.lock { overflow: hidden; }
 
 /* entrance (JS adds .ready; without JS everything is visible) */
 .js .fx { opacity: 0; }
@@ -176,9 +275,28 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
   .note--wipe { display: none; }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
   .cards { grid-template-columns: 1fr; }
-  .lb .close { right: 8px; top: 8px; }
+  .scrub-run { height: 260vh; }
+  .scrub-stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 18px; align-items: start; padding-top: 22px; padding-bottom: 22px; }
+  .phone { order: -1; width: min(52vw, 230px, 30svh); margin: 0 auto; }
+  .beats { min-height: 300px; }
+  .beat h2 { font-size: clamp(30px, 8vw, 44px); }
+  .beat p { font-size: 16px; margin-top: 12px; }
+  .about { grid-template-columns: 1fr; }
+  .me { max-width: 420px; }
+  .note--me { right: 0; }
+  .quotes { grid-template-columns: 1fr; }
+  .calc { grid-template-columns: 1fr; }
+  .detail, .detail.is-h { grid-template-columns: 1fr; padding: 84px 22px 40px; gap: 26px; align-content: start; }
+  .detail .dlogo { display: none; }
+  .detail .back { left: 18px; top: 20px; }
+  .dr { order: -1; height: 52svh; }
+  .detail.is-h .dr { height: auto; }
+  .dr .scribble { display: none; }
+  .dl h2 { font-size: 38px; }
 }
 @media (max-width: 520px) {
+  .facts li { grid-template-columns: 1fr; gap: 2px; }
+  .roll { height: 52px; font-size: 15.5px; padding-left: 20px; }
   .nav .pill { height: 38px; padding: 0 15px; font-size: 14px; }
   .badge { font-size: 13px; }
   .sub { font-size: 16px; }
@@ -188,6 +306,8 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
   .logo i { animation: none; }
   .js .fx { opacity: 1; }
   .manifesto .w { opacity: 1; }
+  .js .ml > span, .js .rv { transform: none; opacity: 1; transition: none; }
+  .roll__i, .roll__c svg { transition: none; }
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -198,8 +318,8 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
   <a class="logo" href="../" aria-label="Danilo Hurwitz, portfolio principal"><i aria-hidden="true"></i>Danilo Hurwitz</a>
   <nav aria-label="Secciones">
     <ul>
-      <li><a href="#crudo">Crudo vs. editado</a></li>
-      <li><a href="#por-que">Por qué yo</a></li>
+      <li><a href="#casos">Casos</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#precios">Precios</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -232,25 +352,25 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
   </div>
 
   <div class="cta-row fx" data-fx="pop">
-    <div class="ring"><a class="pill pill--red" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20un%20reel." target="_blank" rel="noopener">Quiero un reel
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="magnet" data-pad="70" data-str="4"><div class="ring"><a class="roll roll--red" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20un%20reel." target="_blank" rel="noopener"><span class="roll__l"><span class="roll__i"><span>Quiero un reel</span><span aria-hidden="true">Quiero un reel</span></span></span><span class="roll__c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div></div>
     <div class="note note--cta fx" data-fx="note" aria-hidden="true">propuesta en menos de 4 h
       <svg viewBox="0 0 46 34"><path class="draw" d="M44 6 C 30 4, 14 10, 6 26"/><path class="draw" d="M3 14 L 6 27 L 18 22"/></svg>
     </div>
   </div>
 </section>
 
-<section class="dark" id="crudo" aria-labelledby="h-ba">
+<section class="dark" id="casos" aria-labelledby="h-ba">
   <div class="ba">
     <div>
       <span class="kick">001 · Inazio Coach · 238K seguidores</span>
-      <h2 id="h-ba">Del crudo<br>al anuncio.</h2>
+      <h2 id="h-ba" data-ml>Del crudo<br>al anuncio.</h2>
       <p>El mismo material, antes y después de pasar por mi timeline. Arrastrá la línea y fijate dónde está el trabajo: en el ritmo, no en los efectos.</p>
       <ul>
         <li><span>0–2 s</span>Hook con texto en pantalla antes de que diga la primera palabra.</li>
         <li><span>cortes</span>Saco silencios y muletillas; el ritmo compite con el scroll.</li>
         <li><span>subs</span>Subtítulos para quien lo mira sin sonido, que es casi todo el mundo.</li>
       </ul>
+      <button class="roll roll--white" data-open="1"><span class="roll__l"><span class="roll__i"><span>Ver el anuncio con sonido</span><span aria-hidden="true">Ver el anuncio con sonido</span></span></span><span class="roll__c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
     </div>
     <div class="wipe-wrap">
       <div class="wipe" id="wipe">
@@ -263,6 +383,20 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
       </div>
       <div class="note note--wipe" aria-hidden="true">arrastrá
         <svg viewBox="0 0 70 40"><path class="draw" d="M4 6 C 20 30, 44 34, 66 24"/><path class="draw" d="M54 16 L 66 24 L 54 32"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="scrub-run" id="scrubRun">
+    <div class="scrub-stick">
+      <div class="beats">
+        <div class="beat on"><span class="kick">002 · Cosami · Valle del Ebro, España</span><h2>Una marca de 1964 que no quería sonar vieja.</h2><p>Una fábrica de salsas y conservas con historia. Necesitaban presencia digital sin dejar de ser quienes son.</p></div>
+        <div class="beat"><span class="kick">002 · Cosami · Qué hice</span><h2>Guitarra española y producto con textura.</h2><p>Planos de producto bien cerca, con textura, y una música que suena a su origen. Scrolleá: estás moviendo el video.</p></div>
+        <div class="beat"><span class="kick">002 · Cosami · Resultado</span><h2>Tradición, a ritmo de reel.</h2><p>Un ritmo dinámico que respeta la tradición sin sentirse anticuado.</p><button class="roll roll--white" data-open="7"><span class="roll__l"><span class="roll__i"><span>Verlo con sonido</span><span aria-hidden="true">Verlo con sonido</span></span></span><span class="roll__c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button></div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="scr"><img src="../assets/posters/cosami-edit2.webp" alt=""><canvas id="scrubCv"></canvas></div>
+        <div class="tl"><span class="ph" id="scrubPh"></span></div>
+        <div class="tl-tc"><b id="scrubTc">00:00:00:00</b><span>Cosami_final.mp4</span></div>
       </div>
     </div>
   </div>
@@ -279,40 +413,89 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
   </div>
 </section>
 
+<section class="sec" id="sobre-mi" aria-labelledby="h-me" style="padding-top:0">
+  <div class="about">
+    <div class="me rv">
+      <div class="pic"><img src="../assets/danilo-photo.webp" alt="Danilo Hurwitz" loading="lazy"><span class="loc">Mar del Plata, AR</span></div>
+      <div class="note note--me" aria-hidden="true">ese soy yo<svg viewBox="0 0 56 52"><path class="draw" d="M50 4 C 52 26, 36 42, 8 46"/><path class="draw" d="M20 36 L 7 46 L 22 50"/></svg></div>
+    </div>
+    <div class="bio">
+      <span class="kick">Sobre mí</span>
+      <h2 id="h-me" data-ml>Estudio Medicina.<br>Edito video.<br>Hablo tres idiomas.</h2>
+      <p class="rv">Tengo 21 años, estudio <b>Medicina en la UNMdP</b> y edito video desde 2023. Empecé freelanceando entre clases. Edité anuncios para ené y para Inazio Coach, una cuenta de fitness de 238K seguidores, y contenido de marca para Cosami, una empresa española fundada en 1964.</p>
+      <p class="rv">Además trabajo como content specialist en ICUC Social, con marcas internacionales. No solo edito: también armo guiones, briefs y guías de grabación para que el material llegue listo.</p>
+      <ul class="facts rv">
+        <li><span>Base</span>Mar del Plata, Argentina. Clientes en España, Estados Unidos, Israel y Latinoamérica.</li>
+        <li><span>Idiomas</span>Español nativo, inglés (B2/C1, aprendido por mi cuenta a los 7) y hebreo oral: viví 6 años en Israel.</li>
+        <li><span>Upwork</span>Top Rated Plus, con 100% de Job Success.</li>
+        <li><span>Herramientas</span>Premiere Pro y CapCut.</li>
+      </ul>
+      <div class="links rv"><a href="https://www.upwork.com/freelancers/~0182e74782945244a8" target="_blank" rel="noopener">Upwork ↗</a><a href="https://www.linkedin.com/in/danilohurwitz" target="_blank" rel="noopener">LinkedIn ↗</a><a href="../assets/Guia_de_grabacion_Danilo_Hurwitz.pdf" target="_blank" rel="noopener">Guía de grabación gratis ↗</a></div>
+    </div>
+  </div>
+  <div class="quotes">
+    <figure class="quote rv" style="--d:0"><p>Fue un verdadero placer trabajar con Danilo. Gran comunicación, entendimiento rápido de los requerimientos y resultados de alta calidad.</p><span>Hebrew Tutorial Video Adaptation · Upwork, junio 2025</span></figure>
+    <figure class="quote rv" style="--d:1"><p>Otra gran experiencia trabajando con Danilo. Muy profesional, comunicativo y entrega excelentes resultados.</p><span>Segundo contrato · Upwork, octubre 2025</span></figure>
+    <figure class="quote rv" style="--d:2"><p>Danilo hizo un gran trabajo. Muy receptivo, creó un video profesional y se aseguró de que todo se hiciera perfectamente.</p><span>Family Video Editing · Upwork, octubre 2024</span></figure>
+  </div>
+</section>
+
 <section class="sec" id="precios" aria-labelledby="h-prices" style="padding-top:0">
   <div class="prices-head">
-    <div><span class="kick">Precios en USD</span><h2 id="h-prices">Claros desde<br>el primer mensaje.</h2></div>
+    <div><span class="kick">Precios en USD</span><h2 id="h-prices" data-ml>Claros desde<br>el primer mensaje.</h2></div>
     <p>Precio de arranque por pieza. Si tu video necesita algo distinto, te mando la propuesta cerrada antes de empezar.</p>
   </div>
   <div class="cards">
-    <article class="card">
+    <article class="card rv" style="--d:0">
       <span class="fmt">9:16 · hasta 1 min</span>
       <h3>Reel sencillo</h3>
       <p>Cortes, subtítulos y transiciones. Lo que necesita la mayoría de los reels de todos los días.</p>
       <div class="price"><small>USD</small>15–20</div>
     </article>
-    <article class="card card--hot">
+    <article class="card card--hot rv" style="--d:1">
       <span class="stamp">el más pedido</span>
       <span class="fmt">9:16 · con motion</span>
       <h3>Reel con motion graphics</h3>
       <p>Textos animados, gráficos y un ritmo más trabajado, para cuando el reel tiene que vender.</p>
       <div class="price"><small>USD</small>50–65</div>
     </article>
-    <article class="card">
+    <article class="card rv" style="--d:2">
       <span class="fmt">por mes · 4 reels</span>
       <h3>Paquete mensual</h3>
       <p>Cuanto más pedís, menos pagás por pieza: 8 reels por USD 300, 12 por USD 420.</p>
       <div class="price"><small>USD</small>160</div>
     </article>
   </div>
-  <a class="calc-link" href="../#cotizar">Calculá el precio exacto de tu video <span aria-hidden="true">→</span></a>
+  <div class="calc rv" id="calc">
+    <div class="calc-in">
+      <div class="cg"><span>Qué necesitás</span><div class="chips" data-k="tipo"><button class="chip" data-v="reel">Reel / Short</button><button class="chip" data-v="ad">Anuncio</button><button class="chip" data-v="long">Video largo</button><button class="chip" data-v="intro">Intro / Outro</button><button class="chip" data-v="subs">Subtitulado</button><button class="chip" data-v="monthly">Paquete mensual</button></div></div>
+      <div class="cg" data-show="reel long"><span>Duración (minutos)</span><div class="chips" data-k="dur"><button class="chip" data-v="1">1</button><button class="chip" data-v="2">2</button><button class="chip" data-v="5">5</button><button class="chip" data-v="10">10</button><input class="chip-num" type="number" min="1" max="180" placeholder="Otra" aria-label="Otra duración en minutos" data-num="dur"></div></div>
+      <div class="cg" data-show="monthly"><span>Piezas por mes</span><div class="chips" data-k="pack"><button class="chip" data-v="4">4 piezas</button><button class="chip" data-v="8">8 piezas</button><button class="chip" data-v="12">12 piezas</button><button class="chip" data-v="20">20 piezas</button></div></div>
+      <div class="cg" data-show="subs"><span>Idioma del video</span><div class="chips" data-k="src"><button class="chip" data-v="es">Español</button><button class="chip" data-v="en">Inglés</button><button class="chip" data-v="he">Hebreo</button></div></div>
+      <div class="cg" data-show="subs"><span>Idioma de los subtítulos</span><div class="chips" data-k="dst"><button class="chip" data-v="es">Español</button><button class="chip" data-v="en">Inglés</button><button class="chip" data-v="he">Hebreo</button></div></div>
+      <div class="cg" data-show="subs"><span>Minutos de video</span><div class="chips" data-k="smin"><button class="chip" data-v="1">1</button><button class="chip" data-v="5">5</button><button class="chip" data-v="10">10</button><button class="chip" data-v="20">20</button><input class="chip-num" type="number" min="1" max="180" placeholder="Otra" aria-label="Otra cantidad de minutos" data-num="smin"></div></div>
+      <div class="cg" data-show="subs"><span>Entrega</span><div class="chips" data-k="deliv"><button class="chip" data-v="file">Archivo SRT / VTT</button><button class="chip" data-v="burned">Quemado al video</button></div></div>
+      <div class="cg" data-show="reel ad long intro"><span>Complejidad</span><div class="chips" data-k="complex"><button class="chip" data-v="basic">Cortes + subtítulos</button><button class="chip" data-v="mid">+ Texto animado</button><button class="chip" data-v="high">+ Motion + efectos</button></div></div>
+      <div class="cg" data-show="reel ad long intro subs"><span>Urgencia</span><div class="chips" data-k="urg"><button class="chip" data-v="normal">Normal (5-7 días)</button><button class="chip" data-v="urgente">Urgente (48-72 h)</button><button class="chip" data-v="express">Express (24 h)</button></div></div>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <span class="lbl">Estimado</span>
+      <div class="big"><span id="calcVal">$15 – $20</span><small>USD</small></div>
+      <span class="per" id="calcPer"></span>
+      <h3 id="calcT">Reel / Short</h3>
+      <p id="calcD"></p>
+      <span class="gap"></span>
+      <a class="roll roll--red" href="https://wa.me/5492302219422" target="_blank" rel="noopener" id="calcCta"><span class="roll__l"><span class="roll__i"><span>Pedir este presupuesto</span><span aria-hidden="true">Pedir este presupuesto</span></span></span><span class="roll__c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+      <span class="fine">Precio orientativo. Antes de empezar te confirmo el final por escrito.</span>
+    </div>
+  </div>
 </section>
 
 <section class="final" id="contacto" aria-labelledby="h-final">
-  <h2 id="h-final">Mandame<br>el crudo.</h2>
+  <h2 id="h-final" data-ml>Mandame<br>el crudo.</h2>
   <p>Contame qué querés lograr y en menos de 4 horas tenés propuesta con precio y plazos.</p>
   <div class="btns">
-    <a class="pill" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20tengo%20material%20para%20editar." target="_blank" rel="noopener">Escribime por WhatsApp</a>
+<span class="magnet" data-pad="60" data-str="4"><a class="roll roll--white" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20tengo%20material%20para%20editar." target="_blank" rel="noopener"><span class="roll__l"><span class="roll__i"><span>Escribime por WhatsApp</span><span aria-hidden="true">Escribime por WhatsApp</span></span></span><span class="roll__c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></span>
     <a class="pill pill--ghost" href="mailto:ediciones@danilohurwitz.app">ediciones@danilohurwitz.app</a>
   </div>
   <span class="note" aria-hidden="true">sin formularios, sin vueltas</span>
@@ -324,13 +507,29 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
   <span><a href="../">Portfolio completo</a> · <a href="https://www.upwork.com/freelancers/~0182e74782945244a8" target="_blank" rel="noopener">Upwork ↗</a></span>
 </footer>
 
-<dialog id="lb" aria-label="Reel">
-  <figure class="lb">
-    <video id="lbVideo" controls playsinline></video>
-    <figcaption id="lbCap"></figcaption>
-    <button class="close" id="lbClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </figure>
-</dialog>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <button class="back" id="dBack">← Volver</button>
+  <span class="logo dlogo" aria-hidden="true"><i></i>Danilo Hurwitz</span>
+  <div class="dl">
+    <div class="m"><span class="kick" id="dKick"></span></div>
+    <div class="m"><h2 id="dTitle"></h2></div>
+    <div class="m"><span class="meta" id="dMeta"></span></div>
+    <div class="m"><dl><div><dt>Qué necesitaba</dt><dd id="dNeed"></dd></div><div><dt>Qué hice</dt><dd id="dDid"></dd></div></dl></div>
+    <div class="m"><div class="acts"><a class="roll roll--red" href="https://wa.me/5492302219422?text=Hola%20Danilo%2C%20quiero%20un%20video%20as%C3%AD." target="_blank" rel="noopener"><span class="roll__l"><span class="roll__i"><span>Quiero uno así</span><span aria-hidden="true">Quiero uno así</span></span></span><span class="roll__c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div></div>
+  </div>
+  <div class="dr" id="dr">
+    <svg id="dSvg" viewBox="0 0 360 640" aria-hidden="true">
+      <defs>
+        <filter id="ink" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <mask id="inkm" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1300" height="1300"><g filter="url(#ink)" id="blobs" fill="#fff"></g></mask>
+        <clipPath id="pclip"><rect id="pclipR" width="360" height="640" rx="20"/></clipPath>
+      </defs>
+      <g clip-path="url(#pclip)"><image id="dImg" width="360" height="640" preserveAspectRatio="xMidYMid slice" mask="url(#inkm)"/></g>
+    </svg>
+    <video id="dVid" playsinline controls></video>
+    <span class="scribble" aria-hidden="true">con sonido ↓</span>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -339,16 +538,26 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
 
   /* Tiles of reels-grid.mp4 (5×2, row-major) and the full video each one opens. */
   const REELS = [
-    { name: 'ené', what: 'salud capilar', src: 'ene.mp4' },
-    { name: 'Inazio Coach', what: 'fitness', src: 'Fitness.mp4' },
-    { name: 'Almacén de Colchones', what: 'comercio local', src: 'colchones.mp4' },
-    { name: 'Aura Aesthetic Clinic', what: 'estética', src: 'aura.mp4' },
-    { name: 'MV Steelframe', what: 'construcción', src: 'Ad1.mp4' },
-    { name: 'Finanzas personales', what: 'creador', src: 'finanza.mp4' },
-    { name: 'Golf GTI', what: 'edit de auto', src: 'gti.mp4' },
-    { name: 'Cosami', what: 'contenido de marca', src: 'Cosami%20Edit2.mp4' },
-    { name: 'Clínica Dental Alvaro Sainz', what: 'salud', src: 'Sainz.mp4' },
-    { name: 'Aitor Zabaleta Korta', what: 'YouTube', src: 'testeo_intro.mp4' },
+    { name: 'ené', what: 'salud capilar', src: 'ene.mp4', poster: 'ene.webp', kind: 'Salud capilar · Anuncio', meta: '9:16 · 0:20',
+      need: 'Un anuncio para su plataforma de salud capilar que llevara a la gente al test gratuito.', did: 'Una lista de excusas como hook, una pregunta que la corta y el cierre con el test. Subtítulos y ritmo pensados para verse sin sonido.' },
+    { name: 'Inazio Coach', what: 'fitness', src: 'Fitness.mp4', poster: 'fitness.webp', kind: 'Fitness · 238K seguidores', meta: '9:16 · 1:09',
+      need: 'Un anuncio vertical para su coaching, sin perder la identidad que su audiencia ya reconoce.', did: 'Hook en los primeros 2 segundos, subtítulos dinámicos, cortes sincronizados con la música y un CTA dentro de la historia.' },
+    { name: 'Almacén de Colchones', what: 'comercio local', src: 'colchones.mp4', poster: 'colchones.webp', kind: 'Comercio local · Mar del Plata', meta: '9:16 · 0:35',
+      need: 'Un reel para atraer gente al local.', did: 'Texto dinámico, transiciones y B-roll del salón de ventas.' },
+    { name: 'Aura Aesthetic Clinic', what: 'estética', src: 'aura.mp4', poster: 'aura.webp', kind: 'Estética · Reel', meta: '9:16 · 0:15',
+      need: 'Un reel para una clínica de estética con público angloparlante.', did: 'Ritmo calmo, tonos cálidos y texto en inglés con tipografía serif.' },
+    { name: 'MV Steelframe', what: 'construcción', src: 'Ad1.mp4', poster: 'ad1.webp', kind: 'Construcción en seco · Anuncio', meta: '9:16 · 0:24',
+      need: 'Mostrar cómo construyen sin que parezca un infomercial.', did: 'Estructura, materiales y resultado, con música que transmite solidez.' },
+    { name: 'Finanzas personales', what: 'creador', src: 'finanza.mp4', poster: 'finanza.webp', kind: 'Creador · Reel', meta: '9:16 · 1:18',
+      need: 'Un video para una cuenta de finanzas personales que publica seguido.', did: 'Sencillo y rápido: movido como para reels, sin motion graphics.' },
+    { name: 'Golf GTI', what: 'edit de auto', src: 'gti.mp4', poster: 'gti.webp', kind: 'Automotor · Edit con música', meta: '9:16 · 0:16',
+      need: 'Un edit para lucir el auto.', did: 'Ritmo y color pensados para ir con la música.' },
+    { name: 'Cosami', what: 'contenido de marca', src: 'Cosami%20Edit2.mp4', poster: 'cosami-edit2.webp', kind: 'Salsas y conservas desde 1964', meta: '9:16 · 0:25',
+      need: 'Presencia digital para una marca con historia del Valle del Ebro, en España.', did: 'Edición atmosférica: guitarra española, planos de producto con textura y un ritmo que respeta la tradición sin sentirse anticuado.' },
+    { name: 'Clínica Dental Alvaro Sainz', what: 'salud', src: 'Sainz.mp4', poster: 'sainz.webp', kind: 'Odontología · Videos informativos', meta: '9:16 · 1:05',
+      need: 'Videos informativos serios, que se vieran tan cuidados como la clínica.', did: 'Corrección de color: de un material gris y plano a uno cálido y con contraste.' },
+    { name: 'Aitor Zabaleta Korta', what: 'YouTube', src: 'testeo_intro.mp4', poster: 'testeo_intro.webp', h: true, kind: 'Ciencias del deporte · Intro de YouTube', meta: '16:9 · 1:21',
+      need: 'Una intro para el canal de un Doctor en Ciencias del Deporte con 276K seguidores: profesional, sin perder cercanía.', did: 'Edición horizontal con ritmo que establece autoridad, transiciones limpias y tipografía que refuerza su perfil académico.' },
   ];
   const N = REELS.length, TILE_AR = 216 / 384;
 
@@ -523,7 +732,7 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
     if (moved < 6) {           // a tap: open the card under the pointer
       const r = cv.getBoundingClientRect(), ux = (e.clientX - r.left) / U, uy = (e.clientY - r.top) / U;
       const hit = cards.find(c => ux >= c.x0 && ux <= c.x1 && uy >= c.y0 && uy <= c.y1);
-      if (hit) openReel(hit.i);
+      if (hit) openReel(hit.i, { left: r.left + hit.x0 * U, top: r.top + hit.y0 * U, right: r.left + hit.x1 * U, bottom: r.top + hit.y1 * U });
     }
   };
   stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
@@ -532,23 +741,69 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
   const list = document.getElementById('reelList');
   REELS.forEach((r, i) => {
     const li = document.createElement('li'), b = document.createElement('button');
-    b.textContent = `Ver ${r.name} (${r.what}) con sonido`; b.onclick = () => openReel(i);
+    b.textContent = `Ver ${r.name} (${r.what}) con sonido`; b.onclick = () => openReel(i, b.getBoundingClientRect());
     b.addEventListener('focus', () => list.classList.remove('sr'));
     li.append(b); list.append(li);
   });
 
-  /* ── Lightbox ─────────────────────────────── */
-  const lb = document.getElementById('lb'), lbV = document.getElementById('lbVideo'), lbCap = document.getElementById('lbCap');
-  function openReel(i) {
-    const r = REELS[i];
-    lbV.src = A + r.src; lbV.muted = false;
-    lbCap.innerHTML = `<b>${r.name}</b> · ${r.what}`;
-    lb.showModal(); lbV.play().catch(() => {});
+  /* ── Detail sheet: grows out of the card you tapped, ink reveals the poster, then the video plays with sound ── */
+  const det = document.getElementById('detail'), dr = document.getElementById('dr'), dVid = document.getElementById('dVid');
+  const dSvg = document.getElementById('dSvg'), dImg = document.getElementById('dImg'), blobsG = document.getElementById('blobs'), pclipR = document.getElementById('pclipR');
+  const BLOBS = [[.32, .37, 0], [.72, .67, 110], [.53, .13, 200], [.19, .84, 280], [.84, .28, 340], [.55, .96, 400], [.49, .52, 160]];
+  const circles = BLOBS.map(() => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 0); blobsG.append(c); return c; });
+  const masks = [...det.querySelectorAll('.dl .m > *')];
+  let isOpen = false, inkRaf = 0, fromRect = null;
+  const insetOf = r => `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, innerHeight - r.bottom)}px ${Math.max(0, r.left)}px round 16px)`;
+  function openReel(i, rect) {
+    if (isOpen) return; isOpen = true;
+    const r = REELS[i], W0 = r.h ? 640 : 360, H0 = r.h ? 360 : 640, R = Math.max(W0, H0) * 1.15;
+    document.getElementById('dKick').textContent = r.kind;
+    document.getElementById('dTitle').textContent = r.name;
+    document.getElementById('dMeta').textContent = r.meta + ' · Editado por Danilo Hurwitz';
+    document.getElementById('dNeed').textContent = r.need;
+    document.getElementById('dDid').textContent = r.did;
+    det.classList.toggle('is-h', !!r.h);
+    dSvg.setAttribute('viewBox', `0 0 ${W0} ${H0}`);
+    [dImg, pclipR].forEach(el => { el.setAttribute('width', W0); el.setAttribute('height', H0); });
+    dImg.setAttribute('href', A + 'posters/' + r.poster);
+    BLOBS.forEach(([x, y], k) => { circles[k].setAttribute('cx', x * W0); circles[k].setAttribute('cy', y * H0); circles[k].setAttribute('r', 0); });
+    dr.classList.remove('live');
+    dVid.src = A + r.src; dVid.muted = false; dVid.currentTime = 0;
+    fromRect = rect || { left: innerWidth / 2 - 60, right: innerWidth / 2 + 60, top: innerHeight / 2 - 100, bottom: innerHeight / 2 + 100 };
+    document.body.classList.add('lock'); vid.pause();
+    det.style.visibility = 'visible';
+    det.style.transformOrigin = `${(fromRect.left + fromRect.right) / 2}px ${(fromRect.top + fromRect.bottom) / 2}px`;
+    det.animate([{ clipPath: insetOf(fromRect), transform: 'rotate(-3deg)' }, { clipPath: 'inset(0 0 0 0 round 0px)', transform: 'none' }], { duration: reduce ? 1 : 950, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both' });
+    masks.forEach((m, k) => m.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: reduce ? 1 : 850, delay: reduce ? 0 : 560 + k * 75, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }));
+    const t0 = performance.now() + (reduce ? -9999 : 480);
+    cancelAnimationFrame(inkRaf);
+    const ink = now => {
+      let done = true;
+      BLOBS.forEach(([, , dl], k) => {
+        const p = Math.max(0, Math.min(1, (now - t0 - dl) / 1000)); if (p < 1) done = false;
+        circles[k].setAttribute('r', R * (1 - Math.pow(1 - p, 3)));
+      });
+      if (!done) inkRaf = requestAnimationFrame(ink);
+      else { dr.classList.add('live'); dVid.play().catch(() => {}); }
+    };
+    inkRaf = requestAnimationFrame(ink);
+    setTimeout(() => document.getElementById('dBack').focus({ preventScroll: true }), reduce ? 0 : 900);
   }
-  const closeLb = () => { lbV.pause(); lbV.removeAttribute('src'); lbV.load(); lb.close(); };
-  document.getElementById('lbClose').onclick = closeLb;
-  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-  lb.addEventListener('cancel', e => { e.preventDefault(); closeLb(); });
+  function closeReel() {
+    if (!isOpen) return;
+    cancelAnimationFrame(inkRaf); dVid.pause();
+    const a = det.animate([{ clipPath: 'inset(0 0 0 0 round 0px)', transform: 'none' }, { clipPath: insetOf(fromRect), transform: 'rotate(-3deg)' }], { duration: reduce ? 1 : 800, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both' });
+    a.onfinish = () => {
+      det.style.visibility = 'hidden'; dr.classList.remove('live');
+      det.getAnimations({ subtree: true }).forEach(x => x.cancel());
+      dVid.removeAttribute('src'); dVid.load();
+      document.body.classList.remove('lock'); isOpen = false;
+      if (visible && !reduce) vid.play().catch(() => {});
+    };
+  }
+  document.getElementById('dBack').onclick = closeReel;
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeReel(); });
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openReel(+b.dataset.open, b.getBoundingClientRect())));
 
   /* ── Crudo vs editado wipe ───────────────── */
   const wipe = document.getElementById('wipe'), range = wipe.querySelector('input');
@@ -606,6 +861,126 @@ dialog::backdrop { background: rgba(10,10,10,.88); backdrop-filter: blur(6px); }
     requestAnimationFrame(step);
   }), { threshold: .6 });
   document.querySelectorAll('[data-count]').forEach(b => io.observe(b));
+
+  /* ── Cosami: scroll scrubs the edit, frame by frame (skill: video 7) ── */
+  const run = document.getElementById('scrubRun'), scv = document.getElementById('scrubCv'), sctx = scv.getContext('2d');
+  const beats = [...run.querySelectorAll('.beat')], ph = document.getElementById('scrubPh'), stc = document.getElementById('scrubTc');
+  const FR = 193, frames = new Array(FR); let loaded = false, sm = 0, lastF = -1;
+  const loadFrames = () => {
+    if (loaded) return; loaded = true;
+    for (let k = 0; k < FR; k++) { const im = new Image(); im.decoding = 'async'; im.src = `${A}cosami/${String(k + 1).padStart(4, '0')}.webp`; frames[k] = im; }
+  };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) loadFrames(); }, { rootMargin: '150% 0px' }).observe(run);
+  const sizeScrub = () => { const r = scv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); scv.width = Math.round(r.width * d); scv.height = Math.round(r.height * d); lastF = -1; };
+  sizeScrub(); addEventListener('resize', sizeScrub);
+  let beatOn = 0;
+  (function scrubLoop() {
+    const r = run.getBoundingClientRect(), max = r.height - innerHeight;
+    if (r.top < innerHeight && r.bottom > 0) {
+      const target = Math.max(0, Math.min(1, -r.top / max));
+      sm = reduce ? target : sm + (target - sm) * .12;
+      let f = Math.round(sm * (FR - 1));
+      // nearest decoded frame, so a slow network never shows a blank phone
+      let g = f; while (g > 0 && !(frames[g] && frames[g].complete && frames[g].naturalWidth)) g--;
+      const im = frames[g];
+      if (im && im.complete && im.naturalWidth && g !== lastF) { sctx.drawImage(im, 0, 0, scv.width, scv.height); lastF = g; scv.style.opacity = 1; }
+      ph.style.left = (sm * 100) + '%';
+      const secs = sm * 25, p2 = n => String(n).padStart(2, '0');
+      stc.textContent = `00:00:${p2(Math.floor(secs))}:${p2(Math.floor((secs % 1) * 24))}`;
+      const b = sm < .34 ? 0 : sm < .68 ? 1 : 2;
+      if (b !== beatOn) { beats[beatOn].classList.remove('on'); beats[b].classList.add('on'); beatOn = b; }
+    }
+    requestAnimationFrame(scrubLoop);
+  })();
+
+  /* ── Masked headline lines + staggered reveals (skill: type 4, scroll 1) ── */
+  document.querySelectorAll('h2[data-ml]').forEach(h => {
+    h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((l, k) => `<span class="ml"><span style="--i:${k}">${l}</span></span>`).join('');
+  });
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll('h2[data-ml], .rv').forEach(el => rio.observe(el));
+
+  /* ── Magnetic CTAs (skill: depth 2) ── */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.querySelectorAll('.magnet').forEach(wrap => {
+      const inner = wrap.firstElementChild, pad = +wrap.dataset.pad || 60, str = +wrap.dataset.str || 4;
+      let on = false, mx = 0, my = 0, raf = 0;
+      const upd = () => {
+        raf = 0; const r = wrap.getBoundingClientRect(), dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+        if (Math.abs(dx) < r.width / 2 + pad && Math.abs(dy) < r.height / 2 + pad) {
+          if (!on) { on = true; inner.style.transition = 'transform .3s ease-out'; }
+          inner.style.transform = `translate3d(${dx / str}px,${dy / str}px,0)`;
+        } else if (on) { on = false; inner.style.transition = 'transform .6s ease-in-out'; inner.style.transform = 'none'; }
+      };
+      addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    });
+  }
+
+  /* ── Calculator: same prices as the main site ── */
+  const BASE = { reel: [15, 20, false], ad: [55, 75, true], long: [80, 150, false], intro: [35, 50, true] };
+  const durMult = m => m <= 1 ? 1 : m <= 2 ? 1.2 : m <= 5 ? 1.5 : m <= 10 ? 1.9 : 1.9 + (m - 10) * .07;
+  const COMPLEX = { basic: 1, mid: 1.3, high: 1.6 }, COMPLEX_REEL = { basic: 1, mid: 2, high: 3.3 }, URG = { normal: 1, urgente: 1.3, express: 1.55 };
+  const PACKS = { 4: [160, 40], 8: [300, 37.5], 12: [420, 35], 20: [660, 33] };
+  const LANG = { es: 'español', en: 'inglés', he: 'hebreo' };
+  const INFO = {
+    reel: ['Reel / Short', 'Cortes, subtítulos, SFX y corrección de color. Editado para frenar el scroll desde el primer segundo.'],
+    ad: ['Anuncio', 'Hook, mensaje y CTA integrados. Funciona como pieza de performance, no solo como video lindo.'],
+    long: ['Video largo', 'Edición de retención para YouTube u otras plataformas. Mantiene al espectador sin sobreestimularlo.'],
+    intro: ['Intro / Outro', 'Pieza de identidad para YouTube o redes. Define el tono del canal en los primeros segundos.'],
+  };
+  const st = { tipo: 'reel', dur: 1, pack: 4, src: 'es', dst: 'en', smin: 1, deliv: 'file', complex: 'basic', urg: 'normal' };
+  const calc = document.getElementById('calc'), valEl = document.getElementById('calcVal');
+  const r5 = x => Math.round(x / 5) * 5, money = (lo, hi) => lo === hi ? `$${lo}` : `$${lo} – $${hi}`;
+  let shown = [15, 20], tween = 0;
+  const show = (lo, hi) => { // count between estimates (skill: type 13)
+    cancelAnimationFrame(tween);
+    const from = shown.slice(), t1 = performance.now();
+    const step = now => {
+      const p = reduce ? 1 : Math.min(1, (now - t1) / 450), e = 1 - Math.pow(1 - p, 3);
+      const a = Math.round(from[0] + (lo - from[0]) * e), b = Math.round(from[1] + (hi - from[1]) * e);
+      valEl.textContent = money(a, b); if (p < 1) tween = requestAnimationFrame(step); else shown = [lo, hi];
+    };
+    tween = requestAnimationFrame(step);
+  };
+  function chipLabel(k) { const c = calc.querySelector(`.chips[data-k="${k}"] .chip[aria-pressed="true"]`); return c ? c.textContent : ''; }
+  function updateCalc() {
+    calc.querySelectorAll('.cg[data-show]').forEach(g => g.hidden = !g.dataset.show.split(' ').includes(st.tipo));
+    calc.querySelectorAll('.chips[data-k]').forEach(c => c.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(st[c.dataset.k])))));
+    let lo, hi, title, desc, per = '', msg;
+    if (st.tipo === 'monthly') {
+      const [tot, pp] = PACKS[st.pack]; lo = hi = tot; title = `Paquete mensual · ${st.pack} piezas`;
+      desc = 'Precio por pieza menor al unitario. Incluye prioridad de agenda y comunicación directa por WhatsApp.';
+      per = `$${pp % 1 ? pp.toFixed(1) : pp} por pieza`;
+      msg = `Hola Danilo, me interesa un paquete mensual de ${st.pack} piezas (~$${tot} USD/mes).`;
+    } else if (st.tipo === 'subs') {
+      const base = st.src === st.dst ? 4 : (st.src === 'he' || st.dst === 'he') ? 14 : 8, burn = st.deliv === 'burned' ? 3 : 0, u = URG[st.urg];
+      lo = r5((base + burn) * st.smin * u); hi = r5((base + burn + 2) * st.smin * u); title = 'Subtitulado';
+      const how = st.deliv === 'burned' ? 'quemados al video' : 'en archivo SRT/VTT';
+      desc = st.src === st.dst ? `Subtítulos en ${LANG[st.dst]}: timing, formato y entrega ${how}.` : `Traducción y subtítulos de ${LANG[st.src]} a ${LANG[st.dst]}, entregados ${how}.`;
+      msg = `Hola Danilo, quiero cotizar subtitulado:\n· Del ${LANG[st.src]} al ${LANG[st.dst]}\n· ${st.smin} min\n· ${chipLabel('deliv')}\n· Urgencia: ${chipLabel('urg')}\n· Estimado: ${money(lo, hi)} USD`;
+    } else {
+      const [mn, mx, fixed] = BASE[st.tipo], dm = fixed ? 1 : durMult(st.dur), cm = (st.tipo === 'reel' ? COMPLEX_REEL : COMPLEX)[st.complex], u = URG[st.urg];
+      lo = r5(mn * dm * cm * u); hi = r5(mx * dm * cm * u); [title, desc] = INFO[st.tipo];
+      msg = `Hola Danilo, quiero cotizar:\n· ${title}${fixed ? '' : `\n· Duración: ${st.dur} min`}\n· Complejidad: ${chipLabel('complex')}\n· Urgencia: ${chipLabel('urg')}\n· Estimado: ${money(lo, hi)} USD`;
+    }
+    show(lo, hi);
+    document.getElementById('calcPer').textContent = per;
+    document.getElementById('calcT').textContent = title;
+    document.getElementById('calcD').textContent = desc;
+    document.getElementById('calcCta').href = 'https://wa.me/5492302219422?text=' + encodeURIComponent(msg);
+  }
+  calc.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b || b.tagName !== 'BUTTON') return;
+    const k = b.parentElement.dataset.k; st[k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v;
+    const num = calc.querySelector(`[data-num="${k}"]`); if (num) num.value = '';
+    updateCalc();
+  });
+  calc.querySelectorAll('[data-num]').forEach(inp => inp.addEventListener('input', () => {
+    const v = Math.max(1, Math.min(180, parseInt(inp.value) || 0)); if (!inp.value) return;
+    st[inp.dataset.num] = v; updateCalc();
+    calc.querySelectorAll(`.chips[data-k="${inp.dataset.num}"] .chip`).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === v)));
+  }));
+  updateCalc();
 })();
 </script>
 </body>
