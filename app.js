@@ -266,12 +266,12 @@ function initDevices() {
   });
 }
 
-// ─── BOBINA: progreso por los 4 trabajos (efecto gradiente de meta) ───
+// ─── BOBINA: progreso por los trabajos (efecto gradiente de meta) ───
 function initReel() {
   const reel = $('#reel');
   if (!reel) return;
   const segs = $$('a', reel);
-  const secs = [$('#caso-inazio'), $('#caso-cosami'), $('#caso-color'), $('#caso-aitor'), $('#locales')];
+  const secs = [$('#caso-inazio'), $('#caso-cosami'), $('#caso-color'), $('#caso-aitor'), $('#caso-carruseles'), $('#locales')];
   const focus = $('.focus');
   function prog(el, i) {
     const r = el.getBoundingClientRect();
@@ -535,6 +535,7 @@ function initServices() {
   const F = [
     { r: 4 / 5, img: 'ene', res: '1080 × 1350', ratio: '4:5', use: tr('Meta · TikTok · YouTube Ads', 'Meta · TikTok · YouTube Ads'), cap: '' },
     { r: 9 / 16, img: 'fitness', res: '1080 × 1920', ratio: '9:16', use: 'Reels · TikTok · Shorts', cap: '' },
+    { r: 4 / 5, img: '../carruseles/cosami-2', res: '1080 × 1350', ratio: '4:5', use: tr('Instagram · carrusel', 'Instagram · carousel'), cap: '' },
     { r: 16 / 9, img: 'testeo_intro', res: '1920 × 1080', ratio: '16:9 + SRT', use: tr('Subtítulos · ES / EN / HE', 'Subtitles · ES / EN / HE'), cap: tr('Lo importante va <b>primero</b>', 'What matters goes <b>first</b>') },
     { r: 16 / 9, img: 'testeo_intro', res: '1920 × 1080', ratio: '16:9', use: tr('YouTube · intros · largos', 'YouTube · intros · long-form'), cap: '' },
     { r: 9 / 16, img: 'color-despues', res: '1080 × 1920', ratio: '9:16', use: tr('Corrección · look', 'Correction · look'), cap: '' }
@@ -673,6 +674,19 @@ function initCalculator() {
     20: { total: 660, perPiece: 33   },
   };
 
+  // Reels + carruseles de hasta 5 diapos (con fotos del cliente)
+  const MIX = {
+    4:  { total: 210, carousels: 2  },
+    8:  { total: 390, carousels: 4  },
+    12: { total: 540, carousels: 6  },
+    20: { total: 840, carousels: 10 },
+  };
+
+  // ─── CARRUSELES ──────────────────────────────────────────────────
+  // Según cantidad de diapos; +60% si hay que crear las imágenes
+  const CAROUSEL = { 5: { min: 25, max: 35 }, 8: { min: 35, max: 50 }, 10: { min: 45, max: 60 } };
+  const CAROUSEL_IMG = { own: 1, made: 1.6 };
+
   const TIER_INFO = {
     reel:  { label: "Reel / Short",  desc: tr("Cortes, subtítulos, SFX y corrección de color. Editado para parar el scroll desde el primer segundo.", "Cuts, subtitles, SFX and color correction. Edited to stop the scroll from the first second.") },
     ad:    { label: tr("Ad comercial", "Commercial ad"),  desc: tr("Hook, mensaje y CTA integrados. Funciona como pieza de performance, no solo como video bonito.", "Hook, message and CTA built in. It works as a performance piece, not just a nice video.") },
@@ -694,6 +708,10 @@ function initCalculator() {
     subsLangDst: 'en',
     subsQty: 1,
     subsDeliv: 'file',
+    // carrusel y paquete combinado
+    slides: '5',
+    img: 'own',
+    mix: 'reels',
   };
 
   // ─── ELEMENTOS ───────────────────────────────────────────────────
@@ -718,6 +736,9 @@ function initCalculator() {
   const subsLangDstGroup   = document.getElementById('calcSubsLangDstGroup');
   const subsDurGroup       = document.getElementById('calcSubsDurGroup');
   const subsDelivGroup     = document.getElementById('calcSubsDelivGroup');
+  const slidesGroup        = document.getElementById('calcSlidesGroup');
+  const imgGroup           = document.getElementById('calcImgGroup');
+  const mixGroup           = document.getElementById('calcMixGroup');
   const subsPresets        = document.getElementById('calcSubsPresets');
   const subsCustomInp      = document.getElementById('calcSubsCustomInput');
   const subsQtyInput       = document.getElementById('calcSubsQtyInput');
@@ -741,10 +762,11 @@ function initCalculator() {
     const t = state.tipo;
     const isMonthly = t === 'monthly';
     const isSubs    = t === 'subs';
+    const isCar     = t === 'carousel';
     const isFixed   = !isSubs && !isMonthly && BASE[t] && BASE[t].fixedDur;
 
     // dur group (reel / long)
-    isMonthly || isSubs || isFixed ? hide(durGroup) : show(durGroup);
+    isMonthly || isSubs || isCar || isFixed ? hide(durGroup) : show(durGroup);
     // monthly qty
     isMonthly ? show(monthlyQtyGroup) : hide(monthlyQtyGroup);
     // subs groups
@@ -752,9 +774,13 @@ function initCalculator() {
     isSubs ? show(subsLangDstGroup) : hide(subsLangDstGroup);
     isSubs ? show(subsDurGroup)     : hide(subsDurGroup);
     isSubs ? show(subsDelivGroup)   : hide(subsDelivGroup);
+    // carrusel y paquete combinado
+    isCar ? show(slidesGroup) : hide(slidesGroup);
+    isCar ? show(imgGroup)    : hide(imgGroup);
+    isMonthly ? show(mixGroup) : hide(mixGroup);
     // urgencia y complejidad
     isMonthly ? hide(urgGroup)     : show(urgGroup);
-    isMonthly || isSubs ? hide(complexGroup) : show(complexGroup);
+    isMonthly || isSubs || isCar ? hide(complexGroup) : show(complexGroup);
     // info mensual y precio por pieza
     isMonthly ? show(monthlyInfo) : hide(monthlyInfo);
     isMonthly ? show(monthlyVal)  : hide(monthlyVal);
@@ -766,6 +792,7 @@ function initCalculator() {
     syncPressed();
     if (state.tipo === 'monthly') renderMonthly();
     else if (state.tipo === 'subs') renderSubs();
+    else if (state.tipo === 'carousel') renderCarousel();
     else renderUnit();
   }
 
@@ -811,7 +838,38 @@ function initCalculator() {
     )}`;
   }
 
+  function renderCarousel() {
+    const base = CAROUSEL[state.slides], m = CAROUSEL_IMG[state.img] * URG[state.urg];
+    const lo = Math.round(base.min * m / 5) * 5, hi = Math.round(base.max * m / 5) * 5;
+    rangeEl.textContent = fmtRange(lo, hi);
+    const desc = state.img === 'made'
+      ? tr('Idea, textos y diseño en 4:5, con imágenes creadas para la pieza.', 'Idea, copy and 4:5 design, with images created for the piece.')
+      : tr('Idea, textos y diseño en 4:5, con las fotos que ya tenés.', 'Idea, copy and 4:5 design, using the photos you already have.');
+    infoEl.innerHTML = `<strong>${tr('Carrusel para Instagram', 'Instagram carousel')}</strong><span>${desc}</span>`;
+    const est = fmtRange(lo, hi).replace(' - ', '-');
+    ctaBtn.href = `https://wa.me/5492302219422?text=${encodeURIComponent(
+      tr(`Hola Danilo, quiero cotizar un carrusel:\n· Diapos: ${optLabel('slides')}\n· Imágenes: ${optLabel('img')}\n· Urgencia: ${optLabel('urg')}\n· Estimado: ${est} USD`, `Hi Danilo, I'd like a quote for a carousel:\n· Slides: ${optLabel('slides')}\n· Images: ${optLabel('img')}\n· Urgency: ${optLabel('urg')}\n· Estimate: ${est} USD`)
+    )}`;
+  }
+
+  const packLabel = q => state.mix === 'mix'
+    ? `${q} Reels + ${MIX[q].carousels} ${tr('carruseles', 'carousels')}`
+    : `${q} ${tr('piezas', 'pieces')}`;
+
+  function renderMix() {
+    const { total, carousels } = MIX[state.monthlyQty], label = packLabel(state.monthlyQty);
+    rangeEl.textContent    = `$${total}`;
+    perPieceEl.textContent = `$${(total / (state.monthlyQty + carousels)).toFixed(1).replace('.0', '')}`;
+    infoEl.innerHTML = tr(`<strong>Paquete mensual · ${label}</strong><span>Reels y carruseles con la misma línea visual. Carruseles de hasta 5 diapos con tus fotos.</span>`, `<strong>Monthly package · ${label}</strong><span>Reels and carousels with one visual line. Carousels of up to 5 slides using your photos.</span>`);
+    ctaBtn.href = `https://wa.me/5492302219422?text=${encodeURIComponent(
+      tr(`Hola Danilo, me interesa un paquete mensual de ${label} (~$${total} USD/mes).`, `Hi Danilo, I'm interested in a monthly package of ${label} (~$${total} USD/month).`)
+    )}`;
+  }
+
   function renderMonthly() {
+    monthlyPresets.querySelectorAll('.calc-preset').forEach(b => { b.textContent = packLabel(b.dataset.preset); });
+    qtyNum2.textContent = packLabel(state.monthlyQty);
+    if (state.mix === 'mix') { renderMix(); return; }
     const pack = PACKS[state.monthlyQty] || PACKS[20];
     rangeEl.textContent    = `$${pack.total}`;
     perPieceEl.textContent = `$${pack.perPiece % 1 === 0 ? pack.perPiece : pack.perPiece.toFixed(1)}`;
@@ -827,6 +885,7 @@ function initCalculator() {
       document.querySelectorAll('.calc-opt[data-field="tipo"]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.tipo = btn.dataset.val;
+      window.umami?.track('calculadora', { tipo: state.tipo });
       if (state.tipo !== 'monthly') state.monthly = false;
       else state.monthly = true;
       update();
@@ -834,7 +893,7 @@ function initCalculator() {
   });
 
   // ─── EVENTOS: URG / COMPLEX / SUBS FIELDS ───────────────────────
-  ['urg', 'complex', 'subsLangSrc', 'subsLangDst', 'subsDeliv'].forEach(field => {
+  ['urg', 'complex', 'subsLangSrc', 'subsLangDst', 'subsDeliv', 'slides', 'img', 'mix'].forEach(field => {
     document.querySelectorAll(`.calc-opt[data-field="${field}"]`).forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll(`.calc-opt[data-field="${field}"]`).forEach(b => b.classList.remove('active'));
@@ -876,7 +935,6 @@ function initCalculator() {
       monthlyPresets.querySelectorAll('.calc-preset').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.monthlyQty = parseInt(btn.dataset.preset);
-      qtyNum2.textContent = state.monthlyQty + tr(' piezas', ' pieces');
       update();
     });
   });
@@ -926,7 +984,7 @@ function waveSVG(seed, bars = 64) {
 // [selector, nombre, nombre corto para el celular]
 const CHAPTERS = [
   ['#top', tr('Inicio', 'Home'), tr('Inicio', 'Home')], ['#caso-inazio', 'Inazio Coach', 'Inazio'], ['#caso-cosami', 'Cosami', 'Cosami'],
-  ['#caso-color', 'Color grading', 'Color'], ['#caso-aitor', 'Aitor Zabaleta Korta', 'Aitor'], ['#locales', tr('Negocios locales', 'Local businesses'), tr('Locales', 'Local')],
+  ['#caso-color', 'Color grading', 'Color'], ['#caso-aitor', 'Aitor Zabaleta Korta', 'Aitor'], ['#caso-carruseles', tr('Carruseles', 'Carousels'), tr('Carruseles', 'Carousels')], ['#locales', tr('Negocios locales', 'Local businesses'), tr('Locales', 'Local')],
   ['#enfoque', tr('Enfoque', 'Approach'), tr('Enfoque', 'Approach')], ['#servicios', tr('Servicios', 'Services'), tr('Servicios', 'Services')], ['#subtitulos', tr('Subtítulos', 'Subtitles'), tr('Subtítulos', 'Subtitles')], ['#proceso', tr('Cómo trabajo', 'How I work'), tr('Proceso', 'Process')],
   ['#resenas', tr('Reseñas', 'Reviews'), tr('Reseñas', 'Reviews')], ['#sobre-mi', tr('Sobre mí', 'About me'), tr('Sobre mí', 'About')], ['#gratis', tr('Gratis', 'Free'), tr('Gratis', 'Free')], ['#preguntas', tr('Preguntas', 'FAQ'), tr('Preguntas', 'FAQ')], ['#cotizar', tr('Cotizar', 'Quote'), tr('Cotizar', 'Quote')], ['#contacto', tr('Contacto', 'Contact'), tr('Contacto', 'Contact')]
 ];
@@ -1159,6 +1217,36 @@ function initBAV() {
     };
     ['play', 'pause', 'seeked'].forEach(ev => after.addEventListener(ev, follow));
     after.addEventListener('timeupdate', () => { if (Math.abs(before.currentTime - after.currentTime) > 0.3) before.currentTime = after.currentTime; });
+  });
+}
+
+// ─── CARRUSELES: se deslizan con el dedo, con las flechas o arrastrando con el mouse ───
+function initCarousels() {
+  $$('.cz-post').forEach(post => {
+    const v = $('.cz-view', post), ticks = $$('.cz-ticks i', post), [prev, next] = $$('.car-btn', post), last = v.children.length - 1;
+    let cur = 0, seen = false, sx = 0, sl = 0;
+    const go = i => v.scrollTo({ left: clamp(i, 0, last) * v.clientWidth, behavior: REDUCED ? 'auto' : 'smooth' });
+    const sync = () => {
+      cur = Math.round(v.scrollLeft / v.clientWidth);
+      ticks.forEach((t, i) => t.classList.toggle('on', i <= cur));
+      prev.disabled = cur === 0; next.disabled = cur === last;
+      if (cur && !seen) { seen = true; window.umami?.track('ver-carrusel', { marca: post.dataset.post }); }
+    };
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); [...v.children].forEach(im => im.loading = 'eager'); } }, { rootMargin: '400px' }).observe(v);
+    v.addEventListener('scroll', sync, { passive: true }); sync();
+    [prev, next].forEach(b => b.addEventListener('click', () => go(cur + +b.dataset.d)));
+    v.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      sx = e.clientX; sl = v.scrollLeft; v.setPointerCapture(e.pointerId); v.classList.add('is-drag');
+    });
+    v.addEventListener('pointermove', e => { if (v.classList.contains('is-drag')) v.scrollLeft = sl - (e.clientX - sx); });
+    const drop = e => {
+      if (!v.classList.contains('is-drag')) return;
+      const dx = e.clientX - sx, from = Math.round(sl / v.clientWidth);
+      go(Math.abs(dx) > 40 ? from - Math.sign(dx) : from);
+      setTimeout(() => v.classList.remove('is-drag'), REDUCED ? 0 : 450);   // vuelve el snap cuando termina de deslizar
+    };
+    v.addEventListener('pointerup', drop); v.addEventListener('pointercancel', drop);
   });
 }
 
@@ -1871,7 +1959,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDock();
   initBA();
   initBAV();
-  initLocals();
+  initCarousels(); initLocals();
   initLightbox();
   initPremiere();
   initAB();
