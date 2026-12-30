@@ -1232,7 +1232,7 @@ function initCarousels() {
       prev.disabled = cur === 0; next.disabled = cur === last;
       if (cur && !seen) { seen = true; window.umami?.track('ver-carrusel', { marca: post.dataset.post }); }
     };
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); [...v.children].forEach(im => im.loading = 'eager'); } }, { rootMargin: '400px' }).observe(v);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); $$('img', v).forEach(im => im.loading = 'eager'); } }, { rootMargin: '400px' }).observe(v);
     // en reposo la diapo visible se agranda apenas: con anchos fraccionados se asomaba la de al lado
     let idle = 0;
     const rest = () => [...v.children].forEach((im, i) => im.classList.toggle('on', i === cur));
