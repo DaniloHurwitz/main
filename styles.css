@@ -934,10 +934,14 @@ html:not(.js) .locals-track { width: auto; overflow-x: auto; }
 .cz-text .lc-tags { margin-top: 18px; }
 .cz-posts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .cz-post { min-width: 0; }
-.cz-view { display: flex; aspect-ratio: 4 / 5; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); background: #000; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+.cz-view { display: flex; aspect-ratio: 4 / 5; border-radius: 16px; background: #000; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
 .cz-view::-webkit-scrollbar { display: none; }
 .cz-view.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.cz-view img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; }
+.cz-view img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cz-view > span { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.cz-view > .on { position: relative; z-index: 1; }
+.cz-view > .on img { transform: scale(1.008); }
+.cz-view > .on:last-child img { transform-origin: right; }   /* no suma ancho de scroll */
 .cz-bar { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
 .cz-bar .car-btn:disabled { opacity: 0.35; pointer-events: none; }
 .cz-ticks { flex: 1; display: flex; gap: 5px; }

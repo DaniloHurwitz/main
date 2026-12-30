@@ -676,15 +676,15 @@ function initCalculator() {
 
   // Reels + carruseles de hasta 5 diapos (con fotos del cliente)
   const MIX = {
-    4:  { total: 210, carousels: 2  },
-    8:  { total: 390, carousels: 4  },
-    12: { total: 540, carousels: 6  },
-    20: { total: 840, carousels: 10 },
+    4:  { total: 185, carousels: 2  },
+    8:  { total: 350, carousels: 4  },
+    12: { total: 490, carousels: 6  },
+    20: { total: 770, carousels: 10 },
   };
 
   // ─── CARRUSELES ──────────────────────────────────────────────────
   // Según cantidad de diapos; +60% si hay que crear las imágenes
-  const CAROUSEL = { 5: { min: 25, max: 35 }, 8: { min: 35, max: 50 }, 10: { min: 45, max: 60 } };
+  const CAROUSEL = { 5: { min: 15, max: 20 }, 8: { min: 20, max: 30 }, 10: { min: 30, max: 40 } };
   const CAROUSEL_IMG = { own: 1, made: 1.6 };
 
   const TIER_INFO = {
@@ -1232,8 +1232,11 @@ function initCarousels() {
       prev.disabled = cur === 0; next.disabled = cur === last;
       if (cur && !seen) { seen = true; window.umami?.track('ver-carrusel', { marca: post.dataset.post }); }
     };
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); [...v.children].forEach(im => im.loading = 'eager'); } }, { rootMargin: '400px' }).observe(v);
-    v.addEventListener('scroll', sync, { passive: true }); sync();
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); $$('img', v).forEach(im => im.loading = 'eager'); } }, { rootMargin: '400px' }).observe(v);
+    // en reposo la diapo visible se agranda apenas: con anchos fraccionados se asomaba la de al lado
+    let idle = 0;
+    const rest = () => [...v.children].forEach((im, i) => im.classList.toggle('on', i === cur));
+    v.addEventListener('scroll', () => { sync(); $$('.on', v).forEach(im => im.classList.remove('on')); clearTimeout(idle); idle = setTimeout(rest, 140); }, { passive: true }); sync(); rest();
     [prev, next].forEach(b => b.addEventListener('click', () => go(cur + +b.dataset.d)));
     v.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button) return;
